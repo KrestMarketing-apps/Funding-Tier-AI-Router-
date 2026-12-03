@@ -30,5 +30,11 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
   - `lib/program-pricing.js` — no change needed (TX already standard, not in blackout or attorney lists)
   - `agents/debt-settlement/level-debt/forth/enrollment-process/index.html` — TX callout added at the plan-account step
 
+### Shared header — State Coverage, time zone, clock and language on every tool
+- `toolkit.js` (the header loaded by every tool, including Agent Ops / Profit Engine / Agent Tools) now carries the strip that used to live only on the Router: **State Coverage** button, time zone picker, live clock, language picker. Time zone is remembered per browser across tools.
+- The map is now ONE page, `/state-coverage`, opened in a pop-up from the header. It reads `lib/program-pricing.js`, so a rule change shows everywhere at once. "Use XX in Router" fills the Router's state when you're on it, or opens the Router with `?state=XX` from any other tool.
+- `index.html` (Router): its own copy of the map and strip was removed (strip falls back on if the toolkit fails to load); Plotly no longer loads on the Router.
+- `middleware.ts`: agents may now load `/lib/program-pricing.js` (was admin-only by default, so agent pages lost their shared rules) and `/state-coverage`.
+
 ### State Coverage Map — attorney-model states now visible on the Level Debt view
 - **Fix:** attorney-model (red) states were rendering green because of a color-scale bug. They now keep the green "serviced" fill with **red diagonal stripes and a red outline** (`applyAttorneyHatch` in `index.html`). Legend updated to "Red Stripes / Attorney Model".

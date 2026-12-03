@@ -277,6 +277,39 @@
                border: 0; border-radius: 9px; padding: 9px 10px; cursor: pointer; }
     .signout:hover { background: var(--danger-soft); }
 
+    /* --- Meta controls: State Coverage, time zone, clock, language ------
+       The same strip the Router used to carry on its own, now on every tool. */
+    .meta { display: flex; align-items: center; gap: 8px; flex: none; }
+    select.msel {
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
+      background: var(--chip); border: 1px solid var(--line-strong); border-radius: 9px;
+      padding: 7px 10px; cursor: pointer; max-width: 190px; color-scheme: dark;
+    }
+    select.msel:hover { border-color: var(--g1); background: var(--hover); }
+    select.msel option { color: #0f172a; background: #fff; }
+    .clock { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
+             font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
+             background: var(--chip); border: 1px solid var(--line); }
+    .cov-veil { position: fixed; left: 0; right: 0; bottom: 0; top: ${HEIGHT}px;
+                background: rgba(2,8,12,.55); z-index: 2147483002;
+                display: flex; justify-content: center; align-items: flex-start; padding: 14px; }
+    .cov-veil[hidden] { display: none; }
+    .cov-card { width: min(1200px, 100%); height: min(860px, calc(100vh - ${HEIGHT + 28}px));
+                background: #fff; border-radius: 16px; overflow: hidden; display: flex;
+                flex-direction: column; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8);
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .cov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+                padding: 14px 16px; color: #fff;
+                background: linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%); }
+    .cov-title { font-size: 15px; font-weight: 800; }
+    .cov-sub { font-size: 11px; color: rgba(255,255,255,.75); font-weight: 600; margin-top: 3px; }
+    .cov-x { width: 30px; height: 30px; border: 0; border-radius: 999px; cursor: pointer;
+             background: rgba(255,255,255,.14); color: #fff; font-size: 18px; line-height: 1; }
+    .cov-frame { flex: 1; width: 100%; border: 0; display: block; background: #fff; }
+    @media (max-width: 1180px) { .clock { display: none; } }
+    @media (max-width: 1000px) { select.msel.lang { display: none; } }
+    @media (max-width: 860px)  { select.msel.tz { display: none; } .label-cov { display: none; } }
+
     @media (max-width: 640px) {
       .brand span.wordmark, .here, .sep { display: none; }
       .label-crm { display: none; }
@@ -400,6 +433,167 @@
       groups.push({ key: "agents", name: "Agents", admin: false, tools: agents });
     }
     return groups;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     META CONTROLS — State Coverage, time zone, clock, language.
+     Shared by every tool (owner, admin and agent). Choices are remembered per
+     browser, and a page that has its own logic (the Router) is told about them:
+       window.setDispTZ(tz)  — called when the time zone changes
+       window.setLang(code)  — used instead of the built-in translate handling
+       window.ftUseState(c)  — "Use XX in Router" from the map pop-up
+     ───────────────────────────────────────────────────────────────────────── */
+  var TZ_KEY = "ft.tz";
+  var TZS = [
+    ["America/Los_Angeles", "PST / PDT (Pacific)"],
+    ["America/Denver", "MST / MDT (Mountain)"],
+    ["America/Chicago", "CST / CDT (Central)"],
+    ["America/New_York", "EST / EDT (Eastern)"],
+    ["UTC", "UTC"]
+  ];
+  var LANGS = [
+    ['en','🇺🇸','English'],['af','🇿🇦','Afrikaans'],['sq','🇦🇱','Albanian'],['am','🇪🇹','Amharic'],['ar','🇸🇦','Arabic'],['hy','🇦🇲','Armenian'],['az','🇦🇿','Azerbaijani'],['eu','🇪🇸','Basque'],['be','🇧🇾','Belarusian'],['bn','🇧🇩','Bengali'],['bs','🇧🇦','Bosnian'],['bg','🇧🇬','Bulgarian'],['ca','🇪🇸','Catalan'],['ceb','🇵🇭','Cebuano'],['ny','🇲🇼','Chichewa'],['zh-CN','🇨🇳','Chinese (Simplified)'],['zh-TW','🇹🇼','Chinese (Traditional)'],['co','🇫🇷','Corsican'],['hr','🇭🇷','Croatian'],['cs','🇨🇿','Czech'],['da','🇩🇰','Danish'],['nl','🇳🇱','Dutch'],['eo','🌍','Esperanto'],['et','🇪🇪','Estonian'],['tl','🇵🇭','Filipino'],['fi','🇫🇮','Finnish'],['fr','🇫🇷','French'],['fy','🇳🇱','Frisian'],['gl','🇪🇸','Galician'],['ka','🇬🇪','Georgian'],['de','🇩🇪','German'],['el','🇬🇷','Greek'],['gu','🇮🇳','Gujarati'],['ht','🇭🇹','Haitian Creole'],['ha','🇳🇬','Hausa'],['haw','🇺🇸','Hawaiian'],['iw','🇮🇱','Hebrew'],['hi','🇮🇳','Hindi'],['hmn','🇨🇳','Hmong'],['hu','🇭🇺','Hungarian'],['is','🇮🇸','Icelandic'],['ig','🇳🇬','Igbo'],['id','🇮🇩','Indonesian'],['ga','🇮🇪','Irish'],['it','🇮🇹','Italian'],['ja','🇯🇵','Japanese'],['jw','🇮🇩','Javanese'],['kn','🇮🇳','Kannada'],['kk','🇰🇿','Kazakh'],['km','🇰🇭','Khmer'],['ko','🇰🇷','Korean'],['ku','🇹🇷','Kurdish'],['ky','🇰🇬','Kyrgyz'],['lo','🇱🇦','Lao'],['la','🇻🇦','Latin'],['lv','🇱🇻','Latvian'],['lt','🇱🇹','Lithuanian'],['lb','🇱🇺','Luxembourgish'],['mk','🇲🇰','Macedonian'],['mg','🇲🇬','Malagasy'],['ms','🇲🇾','Malay'],['ml','🇮🇳','Malayalam'],['mt','🇲🇹','Maltese'],['mi','🇳🇿','Maori'],['mr','🇮🇳','Marathi'],['mn','🇲🇳','Mongolian'],['my','🇲🇲','Myanmar'],['ne','🇳🇵','Nepali'],['no','🇳🇴','Norwegian'],['ps','🇦🇫','Pashto'],['fa','🇮🇷','Persian'],['pl','🇵🇱','Polish'],['pt','🇵🇹','Portuguese'],['pa','🇮🇳','Punjabi'],['ro','🇷🇴','Romanian'],['ru','🇷🇺','Russian'],['sm','🇼🇸','Samoan'],['gd','🏴','Scots Gaelic'],['sr','🇷🇸','Serbian'],['st','🇱🇸','Sesotho'],['sn','🇿🇼','Shona'],['sd','🇵🇰','Sindhi'],['si','🇱🇰','Sinhala'],['sk','🇸🇰','Slovak'],['sl','🇸🇮','Slovenian'],['so','🇸🇴','Somali'],['es','🇪🇸','Spanish'],['su','🇮🇩','Sundanese'],['sw','🇹🇿','Swahili'],['sv','🇸🇪','Swedish'],['tg','🇹🇯','Tajik'],['ta','🇮🇳','Tamil'],['te','🇮🇳','Telugu'],['th','🇹🇭','Thai'],['tr','🇹🇷','Turkish'],['uk','🇺🇦','Ukrainian'],['ur','🇵🇰','Urdu'],['uz','🇺🇿','Uzbek'],['vi','🇻🇳','Vietnamese'],['cy','🏴','Welsh'],['xh','🇿🇦','Xhosa'],['yi','🇮🇱','Yiddish'],['yo','🇳🇬','Yoruba'],['zu','🇿🇦','Zulu']
+  ];
+
+  function readTZ() {
+    var tz = null;
+    try { tz = localStorage.getItem(TZ_KEY); } catch (e) {}
+    return TZS.some(function (t) { return t[0] === tz; }) ? tz : "America/Los_Angeles";
+  }
+  function writeTZ(tz) { try { localStorage.setItem(TZ_KEY, tz); } catch (e) {} }
+
+  function clockText(tz) {
+    var d = new Date();
+    var t = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric",
+      minute: "2-digit", second: "2-digit", hour12: true }).format(d);
+    var z = "";
+    try {
+      z = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
+        .formatToParts(d).filter(function (p) { return p.type === "timeZoneName"; })[0].value;
+    } catch (e) {}
+    return t + (z ? " " + z : "");
+  }
+
+  function currentLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
+    return m && m[1] ? decodeURIComponent(m[1]) : "en";
+  }
+  function setTransCookie(lang) {
+    var host = location.hostname, parts = [];
+    if (lang === "en") {
+      parts.push("googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/");
+      if (host.indexOf(".") > -1) parts.push("googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=." + host);
+    } else {
+      parts.push("googtrans=/en/" + lang + ";path=/;SameSite=Lax");
+      if (host.indexOf(".") > -1) parts.push("googtrans=/en/" + lang + ";path=/;domain=." + host + ";SameSite=Lax");
+    }
+    parts.forEach(function (c) { document.cookie = c; });
+  }
+  function loadTranslate() {
+    if (document.querySelector("script[data-ft-google-translate]")) return;
+    if (!document.getElementById("google_translate_element")) {
+      var holder = document.createElement("div");
+      holder.id = "google_translate_element";
+      holder.style.cssText = "position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;";
+      document.body.appendChild(holder);
+    }
+    if (typeof window.googleTranslateElementInit !== "function") {
+      window.googleTranslateElementInit = function () {
+        if (!(window.google && google.translate && google.translate.TranslateElement)) return;
+        new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false,
+          includedLanguages: LANGS.map(function (l) { return l[0]; }).join(",") }, "google_translate_element");
+      };
+    }
+    var s = document.createElement("script");
+    s.setAttribute("data-ft-google-translate", "1");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function applyLang(lang) {
+    if (typeof window.setLang === "function") { window.setLang(lang); return; }
+    setTransCookie(lang);
+    if (lang === "en") { location.reload(); return; }
+    loadTranslate();
+    var tries = 0;
+    (function go() {
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) { combo.value = lang; combo.dispatchEvent(new Event("change", { bubbles: true })); return; }
+      if (++tries < 14) setTimeout(go, 350);
+    })();
+  }
+
+  function buildMeta(root) {
+    var tz = readTZ();
+
+    var covBtn = el("button", { class: "trigger", type: "button", title: "State Coverage Map" }, [
+      el("span", { text: "🗺️" }), el("span", { class: "label-cov", text: "State Coverage" })
+    ]);
+
+    var tzSel = el("select", { class: "msel tz", "aria-label": "Time zone" });
+    TZS.forEach(function (t) { tzSel.appendChild(el("option", { value: t[0], text: t[1] })); });
+    tzSel.value = tz;
+
+    var clock = el("span", { class: "clock", "aria-live": "off" });
+    function tick() { clock.textContent = clockText(tz); }
+    tick(); setInterval(tick, 1000);
+
+    var langSel = el("select", { class: "msel lang", "aria-label": "Language" });
+    LANGS.forEach(function (l) { langSel.appendChild(el("option", { value: l[0], text: l[1] + " " + l[2] })); });
+    var lang = currentLang();
+    langSel.value = LANGS.some(function (l) { return l[0] === lang; }) ? lang : "en";
+    // A language picked on another tool carries over: Google reads the cookie.
+    if (lang !== "en" && typeof window.setLang !== "function") loadTranslate();
+
+    tzSel.addEventListener("change", function () {
+      tz = tzSel.value; writeTZ(tz); tick();
+      if (typeof window.setDispTZ === "function") window.setDispTZ(tz);
+      window.dispatchEvent(new CustomEvent("ft:tz", { detail: tz }));
+    });
+    langSel.addEventListener("change", function () { applyLang(langSel.value); });
+    if (typeof window.setDispTZ === "function") window.setDispTZ(tz);
+
+    // --- State Coverage pop-up: one map page (/state-coverage), framed. ---
+    var frame = null;
+    var closeBtn = el("button", { class: "cov-x", type: "button", "aria-label": "Close", text: "×" });
+    var card = el("div", { class: "cov-card", role: "dialog", "aria-label": "State Coverage Map" }, [
+      el("div", { class: "cov-head" }, [
+        el("div", {}, [
+          el("div", { class: "cov-title", text: "State Coverage Map" }),
+          el("div", { class: "cov-sub", text: "Backend state rules for Level Debt, Elite Legal Practice, and Shield Services." })
+        ]),
+        closeBtn
+      ])
+    ]);
+    var veil = el("div", { class: "cov-veil", hidden: "" }, [card]);
+    root.appendChild(veil);
+
+    function openCov() {
+      if (!frame) {
+        frame = el("iframe", { class: "cov-frame", title: "State Coverage Map", src: "/state-coverage" });
+        card.appendChild(frame);
+      }
+      veil.hidden = false;
+    }
+    function closeCov() { veil.hidden = true; }
+    covBtn.addEventListener("click", function (e) { e.stopPropagation(); veil.hidden ? openCov() : closeCov(); });
+    closeBtn.addEventListener("click", closeCov);
+    veil.addEventListener("click", function (e) { if (e.target === veil) closeCov(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCov(); });
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (!d || d.type !== "ft-use-state" || !/^[A-Z]{2}$/.test(d.code || "")) return;
+      if (frame && e.source !== frame.contentWindow) return;
+      closeCov();
+      if (typeof window.ftUseState === "function") window.ftUseState(d.code);
+      else location.href = "/?state=" + d.code;
+    });
+    window.FTToolkit = window.FTToolkit || {};
+    window.FTToolkit.openCoverage = openCov;
+    window.FTToolkit.closeCoverage = closeCov;
+    document.documentElement.classList.add("ft-toolkit-meta");
+
+    return el("div", { class: "meta" }, [covBtn, tzSel, clock, langSel]);
   }
 
   function mount(data) {
@@ -567,6 +761,7 @@
       el("div", { class: "sep" }),
       el("div", { class: "here", text: current ? current.label : "" }),
       el("div", { class: "spacer" }),
+      buildMeta(root),
       toolsBtn,
       el("a", {
         class: "chip", href: data.crm.href, target: "_blank", rel: "noopener",

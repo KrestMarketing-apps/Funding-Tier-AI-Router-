@@ -107,6 +107,15 @@ const RULES: Array<{ prefix: string; roles: Role[] }> = [
   { prefix: "/index.html", roles: ["admin", "agent"] },
   { prefix: "/knowledgebase", roles: ["admin", "agent"] },
 
+  // Shared rules file (state lists, minimums, fees). The Router and the agent
+  // calculators load it, so it must open for agents too — under the admin-only
+  // default an agent's browser got a 404 and those pages lost their rules.
+  // Exactly this file: the rest of /lib (tool directory, auth) stays admin-only.
+  { prefix: "/lib/program-pricing.js", roles: ["admin", "agent"] },
+
+  // State Coverage Map — opened from the shared header on every tool.
+  { prefix: "/state-coverage", roles: ["admin", "agent"] },
+
   // The deal router posts here to build a plan, so it needs the same level as
   // the page that calls it. Admin-only here would break agents mid-call.
   { prefix: "/api/generate-plan", roles: ["admin", "agent"] },
