@@ -290,6 +290,19 @@
     .clock { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
              font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
              background: var(--chip); border: 1px solid var(--line); }
+    /* Time zone + clock, merged: the pill shows the live time, and a native
+       select laid invisibly over it opens the zone list when clicked. */
+    .tzclock { position: relative; display: inline-flex; align-items: center; gap: 6px;
+               font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
+               font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
+               background: var(--chip); border: 1px solid var(--line-strong); cursor: pointer; }
+    .tzclock:hover { border-color: var(--g1); background: var(--hover); }
+    .tzclock .auto { font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
+                     padding: 1px 5px; border-radius: 5px; background: rgba(16,185,129,.18); color: #6ee7b7; }
+    .tzclock .caret { opacity: .7; font-size: 10px; }
+    .tzclock select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
+                      cursor: pointer; font: inherit; color-scheme: dark; }
+    .tzclock select option { color: #0f172a; background: #fff; }
     .cov-veil { position: fixed; left: 0; right: 0; bottom: 0; top: ${HEIGHT}px;
                 background: rgba(2,8,12,.55); z-index: 2147483002;
                 display: flex; justify-content: center; align-items: flex-start; padding: 14px; }
@@ -351,9 +364,9 @@
                background: linear-gradient(135deg,#0f9d8a,#0b7d6e); cursor: pointer; }
     .ai-send:disabled { opacity: .5; cursor: default; }
 
-    @media (max-width: 1180px) { .clock { display: none; } }
+    @media (max-width: 1180px) { .tzclock .wd, .tzclock .auto { display: none; } }
     @media (max-width: 1000px) { select.msel.lang { display: none; } }
-    @media (max-width: 860px)  { select.msel.tz { display: none; } .label-cov { display: none; } }
+    @media (max-width: 860px)  { .tzclock .caret { display: none; } .label-cov { display: none; } }
 
     @media (max-width: 640px) {
       .brand span.wordmark, .here, .sep { display: none; }
@@ -500,23 +513,51 @@
     ['en','🇺🇸','English'],['af','🇿🇦','Afrikaans'],['sq','🇦🇱','Albanian'],['am','🇪🇹','Amharic'],['ar','🇸🇦','Arabic'],['hy','🇦🇲','Armenian'],['az','🇦🇿','Azerbaijani'],['eu','🇪🇸','Basque'],['be','🇧🇾','Belarusian'],['bn','🇧🇩','Bengali'],['bs','🇧🇦','Bosnian'],['bg','🇧🇬','Bulgarian'],['ca','🇪🇸','Catalan'],['ceb','🇵🇭','Cebuano'],['ny','🇲🇼','Chichewa'],['zh-CN','🇨🇳','Chinese (Simplified)'],['zh-TW','🇹🇼','Chinese (Traditional)'],['co','🇫🇷','Corsican'],['hr','🇭🇷','Croatian'],['cs','🇨🇿','Czech'],['da','🇩🇰','Danish'],['nl','🇳🇱','Dutch'],['eo','🌍','Esperanto'],['et','🇪🇪','Estonian'],['tl','🇵🇭','Filipino'],['fi','🇫🇮','Finnish'],['fr','🇫🇷','French'],['fy','🇳🇱','Frisian'],['gl','🇪🇸','Galician'],['ka','🇬🇪','Georgian'],['de','🇩🇪','German'],['el','🇬🇷','Greek'],['gu','🇮🇳','Gujarati'],['ht','🇭🇹','Haitian Creole'],['ha','🇳🇬','Hausa'],['haw','🇺🇸','Hawaiian'],['iw','🇮🇱','Hebrew'],['hi','🇮🇳','Hindi'],['hmn','🇨🇳','Hmong'],['hu','🇭🇺','Hungarian'],['is','🇮🇸','Icelandic'],['ig','🇳🇬','Igbo'],['id','🇮🇩','Indonesian'],['ga','🇮🇪','Irish'],['it','🇮🇹','Italian'],['ja','🇯🇵','Japanese'],['jw','🇮🇩','Javanese'],['kn','🇮🇳','Kannada'],['kk','🇰🇿','Kazakh'],['km','🇰🇭','Khmer'],['ko','🇰🇷','Korean'],['ku','🇹🇷','Kurdish'],['ky','🇰🇬','Kyrgyz'],['lo','🇱🇦','Lao'],['la','🇻🇦','Latin'],['lv','🇱🇻','Latvian'],['lt','🇱🇹','Lithuanian'],['lb','🇱🇺','Luxembourgish'],['mk','🇲🇰','Macedonian'],['mg','🇲🇬','Malagasy'],['ms','🇲🇾','Malay'],['ml','🇮🇳','Malayalam'],['mt','🇲🇹','Maltese'],['mi','🇳🇿','Maori'],['mr','🇮🇳','Marathi'],['mn','🇲🇳','Mongolian'],['my','🇲🇲','Myanmar'],['ne','🇳🇵','Nepali'],['no','🇳🇴','Norwegian'],['ps','🇦🇫','Pashto'],['fa','🇮🇷','Persian'],['pl','🇵🇱','Polish'],['pt','🇵🇹','Portuguese'],['pa','🇮🇳','Punjabi'],['ro','🇷🇴','Romanian'],['ru','🇷🇺','Russian'],['sm','🇼🇸','Samoan'],['gd','🏴','Scots Gaelic'],['sr','🇷🇸','Serbian'],['st','🇱🇸','Sesotho'],['sn','🇿🇼','Shona'],['sd','🇵🇰','Sindhi'],['si','🇱🇰','Sinhala'],['sk','🇸🇰','Slovak'],['sl','🇸🇮','Slovenian'],['so','🇸🇴','Somali'],['es','🇪🇸','Spanish'],['su','🇮🇩','Sundanese'],['sw','🇹🇿','Swahili'],['sv','🇸🇪','Swedish'],['tg','🇹🇯','Tajik'],['ta','🇮🇳','Tamil'],['te','🇮🇳','Telugu'],['th','🇹🇭','Thai'],['tr','🇹🇷','Turkish'],['uk','🇺🇦','Ukrainian'],['ur','🇵🇰','Urdu'],['uz','🇺🇿','Uzbek'],['vi','🇻🇳','Vietnamese'],['cy','🏴','Welsh'],['xh','🇿🇦','Xhosa'],['yi','🇮🇱','Yiddish'],['yo','🇳🇬','Yoruba'],['zu','🇿🇦','Zulu']
   ];
 
-  function readTZ() {
-    var tz = null;
-    try { tz = localStorage.getItem(TZ_KEY); } catch (e) {}
-    return TZS.some(function (t) { return t[0] === tz; }) ? tz : "America/Los_Angeles";
+  /* Time zone choice. "auto" (the default) follows wherever this person is:
+     the device's own zone first, since that is what their computer clock and
+     calendar already use, then the IP-based zone Vercel reports (/api/me)
+     for a device that only reports UTC or nothing. A manual pick is kept
+     until they choose Auto again. The resolved zone is also written to
+     ft.tz, which the Router reads on load. */
+  var TZ_CHOICE_KEY = "ft.tz.choice";
+  var ipTZ = null;
+  function validTZ(tz) {
+    if (!tz) return false;
+    try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch (e) { return false; }
   }
+  function detectTZ() {
+    var dev = null;
+    try { dev = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+    if (validTZ(dev) && !/^(UTC|Etc\/)/.test(dev)) return dev;
+    if (validTZ(ipTZ)) return ipTZ;
+    return validTZ(dev) ? dev : "America/Los_Angeles";
+  }
+  function readChoice() {
+    var c = null;
+    try { c = localStorage.getItem(TZ_CHOICE_KEY); } catch (e) {}
+    return c && c !== "auto" && validTZ(c) ? c : "auto";
+  }
+  function writeChoice(c) { try { localStorage.setItem(TZ_CHOICE_KEY, c); } catch (e) {} }
+  function resolveTZ(choice) { return choice === "auto" ? detectTZ() : choice; }
   function writeTZ(tz) { try { localStorage.setItem(TZ_KEY, tz); } catch (e) {} }
+  function tzName(tz) {
+    for (var i = 0; i < TZS.length; i++) if (TZS[i][0] === tz) return TZS[i][1];
+    var city = tz.split("/").pop().replace(/_/g, " ");
+    return city + " (" + (zoneAbbr(tz) || tz) + ")";
+  }
+  function zoneAbbr(tz) {
+    try {
+      return new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
+        .formatToParts(new Date()).filter(function (p) { return p.type === "timeZoneName"; })[0].value;
+    } catch (e) { return ""; }
+  }
 
   function clockText(tz) {
     var d = new Date();
-    var t = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric",
+    var wd = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(d);
+    var t = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric",
       minute: "2-digit", second: "2-digit", hour12: true }).format(d);
-    var z = "";
-    try {
-      z = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
-        .formatToParts(d).filter(function (p) { return p.type === "timeZoneName"; })[0].value;
-    } catch (e) {}
-    return t + (z ? " " + z : "");
+    return { wd: wd, time: t, zone: zoneAbbr(tz) };
   }
 
   function currentLang() {
@@ -568,19 +609,38 @@
     })();
   }
 
-  function buildMeta(root) {
-    var tz = readTZ();
+  function buildMeta(root, data) {
+    if (data && validTZ(data.ipTimeZone)) ipTZ = data.ipTimeZone;
+    var choice = readChoice();
+    var tz = resolveTZ(choice);
+    writeTZ(tz);
 
     var covBtn = el("button", { class: "trigger", type: "button", title: "State Coverage Map" }, [
       el("span", { text: "🗺️" }), el("span", { class: "label-cov", text: "State Coverage" })
     ]);
 
-    var tzSel = el("select", { class: "msel tz", "aria-label": "Time zone" });
+    // One control: the live clock is the face, the zone list sits behind it.
+    var tzSel = el("select", { "aria-label": "Time zone" });
+    var autoOpt = el("option", { value: "auto" });
+    tzSel.appendChild(autoOpt);
     TZS.forEach(function (t) { tzSel.appendChild(el("option", { value: t[0], text: t[1] })); });
-    tzSel.value = tz;
+    function labelAuto() { autoOpt.textContent = "Auto-detect: " + tzName(detectTZ()); }
+    labelAuto();
+    tzSel.value = choice;
 
-    var clock = el("span", { class: "clock", "aria-live": "off" });
-    function tick() { clock.textContent = clockText(tz); }
+    var wdEl = el("span", { class: "wd" });
+    var timeEl = el("span", { class: "tm" });
+    var zoneEl = el("span", { class: "zn" });
+    var autoTag = el("span", { class: "auto", text: "Auto" });
+    var tzBox = el("label", { class: "tzclock" },
+      [el("span", { text: "🕒" }), wdEl, timeEl, zoneEl, autoTag, el("span", { class: "caret", text: "▾" }), tzSel]);
+    function tick() {
+      var c = clockText(tz);
+      wdEl.textContent = c.wd; timeEl.textContent = c.time; zoneEl.textContent = c.zone;
+      autoTag.hidden = choice !== "auto";
+      tzBox.title = (choice === "auto" ? "Time zone detected automatically: " : "Time zone: ") +
+        tzName(tz) + " — click to change";
+    }
     tick(); setInterval(tick, 1000);
 
     var langSel = el("select", { class: "msel lang", "aria-label": "Language" });
@@ -591,7 +651,8 @@
     if (lang !== "en" && typeof window.setLang !== "function") loadTranslate();
 
     tzSel.addEventListener("change", function () {
-      tz = tzSel.value; writeTZ(tz); tick();
+      choice = tzSel.value; writeChoice(choice);
+      tz = resolveTZ(choice); writeTZ(tz); labelAuto(); tick();
       if (typeof window.setDispTZ === "function") window.setDispTZ(tz);
       window.dispatchEvent(new CustomEvent("ft:tz", { detail: tz }));
     });
@@ -638,7 +699,7 @@
     window.FTToolkit.closeCoverage = closeCov;
     document.documentElement.classList.add("ft-toolkit-meta");
 
-    return el("div", { class: "meta" }, [covBtn, tzSel, clock, langSel]);
+    return el("div", { class: "meta" }, [covBtn, tzBox, langSel]);
   }
 
   // ── AI Assistant widget ───────────────────────────────────────────────
@@ -939,7 +1000,7 @@
       el("div", { class: "sep" }),
       el("div", { class: "here", text: current ? current.label : "" }),
       el("div", { class: "spacer" }),
-      buildMeta(root),
+      buildMeta(root, data),
       toolsBtn,
       el("a", {
         class: "chip", href: data.crm.href, target: "_blank", rel: "noopener",
