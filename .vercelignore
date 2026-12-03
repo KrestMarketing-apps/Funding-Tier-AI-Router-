@@ -1,0 +1,3 @@
+# Partner originals (emails, attachments) live in git for history only — never deploy them.
+partner-rules/
+CHANGELOG.md

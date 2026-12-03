@@ -208,6 +208,7 @@
     .footer { display:flex; align-items:center; justify-content:center; gap:8px; padding-top:12px; border-top:1px solid var(--border); margin-top:14px; }
     .hidden { display:none !important; }
   </style>
+  <script src="/lib/program-pricing.js"></script>
 </head>
 <body>
 
@@ -470,7 +471,7 @@
       {code:"L6",label:"Band L6",range:"$30,000 \u2013 $49,999", min:30000,max:49999,   total:500,p2:375,p4:125},
       {code:"L7",label:"Band L7",range:"$50,000+",               min:50000,max:Infinity,total:600,p2:450,p4:150},
     ];
-    const BLOCKED=["ID","ND","GA"];
+    const BLOCKED=(window.FT_PRICING&&FT_PRICING.STATES.legacyBlackout)||["ID","ND"];
     const STATES=["AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY"];
     const PROC_FEE=4, MIN_PMT=250;
     const FEE_MIN=35,FEE_MAX=49,TERM_MIN=1,TERM_MAX=60,DEBT_MIN=6000;

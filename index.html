@@ -4401,14 +4401,14 @@ function stateCoverageStatus(code, view){
   return{z:count,label:count===3?'All 3 Backends':count===2?'2 Backends':count===1?'1 Backend':'No Backend',cls:count===3?'green':count===2?'blue':count===1?'red':'gray',note:`${count} backend${count===1?'':'s'} currently serviceable by state rule.`};
 }
 function stateCoverageColorscale(view){
-  if(view==='level')return [[0,'#cbd5e1'],[0.24,'#cbd5e1'],[0.25,'#ef4444'],[0.49,'#ef4444'],[0.50,'#0f9d8a'],[1,'#0f9d8a']];
+  if(view==='level')return [[0,'#cbd5e1'],[0.24,'#cbd5e1'],[0.25,'#0f9d8a'],[1,'#0f9d8a']]; // attorney states = green fill + red stripes (applyAttorneyHatch)
   if(view==='all')return [[0,'#cbd5e1'],[0.24,'#cbd5e1'],[0.25,'#ef4444'],[0.49,'#ef4444'],[0.50,'#1a6ed8'],[0.74,'#1a6ed8'],[0.75,'#0f9d8a'],[1,'#0f9d8a']];
   if(view==='cs')return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#1a6ed8'],[1,'#1a6ed8']];
   if(view==='legacy')return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#0b1f47'],[1,'#0b1f47']];
   return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#0f9d8a'],[1,'#0f9d8a']];
 }
 function stateCoverageLegendHtml(view){
-  if(view==='level')return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>Green / Standard</span><span><i class="state-cov-dot" style="background:#ef4444"></i>Red / Attorney Model</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Blackout</span>';
+  if(view==='level')return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>Green / Standard</span><span><i class="state-cov-dot" style="background:repeating-linear-gradient(45deg,#0f9d8a 0 3px,#dc2626 3px 5px);outline:1.5px solid #dc2626;"></i>Red Stripes / Attorney Model</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Blackout</span>';
   if(view==='legacy')return '<span><i class="state-cov-dot" style="background:#0b1f47"></i>ELP Serviceable — dark blue</span><span><i class="state-cov-dot" style="background:#facc15"></i>Yellow state labels</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>ELP Blackout</span>';
   if(view==='cs')return '<span><i class="state-cov-dot" style="background:#1a6ed8"></i>Shield Services Serviceable</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Shield Services Blackout</span>';
   return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>All 3</span><span><i class="state-cov-dot" style="background:#1a6ed8"></i>2 Backends</span><span><i class="state-cov-dot" style="background:#ef4444"></i>1 Backend</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>No Backend</span>';
@@ -4475,8 +4475,41 @@ function renderStateCoverageMap(view){
     {type:'scattergeo',mode:'text',lon:labelStates.map(st=>STATE_COVERAGE_CENTERS[st][1]),lat:labelStates.map(st=>STATE_COVERAGE_CENTERS[st][0]),text:labelStates,customdata:labelStates,hovertext:labelHover,textposition:'middle center',hovertemplate:'%{hovertext}<extra></extra>',textfont:{size:labelSizes,color:labelColors,family:'Arial Black, Arial, sans-serif'},showlegend:false}
   ];
   const layout={geo:{scope:'usa',projection:{type:'albers usa'},showlakes:false,showland:true,landcolor:'#f8fafc',bgcolor:'#ffffff'},margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'#ffffff',plot_bgcolor:'#ffffff',dragmode:'pan',annotations:[{xref:'paper',yref:'paper',x:.01,y:.01,showarrow:false,text:'Click any state or state abbreviation to load backend coverage details.',font:{size:10,color:'#64748b'},align:'left'}]};
-  Plotly.react(map,data,layout,{displayModeBar:true,scrollZoom:true,responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']});
+  Plotly.react(map,data,layout,{displayModeBar:true,scrollZoom:true,responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']}).then(()=>applyAttorneyHatch(map));
+  if(!map._ftHatchHooked){map._ftHatchHooked=true;['plotly_afterplot','plotly_relayout','plotly_relayouting'].forEach(ev=>map.on(ev,()=>applyAttorneyHatch(map)));}
   map.on('plotly_click',ev=>{const pt=ev?.points?.[0];const code=pt?.location||pt?.customdata;if(code)selectCoverageState(code);});
+}
+// Red diagonal stripes over Level Debt attorney-model states (they stay green underneath = still serviced).
+function applyAttorneyHatch(map){
+  if(!map)return;
+  map.querySelectorAll('.ft-atty-hatch-layer').forEach(n=>n.remove());
+  if(stateCoverageView!=='level')return;
+  const paths=[...map.querySelectorAll('path.choroplethlocation')].filter(p=>p.__data__&&p.__data__.loc);
+  if(!paths.length)return;
+  // Own <g> next to Plotly's choropleth layer, so Plotly's re-renders never adopt the striped copies.
+  const plotLayer=paths[0].closest('.choroplethlayer')||paths[0].parentNode;
+  const NSg='http://www.w3.org/2000/svg', layer=document.createElementNS(NSg,'g');
+  layer.setAttribute('class','ft-atty-hatch-layer');layer.style.pointerEvents='none';
+  plotLayer.parentNode.insertBefore(layer,plotLayer.nextSibling);
+  const svg=paths[0].ownerSVGElement, NS='http://www.w3.org/2000/svg';
+  if(!document.getElementById('ftAttyHatch')){
+    let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild);}
+    const pat=document.createElementNS(NS,'pattern');
+    pat.setAttribute('id','ftAttyHatch');pat.setAttribute('patternUnits','userSpaceOnUse');
+    pat.setAttribute('width','7');pat.setAttribute('height','7');pat.setAttribute('patternTransform','rotate(45)');
+    const ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1','0');ln.setAttribute('y1','0');ln.setAttribute('x2','0');ln.setAttribute('y2','7');
+    ln.setAttribute('stroke','#dc2626');ln.setAttribute('stroke-width','2.4');
+    pat.appendChild(ln);defs.appendChild(pat);
+  }
+  paths.forEach(p=>{
+    const code=p.__data__&&p.__data__.loc;
+    if(!code||!LD_RED.has(code)||LD_BLACKOUT.has(code))return;
+    const h=p.cloneNode(false);
+    h.removeAttribute('class');h.removeAttribute('style');h.setAttribute('class','ft-atty-hatch');
+    h.style.fill='url(#ftAttyHatch)';h.style.fillOpacity='1';h.style.stroke='#dc2626';h.style.strokeWidth='1.4';h.style.strokeOpacity='1';h.style.pointerEvents='none';
+    layer.appendChild(h);
+  });
 }
 function toggleStateCoverageMenu(force){
   const menu=$('stateCoverageMega'),btn=$('stateCoverageBtn');if(!menu)return;
