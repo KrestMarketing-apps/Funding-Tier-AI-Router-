@@ -277,6 +277,84 @@
                border: 0; border-radius: 9px; padding: 9px 10px; cursor: pointer; }
     .signout:hover { background: var(--danger-soft); }
 
+    /* --- Meta controls: State Coverage, time zone, clock, language ------
+       The same strip the Router used to carry on its own, now on every tool. */
+    .meta { display: flex; align-items: center; gap: 8px; flex: none; }
+    select.msel {
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
+      background: var(--chip); border: 1px solid var(--line-strong); border-radius: 9px;
+      padding: 7px 10px; cursor: pointer; max-width: 190px; color-scheme: dark;
+    }
+    select.msel:hover { border-color: var(--g1); background: var(--hover); }
+    select.msel option { color: #0f172a; background: #fff; }
+    .clock { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
+             font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
+             background: var(--chip); border: 1px solid var(--line); }
+    .cov-veil { position: fixed; left: 0; right: 0; bottom: 0; top: ${HEIGHT}px;
+                background: rgba(2,8,12,.55); z-index: 2147483002;
+                display: flex; justify-content: center; align-items: flex-start; padding: 14px; }
+    .cov-veil[hidden] { display: none; }
+    .cov-card { width: min(1200px, 100%); height: min(860px, calc(100vh - ${HEIGHT + 28}px));
+                background: #fff; border-radius: 16px; overflow: hidden; display: flex;
+                flex-direction: column; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8);
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .cov-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+                padding: 14px 16px; color: #fff;
+                background: linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%); }
+    .cov-title { font-size: 15px; font-weight: 800; }
+    .cov-sub { font-size: 11px; color: rgba(255,255,255,.75); font-weight: 600; margin-top: 3px; }
+    .cov-x { width: 30px; height: 30px; border: 0; border-radius: 999px; cursor: pointer;
+             background: rgba(255,255,255,.14); color: #fff; font-size: 18px; line-height: 1; }
+    .cov-frame { flex: 1; width: 100%; border: 0; display: block; background: #fff; }
+    /* --- AI Assistant ------------------------------------------------------
+       Same widget on every tool. What it KNOWS is decided by /api/assistant
+       from the session (agent / admin / owner), never by this page. */
+    .ai-fab { position: fixed; right: 20px; bottom: var(--ai-bottom, 20px); z-index: 2147482990;
+              display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700;
+              font-size: 14px; color: #04191c; cursor: pointer; border: 0; border-radius: 999px;
+              padding: 12px 18px; background: linear-gradient(135deg, var(--g2), var(--g3));
+              box-shadow: 0 12px 30px -8px rgba(0,0,0,.55), 0 0 0 3px var(--ring-soft);
+              font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .ai-fab[hidden] { display: none; }
+    .ai-panel { position: fixed; right: 20px; bottom: var(--ai-bottom, 20px); z-index: 2147482991;
+                width: min(420px, calc(100vw - 24px)); height: min(640px, calc(100vh - ${HEIGHT + 40}px));
+                display: flex; flex-direction: column; background: #fff; color: #0f172a;
+                border-radius: 18px; overflow: hidden; border: 1px solid #dbe4ea;
+                box-shadow: 0 30px 70px -20px rgba(2,8,12,.55);
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+    .ai-panel[hidden] { display: none; }
+    .ai-head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+               padding: 12px 14px; color: #fff;
+               background: linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%); }
+    .ai-head .t { font-weight: 800; font-size: 14.5px; }
+    .ai-head .s { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 2px; }
+    .ai-head .lvl { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+                    padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.16); margin-left: 6px; }
+    .ai-x { width: 28px; height: 28px; border: 0; border-radius: 999px; cursor: pointer;
+            background: rgba(255,255,255,.14); color: #fff; font-size: 17px; line-height: 1; }
+    .ai-log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .ai-msg { max-width: 92%; padding: 9px 12px; border-radius: 13px; line-height: 1.5; white-space: normal; word-wrap: break-word; }
+    .ai-msg.u { align-self: flex-end; background: #0f9d8a; color: #fff; border-bottom-right-radius: 4px; }
+    .ai-msg.a { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+    .ai-msg.a ul { margin: 4px 0; padding-left: 18px; }
+    .ai-msg .src { margin-top: 6px; font-size: 11px; color: #64748b; }
+    .ai-msg .src a { color: #0b7d6e; }
+    .ai-msg.wait { color: #64748b; font-style: italic; }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: #fff; }
+    .ai-chip { font: inherit; font-size: 11.5px; font-weight: 650; color: #0b7d6e; cursor: pointer;
+               background: #ecfdf5; border: 1px solid rgba(15,157,138,.3); border-radius: 999px; padding: 5px 10px; }
+    .ai-form { display: flex; gap: 8px; padding: 10px 12px 12px; background: #fff; border-top: 1px solid #eef2f5; }
+    .ai-in { flex: 1; resize: none; font: inherit; font-size: 14px; color: #0f172a; border: 1.5px solid #dbe4ea;
+             border-radius: 11px; padding: 9px 11px; min-height: 42px; max-height: 120px; outline: none; }
+    .ai-in:focus { border-color: #0f9d8a; }
+    .ai-send { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 11px; padding: 0 14px;
+               background: linear-gradient(135deg,#0f9d8a,#0b7d6e); cursor: pointer; }
+    .ai-send:disabled { opacity: .5; cursor: default; }
+
+    @media (max-width: 1180px) { .clock { display: none; } }
+    @media (max-width: 1000px) { select.msel.lang { display: none; } }
+    @media (max-width: 860px)  { select.msel.tz { display: none; } .label-cov { display: none; } }
+
     @media (max-width: 640px) {
       .brand span.wordmark, .here, .sep { display: none; }
       .label-crm { display: none; }
@@ -400,6 +478,300 @@
       groups.push({ key: "agents", name: "Agents", admin: false, tools: agents });
     }
     return groups;
+  }
+
+  /* ─────────────────────────────────────────────────────────────────────────
+     META CONTROLS — State Coverage, time zone, clock, language.
+     Shared by every tool (owner, admin and agent). Choices are remembered per
+     browser, and a page that has its own logic (the Router) is told about them:
+       window.setDispTZ(tz)  — called when the time zone changes
+       window.setLang(code)  — used instead of the built-in translate handling
+       window.ftUseState(c)  — "Use XX in Router" from the map pop-up
+     ───────────────────────────────────────────────────────────────────────── */
+  var TZ_KEY = "ft.tz";
+  var TZS = [
+    ["America/Los_Angeles", "PST / PDT (Pacific)"],
+    ["America/Denver", "MST / MDT (Mountain)"],
+    ["America/Chicago", "CST / CDT (Central)"],
+    ["America/New_York", "EST / EDT (Eastern)"],
+    ["UTC", "UTC"]
+  ];
+  var LANGS = [
+    ['en','🇺🇸','English'],['af','🇿🇦','Afrikaans'],['sq','🇦🇱','Albanian'],['am','🇪🇹','Amharic'],['ar','🇸🇦','Arabic'],['hy','🇦🇲','Armenian'],['az','🇦🇿','Azerbaijani'],['eu','🇪🇸','Basque'],['be','🇧🇾','Belarusian'],['bn','🇧🇩','Bengali'],['bs','🇧🇦','Bosnian'],['bg','🇧🇬','Bulgarian'],['ca','🇪🇸','Catalan'],['ceb','🇵🇭','Cebuano'],['ny','🇲🇼','Chichewa'],['zh-CN','🇨🇳','Chinese (Simplified)'],['zh-TW','🇹🇼','Chinese (Traditional)'],['co','🇫🇷','Corsican'],['hr','🇭🇷','Croatian'],['cs','🇨🇿','Czech'],['da','🇩🇰','Danish'],['nl','🇳🇱','Dutch'],['eo','🌍','Esperanto'],['et','🇪🇪','Estonian'],['tl','🇵🇭','Filipino'],['fi','🇫🇮','Finnish'],['fr','🇫🇷','French'],['fy','🇳🇱','Frisian'],['gl','🇪🇸','Galician'],['ka','🇬🇪','Georgian'],['de','🇩🇪','German'],['el','🇬🇷','Greek'],['gu','🇮🇳','Gujarati'],['ht','🇭🇹','Haitian Creole'],['ha','🇳🇬','Hausa'],['haw','🇺🇸','Hawaiian'],['iw','🇮🇱','Hebrew'],['hi','🇮🇳','Hindi'],['hmn','🇨🇳','Hmong'],['hu','🇭🇺','Hungarian'],['is','🇮🇸','Icelandic'],['ig','🇳🇬','Igbo'],['id','🇮🇩','Indonesian'],['ga','🇮🇪','Irish'],['it','🇮🇹','Italian'],['ja','🇯🇵','Japanese'],['jw','🇮🇩','Javanese'],['kn','🇮🇳','Kannada'],['kk','🇰🇿','Kazakh'],['km','🇰🇭','Khmer'],['ko','🇰🇷','Korean'],['ku','🇹🇷','Kurdish'],['ky','🇰🇬','Kyrgyz'],['lo','🇱🇦','Lao'],['la','🇻🇦','Latin'],['lv','🇱🇻','Latvian'],['lt','🇱🇹','Lithuanian'],['lb','🇱🇺','Luxembourgish'],['mk','🇲🇰','Macedonian'],['mg','🇲🇬','Malagasy'],['ms','🇲🇾','Malay'],['ml','🇮🇳','Malayalam'],['mt','🇲🇹','Maltese'],['mi','🇳🇿','Maori'],['mr','🇮🇳','Marathi'],['mn','🇲🇳','Mongolian'],['my','🇲🇲','Myanmar'],['ne','🇳🇵','Nepali'],['no','🇳🇴','Norwegian'],['ps','🇦🇫','Pashto'],['fa','🇮🇷','Persian'],['pl','🇵🇱','Polish'],['pt','🇵🇹','Portuguese'],['pa','🇮🇳','Punjabi'],['ro','🇷🇴','Romanian'],['ru','🇷🇺','Russian'],['sm','🇼🇸','Samoan'],['gd','🏴','Scots Gaelic'],['sr','🇷🇸','Serbian'],['st','🇱🇸','Sesotho'],['sn','🇿🇼','Shona'],['sd','🇵🇰','Sindhi'],['si','🇱🇰','Sinhala'],['sk','🇸🇰','Slovak'],['sl','🇸🇮','Slovenian'],['so','🇸🇴','Somali'],['es','🇪🇸','Spanish'],['su','🇮🇩','Sundanese'],['sw','🇹🇿','Swahili'],['sv','🇸🇪','Swedish'],['tg','🇹🇯','Tajik'],['ta','🇮🇳','Tamil'],['te','🇮🇳','Telugu'],['th','🇹🇭','Thai'],['tr','🇹🇷','Turkish'],['uk','🇺🇦','Ukrainian'],['ur','🇵🇰','Urdu'],['uz','🇺🇿','Uzbek'],['vi','🇻🇳','Vietnamese'],['cy','🏴','Welsh'],['xh','🇿🇦','Xhosa'],['yi','🇮🇱','Yiddish'],['yo','🇳🇬','Yoruba'],['zu','🇿🇦','Zulu']
+  ];
+
+  function readTZ() {
+    var tz = null;
+    try { tz = localStorage.getItem(TZ_KEY); } catch (e) {}
+    return TZS.some(function (t) { return t[0] === tz; }) ? tz : "America/Los_Angeles";
+  }
+  function writeTZ(tz) { try { localStorage.setItem(TZ_KEY, tz); } catch (e) {} }
+
+  function clockText(tz) {
+    var d = new Date();
+    var t = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric",
+      minute: "2-digit", second: "2-digit", hour12: true }).format(d);
+    var z = "";
+    try {
+      z = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" })
+        .formatToParts(d).filter(function (p) { return p.type === "timeZoneName"; })[0].value;
+    } catch (e) {}
+    return t + (z ? " " + z : "");
+  }
+
+  function currentLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/en\/([^;]+)/);
+    return m && m[1] ? decodeURIComponent(m[1]) : "en";
+  }
+  function setTransCookie(lang) {
+    var host = location.hostname, parts = [];
+    if (lang === "en") {
+      parts.push("googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/");
+      if (host.indexOf(".") > -1) parts.push("googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=." + host);
+    } else {
+      parts.push("googtrans=/en/" + lang + ";path=/;SameSite=Lax");
+      if (host.indexOf(".") > -1) parts.push("googtrans=/en/" + lang + ";path=/;domain=." + host + ";SameSite=Lax");
+    }
+    parts.forEach(function (c) { document.cookie = c; });
+  }
+  function loadTranslate() {
+    if (document.querySelector("script[data-ft-google-translate]")) return;
+    if (!document.getElementById("google_translate_element")) {
+      var holder = document.createElement("div");
+      holder.id = "google_translate_element";
+      holder.style.cssText = "position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;";
+      document.body.appendChild(holder);
+    }
+    if (typeof window.googleTranslateElementInit !== "function") {
+      window.googleTranslateElementInit = function () {
+        if (!(window.google && google.translate && google.translate.TranslateElement)) return;
+        new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false,
+          includedLanguages: LANGS.map(function (l) { return l[0]; }).join(",") }, "google_translate_element");
+      };
+    }
+    var s = document.createElement("script");
+    s.setAttribute("data-ft-google-translate", "1");
+    s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function applyLang(lang) {
+    if (typeof window.setLang === "function") { window.setLang(lang); return; }
+    setTransCookie(lang);
+    if (lang === "en") { location.reload(); return; }
+    loadTranslate();
+    var tries = 0;
+    (function go() {
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) { combo.value = lang; combo.dispatchEvent(new Event("change", { bubbles: true })); return; }
+      if (++tries < 14) setTimeout(go, 350);
+    })();
+  }
+
+  function buildMeta(root) {
+    var tz = readTZ();
+
+    var covBtn = el("button", { class: "trigger", type: "button", title: "State Coverage Map" }, [
+      el("span", { text: "🗺️" }), el("span", { class: "label-cov", text: "State Coverage" })
+    ]);
+
+    var tzSel = el("select", { class: "msel tz", "aria-label": "Time zone" });
+    TZS.forEach(function (t) { tzSel.appendChild(el("option", { value: t[0], text: t[1] })); });
+    tzSel.value = tz;
+
+    var clock = el("span", { class: "clock", "aria-live": "off" });
+    function tick() { clock.textContent = clockText(tz); }
+    tick(); setInterval(tick, 1000);
+
+    var langSel = el("select", { class: "msel lang", "aria-label": "Language" });
+    LANGS.forEach(function (l) { langSel.appendChild(el("option", { value: l[0], text: l[1] + " " + l[2] })); });
+    var lang = currentLang();
+    langSel.value = LANGS.some(function (l) { return l[0] === lang; }) ? lang : "en";
+    // A language picked on another tool carries over: Google reads the cookie.
+    if (lang !== "en" && typeof window.setLang !== "function") loadTranslate();
+
+    tzSel.addEventListener("change", function () {
+      tz = tzSel.value; writeTZ(tz); tick();
+      if (typeof window.setDispTZ === "function") window.setDispTZ(tz);
+      window.dispatchEvent(new CustomEvent("ft:tz", { detail: tz }));
+    });
+    langSel.addEventListener("change", function () { applyLang(langSel.value); });
+    if (typeof window.setDispTZ === "function") window.setDispTZ(tz);
+
+    // --- State Coverage pop-up: one map page (/state-coverage), framed. ---
+    var frame = null;
+    var closeBtn = el("button", { class: "cov-x", type: "button", "aria-label": "Close", text: "×" });
+    var card = el("div", { class: "cov-card", role: "dialog", "aria-label": "State Coverage Map" }, [
+      el("div", { class: "cov-head" }, [
+        el("div", {}, [
+          el("div", { class: "cov-title", text: "State Coverage Map" }),
+          el("div", { class: "cov-sub", text: "Backend state rules for Level Debt, Elite Legal Practice, and Shield Services." })
+        ]),
+        closeBtn
+      ])
+    ]);
+    var veil = el("div", { class: "cov-veil", hidden: "" }, [card]);
+    root.appendChild(veil);
+
+    function openCov() {
+      if (!frame) {
+        frame = el("iframe", { class: "cov-frame", title: "State Coverage Map", src: "/state-coverage" });
+        card.appendChild(frame);
+      }
+      veil.hidden = false;
+    }
+    function closeCov() { veil.hidden = true; }
+    covBtn.addEventListener("click", function (e) { e.stopPropagation(); veil.hidden ? openCov() : closeCov(); });
+    closeBtn.addEventListener("click", closeCov);
+    veil.addEventListener("click", function (e) { if (e.target === veil) closeCov(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCov(); });
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (!d || d.type !== "ft-use-state" || !/^[A-Z]{2}$/.test(d.code || "")) return;
+      if (frame && e.source !== frame.contentWindow) return;
+      closeCov();
+      if (typeof window.ftUseState === "function") window.ftUseState(d.code);
+      else location.href = "/?state=" + d.code;
+    });
+    window.FTToolkit = window.FTToolkit || {};
+    window.FTToolkit.openCoverage = openCov;
+    window.FTToolkit.closeCoverage = closeCov;
+    document.documentElement.classList.add("ft-toolkit-meta");
+
+    return el("div", { class: "meta" }, [covBtn, tzSel, clock, langSel]);
+  }
+
+  // ── AI Assistant widget ───────────────────────────────────────────────
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Small, safe markdown: escape first, then **bold**, _italic_, bullets.
+  function md(text) {
+    var lines = escapeHtml(text).split(/\n/), out = [], list = false;
+    lines.forEach(function (l) {
+      var b = l.match(/^\s*[-•*]\s+(.*)$/);
+      if (b) { if (!list) { out.push("<ul>"); list = true; } out.push("<li>" + b[1] + "</li>"); return; }
+      if (list) { out.push("</ul>"); list = false; }
+      out.push(l.trim() ? l + "<br>" : "<br>");
+    });
+    if (list) out.push("</ul>");
+    return out.join("").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\W)_(.+?)_(?=\W|$)/g, "$1<em>$2</em>")
+      .replace(/(<br>){3,}/g, "<br><br>");
+  }
+
+  function buildAssistant(root, data) {
+    var level = String(data.user.role || "agent");
+    var onRouter = function () { return !!(window.FTRouter && window.FTRouter.getDeal); };
+    var history = [];
+
+    var fab = el("button", { class: "ai-fab", type: "button", title: "AI Assistant" }, [
+      el("span", { text: "✦" }), el("span", { text: "AI Assistant" })
+    ]);
+    var closeBtn = el("button", { class: "ai-x", type: "button", "aria-label": "Close", text: "×" });
+    var lvlTag = el("span", { class: "lvl", text: level });
+    var head = el("div", { class: "ai-head" }, [
+      el("div", {}, [
+        el("div", { class: "t" }, [document.createTextNode("AI Assistant"), lvlTag]),
+        el("div", { class: "s", text: "Creditors, states, program rules, scripts — ask anything." })
+      ]),
+      closeBtn
+    ]);
+    var log = el("div", { class: "ai-log", "aria-live": "polite" });
+    var chips = el("div", { class: "ai-chips" });
+    var input = el("textarea", { class: "ai-in", rows: "1", placeholder: "e.g. Is Mariner Finance accepted?" });
+    var send = el("button", { class: "ai-send", type: "button", text: "Ask" });
+    var form = el("div", { class: "ai-form" }, [input, send]);
+    var panel = el("div", { class: "ai-panel", hidden: "", role: "dialog", "aria-label": "AI Assistant" }, [head, log, chips, form]);
+    root.appendChild(fab);
+    root.appendChild(panel);
+
+    function say(role, html) {
+      var m = el("div", { class: "ai-msg " + role });
+      m.innerHTML = html;
+      log.appendChild(m);
+      log.scrollTop = log.scrollHeight;
+      return m;
+    }
+    function chip(text, q) {
+      var c = el("button", { class: "ai-chip", type: "button", text: text });
+      c.addEventListener("click", function () {
+        if (q) { input.value = q; ask(); } else { input.value = ""; input.placeholder = text; input.focus(); }
+      });
+      chips.appendChild(c);
+    }
+    function setChips() {
+      chips.innerHTML = "";
+      chip("Look up a creditor");
+      if (onRouter()) {
+        chip("Add creditors from my notes", null);
+        chip("Check this deal", "Check this deal: any creditor, state or debt-type problems for each backend?");
+      } else {
+        chip("Which states are blacked out?", "Which states are blacked out for each backend?");
+      }
+    }
+
+    function open() {
+      panel.hidden = false; fab.hidden = true; setChips();
+      if (!log.childNodes.length) {
+        say("a", md("Hi " + (data.user.name ? data.user.name.split(" ")[0] : "there") + " — ask me about any creditor, debt type, state or program rule." +
+          (onRouter() ? "\n\nOn the Router you can also paste call notes like _Capital One 5000, Discover 3,200, medical 800_ and I'll put those creditors on the deal." : "")));
+      }
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close() { panel.hidden = true; fab.hidden = false; }
+    fab.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+    closeBtn.addEventListener("click", close);
+
+    function ask() {
+      var q = input.value.trim();
+      if (!q || send.disabled) return;
+      input.value = "";
+      say("u", escapeHtml(q).replace(/\n/g, "<br>"));
+      history.push({ role: "user", content: q });
+      var wait = say("a wait", "Thinking…");
+      send.disabled = true;
+      var ctx = { page: onRouter() ? "router" : "other", path: location.pathname };
+      if (onRouter()) { try { ctx.deal = window.FTRouter.getDeal(); } catch (e) {} }
+      fetch("/api/assistant", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ messages: history.slice(-10), context: ctx })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          wait.remove();
+          if (!j || !j.ok) { say("a", md((j && j.error) || "Something went wrong — try again.")); return; }
+          if (j.level && j.level !== level) { level = j.level; lvlTag.textContent = level; }
+          var html = md(j.answer || "");
+          if (j.sources && j.sources.length) {
+            html += '<div class="src">Sources: ' + j.sources.map(function (s) {
+              return s.url ? '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.title) + "</a>" : escapeHtml(s.title);
+            }).join(" · ") + (j.mode === "lookup" ? " · <em>quick lookup</em>" : "") + "</div>";
+          }
+          say("a", html);
+          history.push({ role: "assistant", content: j.answer || "" });
+          if (j.actions && j.actions.length && onRouter() && window.FTRouter.applyActions) {
+            try { window.FTRouter.applyActions(j.actions); } catch (e) { if (window.console) console.warn("[ft-assistant]", e); }
+          }
+        })
+        .catch(function () { wait.remove(); say("a", "Couldn't reach the assistant — check your connection."); })
+        .then(function () { send.disabled = false; input.focus(); });
+    }
+    send.addEventListener("click", ask);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); }
+    });
+
+    window.FTToolkit = window.FTToolkit || {};
+    window.FTToolkit.openAssistant = open;
+    window.FTToolkit.askAssistant = function (q) { open(); input.value = q; ask(); };
+    // A page can lift the button above its own floating buttons and/or open
+    // it docked by default: window.FT_ASSISTANT = { bottom: 130, open: true }.
+    var cfg = window.FT_ASSISTANT || {};
+    if (cfg.bottom) root.host.style.setProperty("--ai-bottom", cfg.bottom + "px");
+    if (cfg.width) panel.style.width = Math.max(320, Math.min(460, cfg.width)) + "px";
+    if (cfg.open) open();
   }
 
   function mount(data) {
@@ -567,6 +939,7 @@
       el("div", { class: "sep" }),
       el("div", { class: "here", text: current ? current.label : "" }),
       el("div", { class: "spacer" }),
+      buildMeta(root),
       toolsBtn,
       el("a", {
         class: "chip", href: data.crm.href, target: "_blank", rel: "noopener",
@@ -578,6 +951,8 @@
     root.appendChild(bar);
     root.appendChild(pop);
     root.appendChild(accPop);
+    try { buildAssistant(root, data); }
+    catch (e) { if (window.console) console.warn("[ft-toolkit] assistant:", e); }
 
     // --- open/close ---
     function place(popup, trigger) {

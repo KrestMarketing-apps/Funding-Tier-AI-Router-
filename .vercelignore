@@ -1,0 +1,7 @@
+# Partner originals (emails, attachments) live in git for history only — never deploy them.
+partner-rules/
+CHANGELOG.md
+# Assistant knowledge SOURCES (the built copies live in api/_knowledge, which
+# is never served statically). Owner/admin notes must not become public URLs.
+knowledge/
+scripts/

@@ -30,7 +30,7 @@ export const PROGRAM_MINIMUMS = {
 //     Cannot accept clients or debts from these states.
 // ─────────────────────────────────────────────────────────────
 
-export const RESTRICTED_STATES = ["ID", "ND", "GA"];
+export const RESTRICTED_STATES = ["ID", "ND"]; // GA accepted as of 2026-11-18
 
 // ─────────────────────────────────────────────────────────────
 //  3. ACCEPTABLE DEBT TYPES
@@ -873,8 +873,8 @@ export default {
 //  import kb from "./knowledgebase.js";
 //
 //  // Check if a state is eligible
-//  kb.checkStateEligibility("GA");
-//  // → { eligible: false, reason: "We cannot accept clients or debts from GA..." }
+//  kb.checkStateEligibility("ID");
+//  // → { eligible: false, reason: "We cannot accept clients or debts from ID..." }
 //
 //  // Check program minimums
 //  kb.checkProgramMinimums({ totalDebt: 8000, monthlyPayment: 300, accountBalance: 150 });

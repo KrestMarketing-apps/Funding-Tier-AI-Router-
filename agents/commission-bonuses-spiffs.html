@@ -373,7 +373,6 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
             <option value="">— Select if checking blocked-state eligibility —</option>
             <option>ID — Idaho (blocked)</option>
             <option>ND — North Dakota (blocked)</option>
-            <option>GA — Georgia (blocked)</option>
             <option value="other">Any other state</option>
           </select>
         </div>
@@ -404,7 +403,7 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
           <div class="policy-h">Chargebacks and clawbacks</div>
           <p class="policy-p">Once the first program payment has cleared and you have been paid, an ordinary cancellation does not take the commission back. <strong>Disputes:</strong> if a client formally disputes or charges back any payment, at any point in the program, all commission and any bonus already paid on that file is clawed back.</p>
           <div class="policy-h">State eligibility</div>
-          <p class="policy-p">Legacy Capital Services is currently <strong>blocked in Idaho, North Dakota, and Georgia</strong>. Route clients in those states to Debt Validation instead.</p>
+          <p class="policy-p">Legacy Capital Services is currently <strong>blocked in Idaho and North Dakota</strong>. Route clients in those states to Debt Validation instead.</p>
           <div class="policy-h">Bonuses that apply</div>
           <p class="policy-p">Debt Resolution deals pool together with Debt Validation deals toward the Daily Hustle and Monthly Volume bonuses, and count toward the Balanced Book Bonus mix. See the Bonuses &amp; SPIFFs tab.</p>
           <div class="policy-h">Commission modifications</div>
@@ -604,7 +603,7 @@ const LC_BANDS = [
   {code:'L6', range:'$30,000 – $49,999', min:30000, max:49999,    total:500, p2:375, p4:125},
   {code:'L7', range:'$50,000+',          min:50000, max:Infinity, total:600, p2:450, p4:150},
 ];
-const LC_BLOCKED = ['ID — Idaho (blocked)','ND — North Dakota (blocked)','GA — Georgia (blocked)'];
+const LC_BLOCKED = ['ID — Idaho (blocked)','ND — North Dakota (blocked)'];
 function lcBandFor(debt){ return LC_BANDS.find(b=>debt>=b.min && debt<=b.max) || null; }
 
 // ── Combined pooled bonuses (Debt Validation + Debt Resolution) ──

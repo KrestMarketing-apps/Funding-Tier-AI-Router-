@@ -1,5 +1,5 @@
 export const routing = {
-  blockedStates: ["ID", "ND", "GA"],
+  blockedStates: ["ID", "ND"], // GA accepted as of 2026-11-18
 
   normalizeState(state) {
     return String(state || "").trim().toUpperCase();

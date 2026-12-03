@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>State Coverage Map — Funding Tier</title>
+  <!-- ONE map for every tool. toolkit.js opens this page in a pop-up from the
+       shared header; it reads its state lists from /lib/program-pricing.js, so
+       a rule changed there shows up here with no other edit. -->
+  <script src="/lib/program-pricing.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+:root{--g:#0f9d8a;--gd:#0b7d6e;--dk:#0f172a;--bl:#1a6ed8;--am:#f59e0b;--rd:#ef4444;--br:#e2e8f0;--bg:#f8fafc;}
+*{box-sizing:border-box;}
+html,body{margin:0;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;color:#0f172a;}
+.state-coverage-mega{display:none;position:fixed;top:62px;right:20px;width:min(1140px,75vw);max-width:calc(100vw - 40px);max-height:calc(100vh - 92px);z-index:5000;background:#fff;border:1px solid rgba(15,23,42,.14);border-radius:18px;box-shadow:0 28px 80px rgba(15,23,42,.34);overflow:hidden;}
+.state-coverage-mega.open{display:block;}
+.state-cov-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;background:linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%);color:#fff;}
+.state-cov-title{font-size:14px;font-weight:950;line-height:1.1;}
+.state-cov-sub{font-size:10px;color:rgba(255,255,255,.72);font-weight:700;margin-top:4px;line-height:1.45;}
+.state-cov-close{width:28px;height:28px;border:none;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer;flex-shrink:0;}
+.state-cov-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--br);background:#f8fafc;}
+.state-cov-tab{border:1.5px solid var(--br);background:#fff;color:#334155;border-radius:999px;padding:7px 10px;font-size:10px;font-weight:950;text-transform:uppercase;letter-spacing:.35px;cursor:pointer;font-family:inherit;}
+.state-cov-tab.active{background:linear-gradient(135deg,var(--g),var(--gd));border-color:var(--g);color:#fff;box-shadow:0 8px 18px rgba(15,157,138,.20);}
+.state-cov-body{padding:14px;overflow:auto;max-height:calc(100vh - 220px);}
+.state-cov-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,.7fr);gap:14px;align-items:stretch;}
+#stateCoverageMap{min-height:560px;border:1px solid var(--br);border-radius:14px;background:#fff;overflow:hidden;}
+.state-cov-detail{border:1.5px solid var(--br);border-radius:14px;background:#fff;padding:13px;display:grid;gap:10px;align-content:start;}
+.state-cov-detail-title{font-size:16px;font-weight:950;color:#0f172a;}
+.state-cov-pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:950;border:1px solid var(--br);}
+.state-cov-pill.green{background:#ecfdf5;color:#0b7d6e;border-color:rgba(15,157,138,.32);}
+.state-cov-pill.red{background:#fef2f2;color:#b91c1c;border-color:rgba(239,68,68,.32);}
+.state-cov-pill.gray{background:#f1f5f9;color:#475569;border-color:#cbd5e1;}
+.state-cov-pill.blue{background:#eff6ff;color:#1a6ed8;border-color:rgba(26,110,216,.32);}
+.state-cov-note{font-size:11px;color:#64748b;line-height:1.55;font-weight:650;background:#f8fafc;border:1px solid var(--br);border-radius:10px;padding:9px 10px;}
+.state-cov-use{width:100%;border:none;border-radius:10px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-size:12px;font-weight:950;padding:10px 12px;cursor:pointer;font-family:inherit;}
+.state-cov-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:10px;font-weight:850;color:#475569;}
+.state-cov-legend span{display:inline-flex;align-items:center;gap:5px;}
+.state-cov-dot{width:10px;height:10px;border-radius:999px;display:inline-block;}
+@media(max-width:1000px){.state-coverage-mega{width:calc(100vw - 24px);right:12px;top:70px;}.state-cov-grid{grid-template-columns:1fr;}#stateCoverageMap{min-height:360px;}}
+/* Page form of the pop-up: always open, fills the frame. */
+.state-coverage-mega{display:block;position:static;width:100%;max-width:none;max-height:none;border:none;border-radius:0;box-shadow:none;}
+.state-cov-body{max-height:none;}
+.ft-embedded .state-cov-head{display:none;}
+  </style>
+</head>
+<body>
+  <div id="stateCoverageMega" class="state-coverage-mega">
+    <div class="state-cov-head">
+      <div>
+        <div class="state-cov-title">State Coverage Map</div>
+        <div class="state-cov-sub">Geographic U.S. map showing backend state rules for Level Debt, Elite Legal Practice, and Shield Services.</div>
+      </div>
+    </div>
+    <div class="state-cov-tabs">
+      <button type="button" class="state-cov-tab active" data-cov-view="level" onclick="renderStateCoverageMap('level')">Level Debt Rules</button>
+      <button type="button" class="state-cov-tab" data-cov-view="legacy" onclick="renderStateCoverageMap('legacy')">Elite Legal Practice Rules</button>
+      <button type="button" class="state-cov-tab" data-cov-view="cs" onclick="renderStateCoverageMap('cs')">Shield Services Rules</button>
+      <button type="button" class="state-cov-tab" data-cov-view="all" onclick="renderStateCoverageMap('all')">All Backend Coverage</button>
+    </div>
+    <div class="state-cov-body">
+      <div class="state-cov-grid">
+        <div>
+          <div id="stateCoverageMap"></div>
+          <div id="stateCoverageLegend" class="state-cov-legend"></div>
+        </div>
+        <div id="stateCoverageDetail" class="state-cov-detail"></div>
+      </div>
+    </div>
+  </div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATE_NAMES={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',GU:'Guam',PR:'Puerto Rico'};
+const LD_BLACKOUT=new Set(FT_PRICING.STATES.ldBlackout);
+const LD_RED=new Set(FT_PRICING.STATES.ldAttorney);
+const CS_BLACKOUT=new Set(FT_PRICING.STATES.csBlackout);
+const LEGACY_BLACKOUT=new Set(FT_PRICING.STATES.legacyBlackout);
+const getLDState=c=>!c?{status:'UNKNOWN',label:'Unknown'}:LD_BLACKOUT.has(c)?{status:'BLACKOUT',label:'Black Out'}:LD_RED.has(c)?{status:'RED',label:'Attorney Model'}:{status:'GREEN',label:'Standard Model'};
+const getCSState=c=>!c?{status:'UNKNOWN',label:'Unknown'}:CS_BLACKOUT.has(c)?{status:'BLACKOUT',label:'Black Out'}:{status:'GREEN',label:'Serviceable'};
+const getLegacyState=c=>!c?{status:'UNKNOWN',label:'Unknown'}:LEGACY_BLACKOUT.has(c)?{status:'BLACKOUT',label:'Not Serviceable'}:{status:'GREEN',label:'Serviceable'};
+const params=new URLSearchParams(location.search);
+const app={sel:(params.get('state')||'CA').toUpperCase()};
+if(window.self!==window.top) document.documentElement.classList.add('ft-embedded');
+
+// "Use XX in Router": inside the header pop-up, hand the state to the page
+// underneath (the Router listens); on its own, open the Router with it.
+function useCoverageState(code){
+  if(!STATE_NAMES[code])return;
+  if(window.self!==window.top){ window.parent.postMessage({type:'ft-use-state',code},'*'); return; }
+  location.href='/?state='+encodeURIComponent(code);
+}
+
+// ── Geographic State Coverage Map ─────────────────────────────────────────
+let stateCoverageView='level';
+const STATE_COVERAGE_MAP_STATES=Object.keys(STATE_NAMES).filter(a=>!['GU','PR'].includes(a));
+function stateCoverageStatus(code, view){
+  const ld=getLDState(code), cs=getCSState(code), lg=getLegacyState(code);
+  if(view==='level'){
+    if(ld.status==='BLACKOUT')return{z:0,label:'Level Debt Blackout',cls:'gray',note:'Level Debt does not service this state under the current state rules.'};
+    if(ld.status==='RED')return{z:1,label:'Red / Attorney Model State',cls:'red',note:'Level Debt routes this state under the attorney model rules.'};
+    return{z:2,label:'Green / Standard State',cls:'green',note:'Level Debt routes this state under standard state rules.'};
+  }
+  if(view==='legacy'){
+    if(lg.status==='BLACKOUT')return{z:0,label:'ELP Blackout',cls:'gray',note:'Elite Legal Practice does not service this state under the current state rules.'};
+    return{z:2,label:'ELP Serviceable',cls:'green',note:'Elite Legal Practice is serviceable in this state under current state rules.'};
+  }
+  if(view==='cs'){
+    if(cs.status==='BLACKOUT')return{z:0,label:'Shield Services Blackout',cls:'gray',note:'Shield Services does not service this state under the current state rules.'};
+    return{z:2,label:'Shield Services Serviceable',cls:'blue',note:'Shield Services is serviceable in this state under current state rules.'};
+  }
+  const count=(ld.status!=='BLACKOUT'?1:0)+(lg.status!=='BLACKOUT'?1:0)+(cs.status!=='BLACKOUT'?1:0);
+  return{z:count,label:count===3?'All 3 Backends':count===2?'2 Backends':count===1?'1 Backend':'No Backend',cls:count===3?'green':count===2?'blue':count===1?'red':'gray',note:`${count} backend${count===1?'':'s'} currently serviceable by state rule.`};
+}
+function stateCoverageColorscale(view){
+  if(view==='level')return [[0,'#cbd5e1'],[0.24,'#cbd5e1'],[0.25,'#0f9d8a'],[1,'#0f9d8a']]; // attorney states = green fill + red stripes (applyAttorneyHatch)
+  if(view==='all')return [[0,'#cbd5e1'],[0.24,'#cbd5e1'],[0.25,'#ef4444'],[0.49,'#ef4444'],[0.50,'#1a6ed8'],[0.74,'#1a6ed8'],[0.75,'#0f9d8a'],[1,'#0f9d8a']];
+  if(view==='cs')return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#1a6ed8'],[1,'#1a6ed8']];
+  if(view==='legacy')return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#0b1f47'],[1,'#0b1f47']];
+  return [[0,'#cbd5e1'],[0.49,'#cbd5e1'],[0.50,'#0f9d8a'],[1,'#0f9d8a']];
+}
+function stateCoverageLegendHtml(view){
+  if(view==='level')return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>Green / Standard</span><span><i class="state-cov-dot" style="background:repeating-linear-gradient(45deg,#0f9d8a 0 3px,#dc2626 3px 5px);outline:1.5px solid #dc2626;"></i>Red Stripes / Attorney Model</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Blackout</span>';
+  if(view==='legacy')return '<span><i class="state-cov-dot" style="background:#0b1f47"></i>ELP Serviceable — dark blue</span><span><i class="state-cov-dot" style="background:#facc15"></i>Yellow state labels</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>ELP Blackout</span>';
+  if(view==='cs')return '<span><i class="state-cov-dot" style="background:#1a6ed8"></i>Shield Services Serviceable</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Shield Services Blackout</span>';
+  return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>All 3</span><span><i class="state-cov-dot" style="background:#1a6ed8"></i>2 Backends</span><span><i class="state-cov-dot" style="background:#ef4444"></i>1 Backend</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>No Backend</span>';
+}
+function renderStateCoverageDetail(code){
+  const box=$('stateCoverageDetail');
+  if(!box)return;
+  const c=code||app.sel||'CA';
+  const ld=getLDState(c), cs=getCSState(c), lg=getLegacyState(c);
+  const pill=(txt,cls)=>`<span class="state-cov-pill ${cls}">${txt}</span>`;
+  const ldCls=ld.status==='BLACKOUT'?'gray':ld.status==='RED'?'red':'green';
+  const csCls=cs.status==='BLACKOUT'?'gray':'blue';
+  const lgCls=lg.status==='BLACKOUT'?'gray':'green';
+  box.innerHTML=`<div class="state-cov-detail-title">${c} — ${esc(STATE_NAMES[c]||c)}</div>
+    <div style="display:grid;gap:8px;">
+      <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Level Debt</div>${pill(ld.status==='RED'?'Red / Attorney Model':ld.status==='BLACKOUT'?'Blackout':'Green / Standard',ldCls)}</div>
+      <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Elite Legal Practice</div>${pill(lg.status==='BLACKOUT'?'Blackout':'Serviceable',lgCls)}</div>
+      <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Shield Services</div>${pill(cs.status==='BLACKOUT'?'Blackout':'Serviceable',csCls)}</div>
+    </div>
+    <button type="button" class="state-cov-use" onclick="useCoverageState('${c}')">Use ${c} in Router</button>
+    <div class="state-cov-note">State coverage is a routing guide only. Final program fit may still depend on enrolled debt amount, creditor type, hardship, account status, documentation, and backend acceptance.</div>`;
+}
+
+const STATE_COVERAGE_CENTERS={
+  AL:[32.8067,-86.7911],AK:[61.3707,-152.4044],AZ:[33.7298,-111.4312],AR:[34.9697,-92.3731],CA:[36.1162,-119.6816],CO:[39.0598,-105.3111],CT:[41.5978,-72.7554],DE:[39.3185,-75.5071],DC:[38.9072,-77.0369],FL:[27.7663,-81.6868],GA:[33.0406,-83.6431],HI:[21.0943,-157.4983],ID:[44.2405,-114.4788],IL:[40.3495,-88.9861],IN:[39.8494,-86.2583],IA:[42.0115,-93.2105],KS:[38.5266,-96.7265],KY:[37.6681,-84.6701],LA:[31.1695,-91.8678],ME:[44.6939,-69.3819],MD:[39.0639,-76.8021],MA:[42.2302,-71.5301],MI:[43.3266,-84.5361],MN:[45.6945,-93.9002],MS:[32.7416,-89.6787],MO:[38.4561,-92.2884],MT:[46.9219,-110.4544],NE:[41.1254,-98.2681],NV:[38.3135,-117.0554],NH:[43.4525,-71.5639],NJ:[40.2989,-74.5210],NM:[34.8405,-106.2485],NY:[42.1657,-74.9481],NC:[35.6301,-79.8064],ND:[47.5289,-99.7840],OH:[40.3888,-82.7649],OK:[35.5653,-96.9289],OR:[44.5720,-122.0709],PA:[40.5908,-77.2098],RI:[41.6809,-71.5118],SC:[33.8569,-80.9450],SD:[44.2998,-99.4388],TN:[35.7478,-86.6923],TX:[31.0545,-97.5635],UT:[40.1500,-111.8624],VT:[44.0459,-72.7107],VA:[37.7693,-78.1700],WA:[47.4009,-121.4905],WV:[38.4912,-80.9545],WI:[44.2685,-89.6165],WY:[42.7560,-107.3025]
+};
+function stateCoverageBackendNames(code,view){
+  const names=[];
+  const ld=getLDState(code), lg=getLegacyState(code), cs=getCSState(code);
+  if((view==='all'||view==='level') && ld.status!=='BLACKOUT') names.push(ld.status==='RED'?'LD-Red':'LD');
+  if((view==='all'||view==='legacy') && lg.status!=='BLACKOUT') names.push('ELP');
+  if((view==='all'||view==='cs') && cs.status!=='BLACKOUT') names.push('CS');
+  return names;
+}
+function selectCoverageState(code){
+  if(!STATE_NAMES[code]) return;
+  app.sel=code;
+  renderStateCoverageDetail(code);
+}
+function renderStateCoverageMap(view){
+  stateCoverageView=view||stateCoverageView||'level';
+  document.querySelectorAll('[data-cov-view]').forEach(b=>b.classList.toggle('active',b.dataset.covView===stateCoverageView));
+  const legend=$('stateCoverageLegend');if(legend)legend.innerHTML=stateCoverageLegendHtml(stateCoverageView);
+  renderStateCoverageDetail(app.sel||'CA');
+  const map=$('stateCoverageMap');if(!map)return;
+  if(!window.Plotly){
+    map.innerHTML='<div style="padding:28px;font-size:13px;color:#92400e;font-weight:800;line-height:1.55;background:#fffbeb;border-radius:14px;">The geographic map needs Plotly to load from cdn.plot.ly. If your deployment blocks that CDN, allow it or host Plotly locally.</div>';
+    return;
+  }
+  const z=STATE_COVERAGE_MAP_STATES.map(st=>stateCoverageStatus(st,stateCoverageView).z);
+  const text=STATE_COVERAGE_MAP_STATES.map(st=>`${st} - ${STATE_NAMES[st]}<br>${stateCoverageStatus(st,stateCoverageView).label}`);
+  const labelStates=STATE_COVERAGE_MAP_STATES.filter(st=>STATE_COVERAGE_CENTERS[st]);
+  const labelHover=labelStates.map(st=>`${st} - ${STATE_NAMES[st]}<br>${stateCoverageStatus(st,stateCoverageView).label}<br>Click to select`);
+  const labelColors=labelStates.map(st=>{
+    if(stateCoverageView==='legacy') return getLegacyState(st).status==='BLACKOUT' ? '#475569' : '#facc15';
+    return '#0f172a';
+  });
+  const labelSizes=labelStates.map(st=>stateCoverageView==='legacy' && getLegacyState(st).status!=='BLACKOUT' ? 10 : 9);
+  const data=[
+    {type:'choropleth',locationmode:'USA-states',locations:STATE_COVERAGE_MAP_STATES,z,zmin:0,zmax:stateCoverageView==='all'?3:2,colorscale:stateCoverageColorscale(stateCoverageView),showscale:false,marker:{line:{color:stateCoverageView==='legacy'?'#ffffff':'#ffffff',width:stateCoverageView==='legacy'?1.2:1}},text,customdata:STATE_COVERAGE_MAP_STATES,hovertemplate:'%{text}<br>Click to select<extra></extra>'},
+    {type:'scattergeo',mode:'text',lon:labelStates.map(st=>STATE_COVERAGE_CENTERS[st][1]),lat:labelStates.map(st=>STATE_COVERAGE_CENTERS[st][0]),text:labelStates,customdata:labelStates,hovertext:labelHover,textposition:'middle center',hovertemplate:'%{hovertext}<extra></extra>',textfont:{size:labelSizes,color:labelColors,family:'Arial Black, Arial, sans-serif'},showlegend:false}
+  ];
+  const layout={geo:{scope:'usa',projection:{type:'albers usa'},showlakes:false,showland:true,landcolor:'#f8fafc',bgcolor:'#ffffff'},margin:{l:0,r:0,t:0,b:0},paper_bgcolor:'#ffffff',plot_bgcolor:'#ffffff',dragmode:'pan',annotations:[{xref:'paper',yref:'paper',x:.01,y:.01,showarrow:false,text:'Click any state or state abbreviation to load backend coverage details.',font:{size:10,color:'#64748b'},align:'left'}]};
+  Plotly.react(map,data,layout,{displayModeBar:true,scrollZoom:true,responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']}).then(()=>applyAttorneyHatch(map));
+  if(!map._ftHatchHooked){map._ftHatchHooked=true;['plotly_afterplot','plotly_relayout','plotly_relayouting'].forEach(ev=>map.on(ev,()=>applyAttorneyHatch(map)));}
+  if(!map._ftClickHooked){map._ftClickHooked=true;map.on('plotly_click',ev=>{const pt=ev?.points?.[0];const code=pt?.location||pt?.customdata;if(code)selectCoverageState(code);});}
+}
+// Red diagonal stripes over Level Debt attorney-model states (they stay green underneath = still serviced).
+function applyAttorneyHatch(map){
+  if(!map)return;
+  map.querySelectorAll('.ft-atty-hatch-layer').forEach(n=>n.remove());
+  if(stateCoverageView!=='level')return;
+  const paths=[...map.querySelectorAll('path.choroplethlocation')].filter(p=>p.__data__&&p.__data__.loc);
+  if(!paths.length)return;
+  // Own <g> next to Plotly's choropleth layer, so Plotly's re-renders never adopt the striped copies.
+  const plotLayer=paths[0].closest('.choroplethlayer')||paths[0].parentNode;
+  const NSg='http://www.w3.org/2000/svg', layer=document.createElementNS(NSg,'g');
+  layer.setAttribute('class','ft-atty-hatch-layer');layer.style.pointerEvents='none';
+  plotLayer.parentNode.insertBefore(layer,plotLayer.nextSibling);
+  const svg=paths[0].ownerSVGElement, NS='http://www.w3.org/2000/svg';
+  if(!document.getElementById('ftAttyHatch')){
+    let defs=svg.querySelector('defs');if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild);}
+    const pat=document.createElementNS(NS,'pattern');
+    pat.setAttribute('id','ftAttyHatch');pat.setAttribute('patternUnits','userSpaceOnUse');
+    pat.setAttribute('width','7');pat.setAttribute('height','7');pat.setAttribute('patternTransform','rotate(45)');
+    const ln=document.createElementNS(NS,'line');
+    ln.setAttribute('x1','0');ln.setAttribute('y1','0');ln.setAttribute('x2','0');ln.setAttribute('y2','7');
+    ln.setAttribute('stroke','#dc2626');ln.setAttribute('stroke-width','2.4');
+    pat.appendChild(ln);defs.appendChild(pat);
+  }
+  paths.forEach(p=>{
+    const code=p.__data__&&p.__data__.loc;
+    if(!code||!LD_RED.has(code)||LD_BLACKOUT.has(code))return;
+    const h=p.cloneNode(false);
+    h.removeAttribute('class');h.removeAttribute('style');h.setAttribute('class','ft-atty-hatch');
+    h.style.fill='url(#ftAttyHatch)';h.style.fillOpacity='1';h.style.stroke='#dc2626';h.style.strokeWidth='1.4';h.style.strokeOpacity='1';h.style.pointerEvents='none';
+    layer.appendChild(h);
+  });
+}
+
+renderStateCoverageMap(params.get('view')||'level');
+</script>
+</body>
+</html>
