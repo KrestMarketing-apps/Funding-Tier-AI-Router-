@@ -30,6 +30,16 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
   - `lib/program-pricing.js` — no change needed (TX already standard, not in blackout or attorney lists)
   - `agents/debt-settlement/level-debt/forth/enrollment-process/index.html` — TX callout added at the plan-account step
 
+### AI Assistant (every tool) + Router layout
+- **AI Assistant** in the shared header on every tool (`toolkit.js` → `api/assistant.js`). Answers creditor / debt-type / state / program / script questions from the knowledge base, by access level:
+  - agent → agent knowledge only; admin → + partner payouts, revenue models, admin tools, this changelog; owner → + `knowledge/owner/` (owner = admin email listed in Vercel setting `FT_OWNER_EMAILS`).
+  - Partner → Funding Tier payouts are filtered out of the agent tier at build time (`scripts/build_knowledge.py`), not just by prompt.
+  - Uses Vercel AI Gateway (`FT_ASSISTANT_MODEL`, default `anthropic/claude-haiku-5.5`); without AI it still answers creditor lookups directly.
+  - On the Router it can put creditors on the deal from call notes and set the state.
+- **Router:** State, Total Enrolled Debt and the route now sit in the sticky bar; the creditor entry table is replaced by a "Creditors on This Deal" list the assistant builds (manual entry still behind "Edit manually").
+- **Milestone Tax agent SOP:** removed "How Funding Tier gets paid" (partner payout terms) from the agent page; moved to admin knowledge (`knowledge/admin/milestone-tax-funding-tier-payout.md`).
+- Rebuild the assistant's knowledge after any rule change: `python3 scripts/build_knowledge.py`.
+
 ### Shared header — State Coverage, time zone, clock and language on every tool
 - `toolkit.js` (the header loaded by every tool, including Agent Ops / Profit Engine / Agent Tools) now carries the strip that used to live only on the Router: **State Coverage** button, time zone picker, live clock, language picker. Time zone is remembered per browser across tools.
 - The map is now ONE page, `/state-coverage`, opened in a pop-up from the header. It reads `lib/program-pricing.js`, so a rule change shows everywhere at once. "Use XX in Router" fills the Router's state when you're on it, or opens the Router with `?state=XX` from any other tool.

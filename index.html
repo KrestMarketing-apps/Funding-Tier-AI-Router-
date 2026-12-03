@@ -423,8 +423,26 @@ body{top:0!important;}
    shared header on every tool. When it has mounted, the Router's own copy of
    that strip steps aside; if the toolkit fails to load, the strip comes back. */
 .ft-toolkit-meta #headerMetaControls{display:none!important;}
-.ft-toolkit-meta .topbar{background:none;box-shadow:none;}
-.ft-toolkit-meta .topbar>div{padding:0!important;}
+/* Sticky deal bar: state, total and the route stay in view while scrolling. */
+.deal-bar{display:grid;grid-template-columns:minmax(220px,300px) minmax(150px,200px) minmax(0,1fr);gap:12px;align-items:end;padding:2px 0 4px;}
+.deal-bar label{display:block;font-size:10.5px;font-weight:800;color:rgba(255,255,255,.78);text-transform:uppercase;letter-spacing:.45px;margin-bottom:5px;}
+.deal-bar .fi{background:#fff;}
+.deal-bar #totalDebt{background:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:8px 14px;font-size:19px;font-weight:900;color:#0b7d6e;line-height:1.25;}
+.deal-route{display:flex;align-items:center;gap:10px;min-width:0;background:rgba(255,255,255,.96);border-radius:12px;padding:6px 10px;min-height:44px;}
+.deal-route #routeBadges{flex:none;margin:0!important;}
+.deal-route #routeReason{flex:1;min-width:0;margin:0!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px!important;line-height:1.45!important;color:#334155!important;}
+@media(max-width:900px){.deal-bar{grid-template-columns:1fr 1fr;}.deal-route{grid-column:1/-1;}}
+.cred-list{display:grid;gap:8px;}
+.cred-item{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--br);border-radius:12px;background:#fff;}
+.cred-item .nm{font-weight:800;color:var(--dk);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cred-item .dt{font-size:11.5px;color:#64748b;font-weight:600;margin-top:2px;}
+.cred-item .amt{font-weight:900;color:var(--dk);font-size:14px;font-variant-numeric:tabular-nums;}
+.cred-item .rm{border:0;background:#f1f5f9;color:#64748b;width:26px;height:26px;border-radius:999px;cursor:pointer;font-size:15px;line-height:1;}
+.cred-item .rm:hover{background:#fee2e2;color:#b91c1c;}
+.cred-empty{padding:16px;border:1.5px dashed var(--br);border-radius:12px;color:#64748b;font-size:13px;line-height:1.55;background:var(--bg);}
+.cred-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.cred-btn{border:1.5px solid var(--br);background:#fff;color:#334155;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer;}
+.cred-btn.primary{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-color:var(--g);}
 
 /* Prospect sizzle scripts */
 .ft-sizzle-box{margin-top:14px;background:linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%);border-radius:14px;padding:14px 16px;color:#fff;box-shadow:0 10px 24px rgba(15,23,42,.16);}
@@ -443,6 +461,21 @@ body{top:0!important;}
   <!-- The logo and "AI Deal Router / Debt Resolution Estimator" lockup used to
        live here. toolkit.js's bar already names the tool, so it was the same
        title twice; the bar now carries only the live controls. -->
+  <div id="dealBar" class="deal-bar">
+    <div style="position:relative;">
+      <label for="stateSearch">State</label>
+      <input id="stateSearch" class="fi" type="text" placeholder="Start typing state&#8230;" autocomplete="off"/>
+      <div id="stateResults" class="drop"></div>
+    </div>
+    <div>
+      <label>Total Enrolled Debt</label>
+      <div id="totalDebt">$0</div>
+    </div>
+    <div class="deal-route">
+      <div id="routeBadges"></div>
+      <div id="routeReason"></div>
+    </div>
+  </div>
   <div style="display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:wrap;">
     <div id="headerMetaControls" style="margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
       <button id="stateCoverageBtn" class="state-coverage-btn" type="button" onclick="toggleStateCoverageMenu()">🗺️ State Coverage</button>
@@ -465,25 +498,24 @@ body{top:0!important;}
 <main style="max-width:1420px;margin:0 auto;padding:20px 20px 60px;display:grid;gap:20px;">
 <div class="workspace">
 
-  <!-- LEFT: inputs -->
+  <!-- LEFT: creditors on this deal. The AI Assistant builds this list from the
+       rep's notes ("Capital One 5000, Discover 3,200…"); the old entry table is
+       still here behind "Edit manually" for when it's needed. -->
   <div class="card">
-    <div class="card-hd">Debt Scenario Inputs</div>
-    <p style="font-size:13px;color:#64748b;margin-bottom:18px;font-weight:500;">Select a state and enter the client's debts to get routing and a program estimate.</p>
-    <div style="display:grid;grid-template-columns:1.4fr .9fr;gap:14px;margin-bottom:18px;">
-      <div style="position:relative;">
-        <label style="display:block;font-size:13px;font-weight:700;color:var(--dk);margin-bottom:6px;">State</label>
-        <input id="stateSearch" class="fi" type="text" placeholder="Start typing state&#8230;" autocomplete="off"/>
-        <div id="stateResults" class="drop"></div>
-      </div>
-      <div>
-        <label style="display:block;font-size:13px;font-weight:700;color:var(--dk);margin-bottom:6px;">Total Enrolled Debt</label>
-        <div id="totalDebt" style="background:rgba(15,157,138,.08);border:1.5px solid var(--g);border-radius:10px;padding:10px 14px;font-size:20px;font-weight:900;color:#0b7d6e;">$0</div>
-      </div>
+    <div class="card-hd" style="justify-content:space-between;">
+      <span>Creditors on This Deal <span id="credCount" style="font-size:12px;color:#64748b;font-weight:700;"></span></span>
+      <button type="button" class="cred-btn" id="credManualBtn" onclick="toggleManualCreditors()">Edit manually</button>
     </div>
+    <div id="credSummary" class="cred-list"></div>
+    <div class="cred-actions">
+      <button type="button" class="cred-btn primary" onclick="window.FTToolkit&&FTToolkit.openAssistant?FTToolkit.openAssistant():toggleManualCreditors(true)">✦ Add creditors with the AI Assistant</button>
+    </div>
+    <div id="manualCreditors" style="display:none;margin-top:14px;">
     <div class="debt-input-shell" style="border:1.5px solid var(--br);border-radius:14px;overflow:visible;">
       <div class="row-hdr"><div>Creditor Name</div><div>Amount</div><div>Debt Type</div><div></div></div>
       <div id="rows" style="display:grid;gap:8px;padding:10px;"></div>
       <div style="padding:0 10px 10px;"><button id="addBtn" class="btn-add" type="button"><span style="font-size:22px;line-height:1;">+</span><span>Add Creditor</span></button></div>
+    </div>
     </div>
   </div>
 
@@ -491,8 +523,6 @@ body{top:0!important;}
   <div style="display:grid;gap:14px;">
     <div class="card">
       <div class="card-hd">Backend Routing</div>
-      <div id="routeBadges" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;"></div>
-      <div id="routeReason" style="font-size:13px;color:#475569;font-weight:500;line-height:1.65;background:var(--bg);border:1px solid var(--br);border-radius:10px;padding:10px 13px;margin-bottom:14px;"></div>
       <div id="providerAvail" style="border:1px solid var(--br);border-radius:12px;overflow:hidden;margin-bottom:10px;"></div>
       <div id="flagsBox" style="display:grid;gap:6px;"></div>
     </div>
@@ -3676,7 +3706,7 @@ function onAmtChange(e){const i=Number(e.target.dataset.i);if(!app.rows[i])retur
 function addRow(){if(app.rows.length>=MAX_ROWS)return;app.rows.push(newRow(nextId++));renderRows();render();}
 function removeRow(i){if(app.rows.length<=1)return;app.rows.splice(i,1);renderRows();render();}
 let lastScenario=null;
-function render(){const c=computeScenario();lastScenario=c;$('totalDebt').textContent=fmt(c.total);refreshRowVisuals();renderPanel(c);renderCSCard(c);renderLDCard(c);renderLegacyCard(c);renderPlanCards(c);renderProgramChoice(c);renderDeliveryProgram(c);renderDeliveryCards(c);renderCmpTable(c);renderClocks();const can=!!(app.sel&&c.total>0&&c.route&&c.route.route&&c.route.route!=='NO OPTION');['pdfBtn','sendBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!can;b.style.opacity=can?1:.5;}});}
+function render(){const c=computeScenario();lastScenario=c;$('totalDebt').textContent=fmt(c.total);renderCredSummary();refreshRowVisuals();renderPanel(c);renderCSCard(c);renderLDCard(c);renderLegacyCard(c);renderPlanCards(c);renderProgramChoice(c);renderDeliveryProgram(c);renderDeliveryCards(c);renderCmpTable(c);renderClocks();const can=!!(app.sel&&c.total>0&&c.route&&c.route.route&&c.route.route!=='NO OPTION');['pdfBtn','sendBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!can;b.style.opacity=can?1:.5;}});}
 async function loadImageAsDataURL(url){
   try{
     const res = await fetch(url, {mode:'cors'});
@@ -4351,6 +4381,40 @@ function useCoverageState(code){
   render();
 }
 window.ftUseState=useCoverageState;
+
+// ── Creditors on This Deal (summary) + AI Assistant bridge ─────────────────
+function credStatus(r){const s=DT_REJ.has(r.dt)?'no':DT_COND.has(r.dt)?'cond':'ok';return DT_ST[s];}
+function renderCredSummary(){
+  const box=$('credSummary');if(!box)return;
+  const rows=app.rows.map((r,i)=>({r,i})).filter(x=>(x.r.cred||'').trim()||num(x.r.amount)>0);
+  const cnt=$('credCount');if(cnt)cnt.textContent=rows.length?`· ${rows.length}`:'';
+  if(!rows.length){box.innerHTML='<div class="cred-empty">No creditors yet. Open the <b>AI Assistant</b> and paste the client\'s debts — e.g. <i>Capital One 5000, Discover 3,200, medical bill 800</i> — and it will add them here and check each one against every backend.</div>';return;}
+  box.innerHTML=rows.map(({r,i})=>{const st=credStatus(r);return `<div class="cred-item"><div style="min-width:0;"><div class="nm">${esc(r.cred||'(unnamed)')}</div><div class="dt">${esc(r.dt||'Unsecured')}${r.secured?' · secured':''}${r.collections?' · collections':''}${r.litigation?' · litigation':''}</div></div><span class="dt-badge ${st.cls}">${st.label}</span><div class="amt">${fmt(num(r.amount))}</div><button type="button" class="rm" title="Remove" onclick="removeCredSummary(${i})">×</button></div>`;}).join('');
+}
+function removeCredSummary(i){if(app.rows.length>1)app.rows.splice(i,1);else app.rows[0]=newRow(nextId++);renderRows();render();}
+function toggleManualCreditors(force){const m=$('manualCreditors'),b=$('credManualBtn');if(!m)return;const open=typeof force==='boolean'?force:m.style.display==='none';m.style.display=open?'block':'none';if(b)b.textContent=open?'Hide manual entry':'Edit manually';}
+function matchDebtType(t){const v=String(t||'').trim().toLowerCase();if(!v)return'Unsecured';const hit=DT_ALL.find(x=>x.t.toLowerCase()===v)||DT_ALL.find(x=>x.t.toLowerCase().includes(v)||v.includes(x.t.toLowerCase()));return hit?hit.t:'Unsecured';}
+function isUntouchedSample(){return app.rows.length===1&&((app.rows[0].cred==='Visa Credit Card'&&String(app.rows[0].amount)==='10000')||(!app.rows[0].cred&&!num(app.rows[0].amount)));}
+window.FTRouter={
+  getDeal(){const c=lastScenario||computeScenario();return{state:app.sel,total:c.total,route:(c.route&&(c.route.route||''))+(c.route&&c.route.reason?' — '+c.route.reason:''),
+    rows:app.rows.filter(r=>num(r.amount)>0||(r.cred||'').trim()).map(r=>({name:r.cred,amount:num(r.amount),debtType:r.dt,secured:!!r.secured,collections:!!r.collections,litigation:!!r.litigation})),
+    debtTypes:DT_ALL.map(x=>x.t)};},
+  applyActions(actions){
+    let changed=false;
+    (actions||[]).forEach(a=>{
+      if(a.type==='set_deal_state'&&STATE_NAMES[a.state]){useCoverageState(a.state);return;}
+      if(a.type==='set_deal_creditors'&&Array.isArray(a.creditors)&&a.creditors.length){
+        const rows=a.creditors.slice(0,MAX_ROWS).map(c=>{const r=newRow(nextId++);r.cred=String(c.name||'');r.amount=String(Math.round(num(c.amount))||'');r.dt=matchDebtType(c.debtType);r.secured=/secured/i.test(r.dt)&&!/unsecured/i.test(r.dt);return r;});
+        if(a.mode==='replace'||isUntouchedSample())app.rows=rows;else app.rows=app.rows.concat(rows).slice(0,MAX_ROWS);
+        changed=true;
+      }
+    });
+    if(changed){renderRows();render();}
+  }
+};
+// Lift the assistant above the Router's own floating buttons; dock it open on wide screens.
+// Docked open only when the margin beside the 1420px page can hold it.
+(function(){const gutter=(window.innerWidth-1420)/2;window.FT_ASSISTANT={bottom:128,open:gutter>=360,width:gutter>=360?gutter-28:420};})();
 
 // Reliable APR/payment adjuster helpers for Current Situation table
 function ftClampApr(v){return Math.min(100,Math.max(5,Math.round(num(v)||28)));}

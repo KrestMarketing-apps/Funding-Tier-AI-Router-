@@ -306,6 +306,51 @@
     .cov-x { width: 30px; height: 30px; border: 0; border-radius: 999px; cursor: pointer;
              background: rgba(255,255,255,.14); color: #fff; font-size: 18px; line-height: 1; }
     .cov-frame { flex: 1; width: 100%; border: 0; display: block; background: #fff; }
+    /* --- AI Assistant ------------------------------------------------------
+       Same widget on every tool. What it KNOWS is decided by /api/assistant
+       from the session (agent / admin / owner), never by this page. */
+    .ai-fab { position: fixed; right: 20px; bottom: var(--ai-bottom, 20px); z-index: 2147482990;
+              display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 700;
+              font-size: 14px; color: #04191c; cursor: pointer; border: 0; border-radius: 999px;
+              padding: 12px 18px; background: linear-gradient(135deg, var(--g2), var(--g3));
+              box-shadow: 0 12px 30px -8px rgba(0,0,0,.55), 0 0 0 3px var(--ring-soft);
+              font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .ai-fab[hidden] { display: none; }
+    .ai-panel { position: fixed; right: 20px; bottom: var(--ai-bottom, 20px); z-index: 2147482991;
+                width: min(420px, calc(100vw - 24px)); height: min(640px, calc(100vh - ${HEIGHT + 40}px));
+                display: flex; flex-direction: column; background: #fff; color: #0f172a;
+                border-radius: 18px; overflow: hidden; border: 1px solid #dbe4ea;
+                box-shadow: 0 30px 70px -20px rgba(2,8,12,.55);
+                font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; }
+    .ai-panel[hidden] { display: none; }
+    .ai-head { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+               padding: 12px 14px; color: #fff;
+               background: linear-gradient(135deg,#0f172a 0%,#0b3b50 55%,#0f9d8a 100%); }
+    .ai-head .t { font-weight: 800; font-size: 14.5px; }
+    .ai-head .s { font-size: 11px; color: rgba(255,255,255,.75); margin-top: 2px; }
+    .ai-head .lvl { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+                    padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.16); margin-left: 6px; }
+    .ai-x { width: 28px; height: 28px; border: 0; border-radius: 999px; cursor: pointer;
+            background: rgba(255,255,255,.14); color: #fff; font-size: 17px; line-height: 1; }
+    .ai-log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .ai-msg { max-width: 92%; padding: 9px 12px; border-radius: 13px; line-height: 1.5; white-space: normal; word-wrap: break-word; }
+    .ai-msg.u { align-self: flex-end; background: #0f9d8a; color: #fff; border-bottom-right-radius: 4px; }
+    .ai-msg.a { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+    .ai-msg.a ul { margin: 4px 0; padding-left: 18px; }
+    .ai-msg .src { margin-top: 6px; font-size: 11px; color: #64748b; }
+    .ai-msg .src a { color: #0b7d6e; }
+    .ai-msg.wait { color: #64748b; font-style: italic; }
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: #fff; }
+    .ai-chip { font: inherit; font-size: 11.5px; font-weight: 650; color: #0b7d6e; cursor: pointer;
+               background: #ecfdf5; border: 1px solid rgba(15,157,138,.3); border-radius: 999px; padding: 5px 10px; }
+    .ai-form { display: flex; gap: 8px; padding: 10px 12px 12px; background: #fff; border-top: 1px solid #eef2f5; }
+    .ai-in { flex: 1; resize: none; font: inherit; font-size: 14px; color: #0f172a; border: 1.5px solid #dbe4ea;
+             border-radius: 11px; padding: 9px 11px; min-height: 42px; max-height: 120px; outline: none; }
+    .ai-in:focus { border-color: #0f9d8a; }
+    .ai-send { font: inherit; font-weight: 800; color: #fff; border: 0; border-radius: 11px; padding: 0 14px;
+               background: linear-gradient(135deg,#0f9d8a,#0b7d6e); cursor: pointer; }
+    .ai-send:disabled { opacity: .5; cursor: default; }
+
     @media (max-width: 1180px) { .clock { display: none; } }
     @media (max-width: 1000px) { select.msel.lang { display: none; } }
     @media (max-width: 860px)  { select.msel.tz { display: none; } .label-cov { display: none; } }
@@ -596,6 +641,139 @@
     return el("div", { class: "meta" }, [covBtn, tzSel, clock, langSel]);
   }
 
+  // ── AI Assistant widget ───────────────────────────────────────────────
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Small, safe markdown: escape first, then **bold**, _italic_, bullets.
+  function md(text) {
+    var lines = escapeHtml(text).split(/\n/), out = [], list = false;
+    lines.forEach(function (l) {
+      var b = l.match(/^\s*[-•*]\s+(.*)$/);
+      if (b) { if (!list) { out.push("<ul>"); list = true; } out.push("<li>" + b[1] + "</li>"); return; }
+      if (list) { out.push("</ul>"); list = false; }
+      out.push(l.trim() ? l + "<br>" : "<br>");
+    });
+    if (list) out.push("</ul>");
+    return out.join("").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\W)_(.+?)_(?=\W|$)/g, "$1<em>$2</em>")
+      .replace(/(<br>){3,}/g, "<br><br>");
+  }
+
+  function buildAssistant(root, data) {
+    var level = String(data.user.role || "agent");
+    var onRouter = function () { return !!(window.FTRouter && window.FTRouter.getDeal); };
+    var history = [];
+
+    var fab = el("button", { class: "ai-fab", type: "button", title: "AI Assistant" }, [
+      el("span", { text: "✦" }), el("span", { text: "AI Assistant" })
+    ]);
+    var closeBtn = el("button", { class: "ai-x", type: "button", "aria-label": "Close", text: "×" });
+    var lvlTag = el("span", { class: "lvl", text: level });
+    var head = el("div", { class: "ai-head" }, [
+      el("div", {}, [
+        el("div", { class: "t" }, [document.createTextNode("AI Assistant"), lvlTag]),
+        el("div", { class: "s", text: "Creditors, states, program rules, scripts — ask anything." })
+      ]),
+      closeBtn
+    ]);
+    var log = el("div", { class: "ai-log", "aria-live": "polite" });
+    var chips = el("div", { class: "ai-chips" });
+    var input = el("textarea", { class: "ai-in", rows: "1", placeholder: "e.g. Is Mariner Finance accepted?" });
+    var send = el("button", { class: "ai-send", type: "button", text: "Ask" });
+    var form = el("div", { class: "ai-form" }, [input, send]);
+    var panel = el("div", { class: "ai-panel", hidden: "", role: "dialog", "aria-label": "AI Assistant" }, [head, log, chips, form]);
+    root.appendChild(fab);
+    root.appendChild(panel);
+
+    function say(role, html) {
+      var m = el("div", { class: "ai-msg " + role });
+      m.innerHTML = html;
+      log.appendChild(m);
+      log.scrollTop = log.scrollHeight;
+      return m;
+    }
+    function chip(text, q) {
+      var c = el("button", { class: "ai-chip", type: "button", text: text });
+      c.addEventListener("click", function () {
+        if (q) { input.value = q; ask(); } else { input.value = ""; input.placeholder = text; input.focus(); }
+      });
+      chips.appendChild(c);
+    }
+    function setChips() {
+      chips.innerHTML = "";
+      chip("Look up a creditor");
+      if (onRouter()) {
+        chip("Add creditors from my notes", null);
+        chip("Check this deal", "Check this deal: any creditor, state or debt-type problems for each backend?");
+      } else {
+        chip("Which states are blacked out?", "Which states are blacked out for each backend?");
+      }
+    }
+
+    function open() {
+      panel.hidden = false; fab.hidden = true; setChips();
+      if (!log.childNodes.length) {
+        say("a", md("Hi " + (data.user.name ? data.user.name.split(" ")[0] : "there") + " — ask me about any creditor, debt type, state or program rule." +
+          (onRouter() ? "\n\nOn the Router you can also paste call notes like _Capital One 5000, Discover 3,200, medical 800_ and I'll put those creditors on the deal." : "")));
+      }
+      setTimeout(function () { input.focus(); }, 30);
+    }
+    function close() { panel.hidden = true; fab.hidden = false; }
+    fab.addEventListener("click", function (e) { e.stopPropagation(); open(); });
+    closeBtn.addEventListener("click", close);
+
+    function ask() {
+      var q = input.value.trim();
+      if (!q || send.disabled) return;
+      input.value = "";
+      say("u", escapeHtml(q).replace(/\n/g, "<br>"));
+      history.push({ role: "user", content: q });
+      var wait = say("a wait", "Thinking…");
+      send.disabled = true;
+      var ctx = { page: onRouter() ? "router" : "other", path: location.pathname };
+      if (onRouter()) { try { ctx.deal = window.FTRouter.getDeal(); } catch (e) {} }
+      fetch("/api/assistant", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ messages: history.slice(-10), context: ctx })
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          wait.remove();
+          if (!j || !j.ok) { say("a", md((j && j.error) || "Something went wrong — try again.")); return; }
+          if (j.level && j.level !== level) { level = j.level; lvlTag.textContent = level; }
+          var html = md(j.answer || "");
+          if (j.sources && j.sources.length) {
+            html += '<div class="src">Sources: ' + j.sources.map(function (s) {
+              return s.url ? '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.title) + "</a>" : escapeHtml(s.title);
+            }).join(" · ") + (j.mode === "lookup" ? " · <em>quick lookup</em>" : "") + "</div>";
+          }
+          say("a", html);
+          history.push({ role: "assistant", content: j.answer || "" });
+          if (j.actions && j.actions.length && onRouter() && window.FTRouter.applyActions) {
+            try { window.FTRouter.applyActions(j.actions); } catch (e) { if (window.console) console.warn("[ft-assistant]", e); }
+          }
+        })
+        .catch(function () { wait.remove(); say("a", "Couldn't reach the assistant — check your connection."); })
+        .then(function () { send.disabled = false; input.focus(); });
+    }
+    send.addEventListener("click", ask);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(); }
+    });
+
+    window.FTToolkit = window.FTToolkit || {};
+    window.FTToolkit.openAssistant = open;
+    window.FTToolkit.askAssistant = function (q) { open(); input.value = q; ask(); };
+    // A page can lift the button above its own floating buttons and/or open
+    // it docked by default: window.FT_ASSISTANT = { bottom: 130, open: true }.
+    var cfg = window.FT_ASSISTANT || {};
+    if (cfg.bottom) root.host.style.setProperty("--ai-bottom", cfg.bottom + "px");
+    if (cfg.width) panel.style.width = Math.max(320, Math.min(460, cfg.width)) + "px";
+    if (cfg.open) open();
+  }
+
   function mount(data) {
     var host = el("div", { id: "ft-toolkit" });
     document.body.appendChild(host);
@@ -773,6 +951,8 @@
     root.appendChild(bar);
     root.appendChild(pop);
     root.appendChild(accPop);
+    try { buildAssistant(root, data); }
+    catch (e) { if (window.console) console.warn("[ft-toolkit] assistant:", e); }
 
     // --- open/close ---
     function place(popup, trigger) {

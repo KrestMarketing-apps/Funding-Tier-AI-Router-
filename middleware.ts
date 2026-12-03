@@ -113,6 +113,10 @@ const RULES: Array<{ prefix: string; roles: Role[] }> = [
   // Exactly this file: the rest of /lib (tool directory, auth) stays admin-only.
   { prefix: "/lib/program-pricing.js", roles: ["admin", "agent"] },
 
+  // AI Assistant. Every signed-in level may ask; WHAT it may answer is decided
+  // inside api/assistant.js from the session (agent / admin / owner).
+  { prefix: "/api/assistant", roles: ["admin", "agent"] },
+
   // State Coverage Map — opened from the shared header on every tool.
   { prefix: "/state-coverage", roles: ["admin", "agent"] },
 
