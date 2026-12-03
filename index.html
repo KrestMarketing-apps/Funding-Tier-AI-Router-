@@ -427,9 +427,25 @@ body{top:0!important;}
 .deal-bar{display:grid;grid-template-columns:minmax(220px,300px) minmax(150px,200px) minmax(0,1fr);gap:12px;align-items:end;padding:2px 0 4px;}
 .deal-bar label{display:block;font-size:10.5px;font-weight:800;color:rgba(255,255,255,.78);text-transform:uppercase;letter-spacing:.45px;margin-bottom:5px;}
 .deal-bar .fi{background:#fff;}
-.deal-bar #totalDebt{background:#fff;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;padding:8px 14px;font-size:19px;font-weight:900;color:#0b7d6e;line-height:1.25;}
+.deal-bar #totalDebtInput{font-size:19px;font-weight:900;color:#0b7d6e;padding:7px 14px;}
+.deal-hl{display:flex;align-items:center;gap:9px;min-width:0;flex:1;padding:2px 4px;}
+.deal-hl+.deal-hl{border-left:1px solid #e2e8f0;padding-left:12px;}
+.deal-hl .ic{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;}
+.deal-hl .k{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.45px;color:#64748b;line-height:1.2;}
+.deal-hl .v{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.deal-hl .v b{color:#0b7d6e;}
+.deal-hl-empty{font-size:12.5px;color:#64748b;font-weight:600;padding:0 4px;}
+.plan-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px;}
+.plan-fact{border:1px solid var(--br);border-radius:10px;padding:8px 10px;background:var(--bg);}
+.plan-fact .k{font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+.plan-fact .v{font-size:12.5px;font-weight:850;color:#0f172a;line-height:1.3;}
+.plan-fact .s{font-size:10px;font-weight:700;color:#64748b;margin-top:2px;}
+.plan-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.plan-tag{font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;}
+.plan-tag.comm{background:#ecfdf5;color:#047857;border:1px solid rgba(16,185,129,.35);}
+.plan-tag.pay{background:#eff6ff;color:#1d4ed8;border:1px solid rgba(37,99,235,.3);}
 .deal-route{display:flex;align-items:center;gap:10px;min-width:0;background:rgba(255,255,255,.96);border-radius:12px;padding:6px 10px;min-height:44px;}
-.deal-route #routeBadges{flex:none;margin:0!important;}
+
 .deal-route #routeReason{flex:1;min-width:0;margin:0!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px!important;line-height:1.45!important;color:#334155!important;}
 @media(max-width:900px){.deal-bar{grid-template-columns:1fr 1fr;}.deal-route{grid-column:1/-1;}}
 .cred-list{display:grid;gap:8px;}
@@ -468,13 +484,10 @@ body{top:0!important;}
       <div id="stateResults" class="drop"></div>
     </div>
     <div>
-      <label>Total Enrolled Debt</label>
-      <div id="totalDebt">$0</div>
+      <label for="totalDebtInput">Total Unsecured Debt</label>
+      <input id="totalDebtInput" class="fi" type="text" inputmode="numeric" placeholder="$0" autocomplete="off"/>
     </div>
-    <div class="deal-route">
-      <div id="routeBadges"></div>
-      <div id="routeReason"></div>
-    </div>
+    <div class="deal-route" id="dealHighlights"></div>
   </div>
   <div style="display:flex;align-items:center;justify-content:flex-end;gap:24px;flex-wrap:wrap;">
     <div id="headerMetaControls" style="margin-left:auto;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
@@ -496,36 +509,17 @@ body{top:0!important;}
 </header>
 
 <main style="max-width:1420px;margin:0 auto;padding:20px 20px 60px;display:grid;gap:20px;">
-<div class="workspace">
+<div class="workspace" style="grid-template-columns:1fr;">
 
-  <!-- LEFT: creditors on this deal. The AI Assistant builds this list from the
-       rep's notes ("Capital One 5000, Discover 3,200…"); the old entry table is
-       still here behind "Edit manually" for when it's needed. -->
-  <div class="card">
-    <div class="card-hd" style="justify-content:space-between;">
-      <span>Creditors on This Deal <span id="credCount" style="font-size:12px;color:#64748b;font-weight:700;"></span></span>
-      <button type="button" class="cred-btn" id="credManualBtn" onclick="toggleManualCreditors()">Edit manually</button>
-    </div>
-    <div id="credSummary" class="cred-list"></div>
-    <div class="cred-actions">
-      <button type="button" class="cred-btn primary" onclick="window.FTToolkit&&FTToolkit.openAssistant?FTToolkit.openAssistant():toggleManualCreditors(true)">✦ Add creditors with the AI Assistant</button>
-    </div>
-    <div id="manualCreditors" style="display:none;margin-top:14px;">
-    <div class="debt-input-shell" style="border:1.5px solid var(--br);border-radius:14px;overflow:visible;">
-      <div class="row-hdr"><div>Creditor Name</div><div>Amount</div><div>Debt Type</div><div></div></div>
-      <div id="rows" style="display:grid;gap:8px;padding:10px;"></div>
-      <div style="padding:0 10px 10px;"><button id="addBtn" class="btn-add" type="button"><span style="font-size:22px;line-height:1;">+</span><span>Add Creditor</span></button></div>
-    </div>
-    </div>
-  </div>
-
-  <!-- RIGHT: routing panel - NOT sticky -->
-  <div style="display:grid;gap:14px;">
-    <div class="card">
-      <div class="card-hd">Backend Routing</div>
-      <div id="providerAvail" style="border:1px solid var(--br);border-radius:12px;overflow:hidden;margin-bottom:10px;"></div>
-      <div id="flagsBox" style="display:grid;gap:6px;"></div>
-    </div>
+  <!-- Creditor list and the old Backend Routing panel were removed from view
+       (Dec 2026): reps enter Total Unsecured Debt in the deal bar instead, and
+       the deal bar shows highest commission / lowest payment. The elements stay
+       here hidden because routing, the AI Assistant and the PDF still use them. -->
+  <div hidden>
+    <span id="credCount"></span><button type="button" id="credManualBtn"></button>
+    <div id="credSummary"></div>
+    <div id="manualCreditors"><div id="rows"></div><button id="addBtn" type="button"></button></div>
+    <div id="providerAvail"></div><div id="flagsBox"></div>
   </div>
 
   <!-- FULL WIDTH: Program Comparison + Commission merged in -->
@@ -533,7 +527,6 @@ body{top:0!important;}
     <div class="card-hd">Program Comparison</div>
     <p style="font-size:13px;color:#64748b;margin-bottom:16px;font-weight:500;">Only currently available and eligible options are shown.</p>
     <div id="planCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start;"></div>
-    <div id="planDiff" style="margin-top:16px;overflow-x:auto;"></div>
     <!-- Spiff bonuses collapsible -->
     <div id="spiffSection" style="display:none;margin-top:16px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--g);">
@@ -2735,6 +2728,39 @@ function commContentHtml(comm,isRec){
   
 function ftLogoFallback(img,txt,color,size){img.style.display='none';img.parentElement.innerHTML='<span style="font-size:'+(size||8)+'px;font-weight:800;color:'+(color||'#64748b')+';">'+txt+'</span>';}
 function logoBox(url,name){const init=name.split(' ').map(w=>w[0]).join('').slice(0,3);return `<div class="logo-sm"><img src="${url}" alt="${name}" onerror="ftLogoFallback(this,'${init}','#64748b',8)"/></div>`;}
+// ── Deal bar highlights: what pays the agent most, what costs the prospect least ──
+function programSummaries(c){
+  const out=[];
+  if(!(c.total>0))return out;
+  if(c.csAvail&&c.csProg){const cm=getCommForCard(c,'CS');out.push({key:'CS',name:'Shield Services',mp:c.csProg.pay,comm:cm?cm.base:0});}
+  if(c.ldAvail){const r=getLDSuccessFeeRate(c),t=getLDSelectedTerm(c.total,r);const cm=getCommForCard(c,'LEVEL');out.push({key:'LEVEL',name:'Level Debt',mp:Math.round(getLDProgramCost(c.total,r,t)/Math.max(1,t)),comm:cm?cm.base:0});}
+  if(c.legacyAvail){const mo=legacyEffectiveMonths(c);const pr=legacyPriced(c.total,legacyState.feeRate,mo,legacyState.splitPay);const cm=getCommForCard(c,'LEGACY');out.push({key:'LEGACY',name:'Elite Legal Practice (ELP)',mp:pr.mp,comm:cm?cm.base:0});}
+  return out;
+}
+function dealPicks(c){
+  const list=programSummaries(c);
+  if(!list.length)return{list,comm:null,pay:null};
+  const comm=list.reduce((a,b)=>b.comm>a.comm?b:a);
+  const pay=list.reduce((a,b)=>b.mp<a.mp?b:a);
+  return{list,comm,pay};
+}
+function renderDealHighlights(c){
+  const box=$('dealHighlights');if(!box)return;
+  const{comm,pay}=dealPicks(c);
+  if(!app.sel||!(c.total>0)){box.innerHTML='<div class="deal-hl-empty">Pick a state and enter total unsecured debt to see program options.</div>';return;}
+  if(!comm){box.innerHTML='<div class="deal-hl-empty">No program is available for this state and debt amount.</div>';return;}
+  box.innerHTML=`<div class="deal-hl" title="Program that pays you the highest commission on this deal"><div class="ic" style="background:#ecfdf5;">💰</div><div style="min-width:0;"><div class="k">Highest Commission</div><div class="v">${esc(comm.name)} · <b>${fmt(comm.comm)}</b></div></div></div>
+  <div class="deal-hl" title="Program with the lowest monthly payment for the prospect"><div class="ic" style="background:#eff6ff;">📉</div><div style="min-width:0;"><div class="k">Lowest Monthly Payment</div><div class="v">${esc(pay.name)} · <b style="color:#1d4ed8;">${fmt(pay.mp)}/mo</b></div></div></div>`;
+}
+function planFactsHtml(c,key){
+  const tags=(()=>{const{comm,pay,list}=dealPicks(c);if(list.length<2)return'';const t=[];if(comm&&comm.key===key)t.push('<span class="plan-tag comm">💰 Highest commission</span>');if(pay&&pay.key===key)t.push('<span class="plan-tag pay">📉 Lowest monthly payment</span>');return t.length?`<div class="plan-tags">${t.join('')}</div>`:'';})();
+  const fact=(k,v,sub)=>`<div class="plan-fact"><div class="k">${k}</div><div class="v">${v}</div>${sub?`<div class="s">${sub}</div>`:''}</div>`;
+  let f='';
+  if(key==='CS')f=fact('Program Type','Debt Validation')+fact('Min Debt',fmt(FT_PRICING.ROUTING.csMin));
+  if(key==='LEVEL'){const pct=Math.round(getLDSuccessFeeRate(c)*100);const attorney=c.lds&&c.lds.status==='RED';f=fact('Program Type','Debt Settlement')+fact('Min Debt',fmt(FT_PRICING.ROUTING.ldMin))+fact('Fee',`${pct}%`,`of enrolled debt · ${app.sel?app.sel+' ':''}${attorney?'attorney-model':'standard'} state`);}
+  if(key==='LEGACY')f=fact('Program Type','Attorney-Led Resolution')+fact('Min Debt',fmt(FT_PRICING.ROUTING.elpMin));
+  return tags+`<div class="plan-facts">${f}</div>`;
+}
 function renderPanel(c){
   // Teal route badge with logo
   const rLogo=c.route.route==='LEVEL'?LD_LOGO:c.route.route==='CONSUMER SHIELD'?CS_LOGO:c.route.route==='LEGACY'?LEGACY_LOGO:'';
@@ -2744,9 +2770,8 @@ function renderPanel(c){
   const badgeHtml=c.route.route&&c.route.route!=='NO OPTION'
     ?`<div class="route-badge" style="background:${badgeBg};">${rLogo?`<img src="${rLogo}" alt=""/>`:''}${rl}</div>`
     :`<span class="rb rb-no">${rl}</span>`;
-  $('routeBadges').innerHTML=badgeHtml;
   setTimeout(detectRouteFromUI, 0);
-  $('routeReason').textContent=c.route.reason||'Enter debts to calculate routing.';
+  renderDealHighlights(c);
 
   // Compact horizontal provider grid
   const providers=[
@@ -2794,6 +2819,7 @@ function renderPlanCards(c){
             <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div style="font-size:18px;font-weight:900;color:var(--g);line-height:1;">${fmt(p.term*p.pay)}</div></div>
           </div>
         </div>
+        ${planFactsHtml(c,'CS')}
       </div>
       <hr class="comm-divider"/>
       <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
@@ -2851,6 +2877,7 @@ function renderPlanCards(c){
             <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;position:relative;overflow:visible;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div class="ld-total-tip" style="font-size:18px;font-weight:900;color:var(--g);line-height:1;"><span>${fmt(_ldTc)}</span>${ldPricingTooltip}</div></div>
           </div>
         </div>
+        ${planFactsHtml(c,'LEVEL')}
       </div>
       <hr class="comm-divider"/>
       <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
@@ -2884,13 +2911,14 @@ function renderPlanCards(c){
           </div>
           <div style="display:flex;gap:8px;align-items:center;">${isRec?'<span class="plan-chip-rec">Recommended</span>':(c.legacyAvail?'<span class="plan-chip-check">✓</span>':'')}</div>
         </div>
-        <div style="border:1.5px solid rgba(109,40,217,.2);border-radius:12px;overflow:hidden;margin-bottom:14px;">
+        <div style="border:1.5px solid rgba(109,40,217,.2);border-radius:12px;overflow:hidden;">
           <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
             <div style="padding:10px 12px;border-right:1px solid rgba(109,40,217,.12);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Payment</div><div style="font-size:18px;font-weight:900;color:#6d28d9;line-height:1;">${fmt(mp)}</div></div>
             <div style="padding:10px 12px;border-right:1px solid rgba(109,40,217,.12);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Length (Months)</div><div style="font-size:18px;font-weight:900;color:#6d28d9;line-height:1;">${mo}<span style="font-size:10px;font-weight:700;vertical-align:middle;"> mo</span></div></div>
             <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div style="font-size:18px;font-weight:900;color:var(--g);line-height:1;">${fmt(tc)}</div></div>
           </div>
         </div>
+        ${planFactsHtml(c,'LEGACY')}
       </div>
       <hr class="comm-divider"/>
       <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
@@ -2929,7 +2957,6 @@ function renderPlanCards(c){
   }
 
   $('planCards').innerHTML=cards.length?cards.join(''):`<div style="grid-column:1/-1;border:1px solid rgba(239,68,68,.3);background:#fef2f2;color:#b91c1c;border-radius:12px;padding:14px;font-weight:700;">No program options available for this state and debt scenario.</div>`;
-  $('planDiff').innerHTML=`<div style="border:1.5px solid var(--br);border-radius:12px;overflow:hidden;"><div style="background:var(--dk);padding:11px 16px;font-size:13px;font-weight:800;color:#fff;">How the Programs Differ</div><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:var(--bg);"><th style="padding:10px 14px;text-align:left;font-weight:800;color:#64748b;border-bottom:1px solid var(--br);">Feature</th><th style="padding:10px 14px;text-align:left;font-weight:800;color:var(--bl);border-bottom:1px solid var(--br);">Shield Services</th><th style="padding:10px 14px;text-align:left;font-weight:800;color:#0b7d6e;border-bottom:1px solid var(--br);">Level Debt</th><th style="padding:10px 14px;text-align:left;font-weight:800;color:#6d28d9;border-bottom:1px solid var(--br);">Elite Legal Practice (ELP)</th></tr></thead><tbody><tr><td style="padding:10px 14px;font-weight:700;border-bottom:1px solid var(--br);">Program Type</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">Debt Validation</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">Debt Settlement</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">Attorney-Led Resolution</td></tr><tr style="background:var(--bg);"><td style="padding:10px 14px;font-weight:700;border-bottom:1px solid var(--br);">Minimum Debt</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">$4,000</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">$7,000</td><td style="padding:10px 14px;border-bottom:1px solid var(--br);">$6,000+</td></tr><tr><td style="padding:10px 14px;font-weight:700;">Service Fee</td><td style="padding:10px 14px;">Fixed by program tier</td><td style="padding:10px 14px;">25–27% of enrolled</td><td style="padding:10px 14px;">Adjustable 35–49%</td></tr></tbody></table></div></div>`;
 }
 
 function renderLDCard(c){
@@ -3706,7 +3733,9 @@ function onAmtChange(e){const i=Number(e.target.dataset.i);if(!app.rows[i])retur
 function addRow(){if(app.rows.length>=MAX_ROWS)return;app.rows.push(newRow(nextId++));renderRows();render();}
 function removeRow(i){if(app.rows.length<=1)return;app.rows.splice(i,1);renderRows();render();}
 let lastScenario=null;
-function render(){const c=computeScenario();lastScenario=c;$('totalDebt').textContent=fmt(c.total);renderCredSummary();refreshRowVisuals();renderPanel(c);renderCSCard(c);renderLDCard(c);renderLegacyCard(c);renderPlanCards(c);renderProgramChoice(c);renderDeliveryProgram(c);renderDeliveryCards(c);renderCmpTable(c);renderClocks();const can=!!(app.sel&&c.total>0&&c.route&&c.route.route&&c.route.route!=='NO OPTION');['pdfBtn','sendBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!can;b.style.opacity=can?1:.5;}});}
+function syncTotalInput(total){const el=$('totalDebtInput');if(!el||document.activeElement===el)return;el.value=total>0?fmt(total):'';}
+function setTotalUnsecured(v){const n=Math.max(0,Math.round(num(String(v).replace(/[^0-9.]/g,''))));const r=newRow(nextId++);r.cred='';r.amount=n?String(n):'';app.rows=[r];renderRows();render();}
+function render(){const c=computeScenario();lastScenario=c;syncTotalInput(c.total);renderCredSummary();refreshRowVisuals();renderPanel(c);renderCSCard(c);renderLDCard(c);renderLegacyCard(c);renderPlanCards(c);renderProgramChoice(c);renderDeliveryProgram(c);renderDeliveryCards(c);renderCmpTable(c);renderClocks();const can=!!(app.sel&&c.total>0&&c.route&&c.route.route&&c.route.route!=='NO OPTION');['pdfBtn','sendBtn'].forEach(id=>{const b=$(id);if(b){b.disabled=!can;b.style.opacity=can?1:.5;}});}
 async function loadImageAsDataURL(url){
   try{
     const res = await fetch(url, {mode:'cors'});
@@ -4465,6 +4494,12 @@ function init(){
   {const t=$('tzSel');if(t){if(![...t.options].some(o=>o.value===dispTZ))t.add(new Option(`Auto-detect: ${dispTZ.split('/').pop().replace(/_/g,' ')}`,dispTZ),0);t.value=dispTZ;}}
   const qs=new URLSearchParams(location.search).get('state');
   if(qs&&STATE_NAMES[qs.toUpperCase()]){app.sel=qs.toUpperCase();if(ss)ss.value=`${app.sel} - ${STATE_NAMES[app.sel]}`;}
+  const tdi=$('totalDebtInput');
+  if(tdi){
+    tdi.addEventListener('input',()=>setTotalUnsecured(tdi.value));
+    tdi.addEventListener('blur',()=>{const t=lastScenario?lastScenario.total:0;tdi.value=t>0?fmt(t):'';});
+    tdi.addEventListener('keydown',e=>{if(e.key==='Enter')tdi.blur();});
+  }
   renderRows();render();
   setInterval(renderClocks,1000);
 }
