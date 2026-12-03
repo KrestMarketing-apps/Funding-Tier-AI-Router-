@@ -32,5 +32,9 @@ export default async function handler(req, res) {
     // an agent's browser never receives these links at all.
     support: session.role === "admin" ? SUPPORT : [],
     crm: CRM,
+    // IANA zone Vercel derives from the visitor's IP (e.g. "America/Chicago").
+    // The header's auto-detect time zone uses it when the device itself
+    // only reports UTC.
+    ipTimeZone: req.headers["x-vercel-ip-timezone"] || null,
   });
 }

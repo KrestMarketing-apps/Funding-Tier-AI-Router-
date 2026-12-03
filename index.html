@@ -1397,7 +1397,7 @@ const DT_ALL=[];
 Object.entries(DT_CATS).forEach(([cat,types])=>types.forEach(t=>DT_ALL.push({t,cat,s:DT_REJ.has(t)?'no':DT_COND.has(t)?'cond':'ok'})));
 const DT_ST={ok:{label:'Accepted',cls:'b-ok'},cond:{label:'Conditional',cls:'b-cond'},no:{label:'Not accepted',cls:'b-no'}};
 // ── Timezone / Language globals ────────────────────────────────────────────
-let dispTZ='America/Los_Angeles';
+let dispTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Los_Angeles';}catch(e){return 'America/Los_Angeles';}})();
 let _selectingState=false;
 let legacyAdjOpen=false;
 function setDispTZ(tz){dispTZ=tz;renderClocks();if(lastScenario)renderPanel(lastScenario);}
@@ -4461,7 +4461,8 @@ function init(){
   document.addEventListener('click',e=>{if(!e.target.closest('.ci')&&!e.target.closest('[data-cr]'))document.querySelectorAll('[data-cr]').forEach(b=>{b.innerHTML='';b.className='drop';});if(!e.target.closest('.dt-inp')&&!e.target.closest('.dt-panel'))document.querySelectorAll('.dt-panel').forEach(p=>p.className='dt-panel');if(!e.target.closest('#stateSearch')&&!e.target.closest('#stateResults')){const sr=$('stateResults');if(sr){sr.innerHTML='';sr.className='drop';}}});
   // Shared time zone (set from the header on any tool) and ?state=XX from the
   // State Coverage map opened on another tool.
-  try{const tz=localStorage.getItem('ft.tz');if(tz){dispTZ=tz;const t=$('tzSel');if(t)t.value=tz;}}catch(e){}
+  try{const tz=localStorage.getItem('ft.tz');if(tz)dispTZ=tz;}catch(e){}
+  {const t=$('tzSel');if(t){if(![...t.options].some(o=>o.value===dispTZ))t.add(new Option(`Auto-detect: ${dispTZ.split('/').pop().replace(/_/g,' ')}`,dispTZ),0);t.value=dispTZ;}}
   const qs=new URLSearchParams(location.search).get('state');
   if(qs&&STATE_NAMES[qs.toUpperCase()]){app.sel=qs.toUpperCase();if(ss)ss.value=`${app.sel} - ${STATE_NAMES[app.sel]}`;}
   renderRows();render();
