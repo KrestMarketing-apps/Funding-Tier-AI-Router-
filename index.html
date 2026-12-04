@@ -435,15 +435,6 @@ body{top:0!important;}
 .deal-hl .v{font-size:13.5px;font-weight:900;color:#0f172a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .deal-hl .v b{color:#0b7d6e;}
 .deal-hl-empty{font-size:12.5px;color:#64748b;font-weight:600;padding:0 4px;}
-.plan-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px;}
-.plan-fact{border:1px solid var(--br);border-radius:10px;padding:8px 10px;background:var(--bg);}
-.plan-fact .k{font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
-.plan-fact .v{font-size:12.5px;font-weight:850;color:#0f172a;line-height:1.3;}
-.plan-fact .s{font-size:10px;font-weight:700;color:#64748b;margin-top:2px;}
-.plan-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-.plan-tag{font-size:10.5px;font-weight:900;border-radius:999px;padding:3px 9px;}
-.plan-tag.comm{background:#ecfdf5;color:#047857;border:1px solid rgba(16,185,129,.35);}
-.plan-tag.pay{background:#eff6ff;color:#1d4ed8;border:1px solid rgba(37,99,235,.3);}
 .deal-route{display:flex;align-items:center;gap:10px;min-width:0;background:rgba(255,255,255,.96);border-radius:12px;padding:6px 10px;min-height:44px;}
 
 .deal-route #routeReason{flex:1;min-width:0;margin:0!important;background:none!important;border:0!important;padding:0!important;font-size:12.5px!important;line-height:1.45!important;color:#334155!important;}
@@ -468,6 +459,62 @@ body{top:0!important;}
 .ft-sizzle-list{margin-top:10px;padding-left:18px;display:grid;gap:6px;font-size:12px;line-height:1.62;font-weight:650;color:rgba(255,255,255,.86);}
 .ft-sizzle-note{margin-top:10px;font-size:10.5px;line-height:1.55;color:#fde68a;font-weight:750;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:8px 10px;}
 
+
+/* ── Program cards (Dec 2026): six shared rows, aligned across cards ── */
+.pc-intro{font-size:12.5px;color:#64748b;margin-bottom:16px;font-weight:600;}
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-rows:auto;column-gap:16px;row-gap:16px;align-items:stretch;}
+.pcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;padding:0;border-radius:16px;}
+.pcard.rec{border:1.5px solid var(--br)!important;box-shadow:0 6px 20px rgba(15,23,42,.05)!important;}
+.pcard:hover{transform:none;}
+.pcard>div{padding-left:16px;padding-right:16px;min-width:0;}
+.pc-head{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:12px;min-height:62px;}
+.pc-title{flex:1;min-width:0;}
+.pc-title .n{font-size:15px;font-weight:900;color:var(--dk);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-title .s{font-size:11.5px;font-weight:650;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-aside{flex:none;text-align:right;}
+.pc-fee{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;}
+.pc-fee b{font-size:11px;font-weight:900;color:#0b7d6e;}
+.pc-fee span{font-size:9.5px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.3px;}
+.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px;padding:0!important;border:1px solid var(--br);border-radius:12px;overflow:visible;}
+.pc-stat{padding:10px 8px;text-align:center;border-right:1px solid var(--br);position:relative;}
+.pc-stat:last-child{border-right:0;}
+.pc-stat.tot{background:rgba(15,157,138,.06);border-radius:0 11px 11px 0;}
+.pc-stat .k{font-size:9.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;}
+.pc-stat .v{font-size:19px;font-weight:900;color:var(--dk);line-height:1.1;font-variant-numeric:tabular-nums;}
+.pc-stat .v small{font-size:11px;font-weight:800;color:#64748b;}
+.pc-stat.tot .v{color:#0b7d6e;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:38px;padding-top:8px;padding-bottom:6px;}
+.plan-tag{font-size:10.5px;font-weight:850;border-radius:999px;padding:3px 9px;}
+.plan-tag.comm{background:#ecfdf5;color:#047857;border:1px solid rgba(16,185,129,.35);}
+.plan-tag.pay{background:#eff6ff;color:#1d4ed8;border:1px solid rgba(37,99,235,.3);}
+.pc-first{border-top:1px solid var(--br);padding-top:12px;padding-bottom:12px;}
+.pc-first .k,.pc-comm .k{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.45px;color:#64748b;margin-bottom:3px;}
+.pc-first .v{font-size:15px;font-weight:900;color:var(--dk);}
+.pc-first .v span{font-size:11.5px;font-weight:700;color:#64748b;}
+.pc-first .l,.pc-comm .l{font-size:11.5px;font-weight:650;color:#475569;margin-top:3px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pc-first .l.g{color:#0b7d6e;font-weight:800;}
+.pc-comm{background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 60%,#0f766e 100%);padding-top:12px;padding-bottom:12px;}
+.pc-comm .k{color:rgba(255,255,255,.7);}
+.pc-comm .v{font-size:22px;font-weight:900;color:#86efac;line-height:1.15;font-variant-numeric:tabular-nums;}
+.pc-comm .l{color:rgba(255,255,255,.88);}
+.pc-comm .l.dim{color:rgba(255,255,255,.6);}
+.pc-comm.pc-comm-none{display:none;}
+.pc-adjust{padding-top:12px;padding-bottom:16px;display:flex;flex-direction:column;gap:10px;}
+.pc-ctl-hd{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:800;color:#334155;margin-bottom:4px;}
+.pc-ctl-hd b{font-weight:900;color:var(--dk);}
+.pc-ctl input[type=range]{width:100%;}
+.pc-ctl-ft{display:flex;justify-content:space-between;font-size:10px;font-weight:650;color:#94a3b8;margin-top:1px;}
+.pc-note{font-size:11.5px;font-weight:650;color:#64748b;}
+.pc-warn{font-size:11px;font-weight:800;color:#b91c1c;background:#fef2f2;border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:6px 9px;}
+.pc-toggle{display:flex;align-items:center;gap:9px;font-size:11.5px;font-weight:800;color:#334155;cursor:pointer;}
+.pc-toggle small{display:block;font-size:10px;font-weight:650;color:#94a3b8;}
+.pc-toggle input{position:absolute;opacity:0;width:0;height:0;}
+.pc-toggle .sw{flex:none;width:34px;height:20px;border-radius:999px;background:#cbd5e1;position:relative;transition:.15s;}
+.pc-toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.15s;}
+.pc-toggle input:checked+.sw{background:#6d28d9;}
+.pc-toggle input:checked+.sw::after{left:16px;}
+.pcard.pc-off{filter:grayscale(1);opacity:.55;}
+.pc-ld .pc-stat .ttp-body{min-width:300px;}
 </style>
 </head>
 <body>
@@ -525,8 +572,8 @@ body{top:0!important;}
   <!-- FULL WIDTH: Program Comparison + Commission merged in -->
   <div class="card workspace-full">
     <div class="card-hd">Program Comparison</div>
-    <p style="font-size:13px;color:#64748b;margin-bottom:16px;font-weight:500;">Only currently available and eligible options are shown.</p>
-    <div id="planCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start;"></div>
+    <p class="pc-intro">Only eligible programs are shown. Commissions are estimates — NSFs, chargebacks and first-payment clear rates can change what is paid.</p>
+    <div id="planCards" class="pc-grid"></div>
     <!-- Spiff bonuses collapsible -->
     <div id="spiffSection" style="display:none;margin-top:16px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--g);">
@@ -1727,7 +1774,9 @@ function legacyEffectiveMonths(c){
 }
 // Shortest realistic ELP term shown as "fastest": never the 1-month edge case.
 function legacyShortestMonths(total, f, splitPay){return legacyClampMonths(total, f, 12, splitPay);}
-function legacyCommAtFee(baseTotal,f){return Math.round(baseTotal*(f/0.40));}
+// ELP closer commission is the flat band amount at any fee (agent-tools payRules.ts,
+// closerPay) — it used to be scaled by fee/40%, which overstated it at 49%.
+function legacyCommAtFee(baseTotal,f){return baseTotal;}
 function legacyDefaultMonths(total, feeRate, csMp, ldMp, splitPay = false){
   const serviceFeeTotal = legacyTotalServiceFee(total, feeRate);
   const maxMo = legacyMaxMonths(total, feeRate, splitPay);
@@ -2646,121 +2695,105 @@ const UNIVERSAL_CLAWBACK = 'No clawback for ordinary cancellation — if a clien
 // payment does not clear, so Level commission is only final after payment 2.
 const LEVEL_CLAWBACK = 'Level Debt takes back its payout if the client\u2019s 2nd program payment does not clear, so this commission is final once payment 2 clears; a cancellation or failed payment 2 before then is deducted from your next payment. If a client formally disputes or charges back any payment, at any point in the program, all commission and any bonus already paid on that file will be clawed back.';
 
+// ── Estimated commission for the signed-in closer ─────────────────────────────
+// /agent-tools/api/my-comp (Agent Tools, same session) says whether this person
+// earns deal commission at all (BPO / hourly reps do not) and their Level Debt
+// volume so far this month, which sets their Level tier. Until it answers, or if
+// it cannot, everyone sees the Tier 1 estimate.
+window.FT_MYCOMP=window.FT_MYCOMP||null;
+const LD_COMM_TIERS=[{id:1,min:0,rate:0.0100},{id:2,min:1000000,rate:0.0115},{id:3,min:2000000,rate:0.0130}];
+function ldTierFor(vol){let t=LD_COMM_TIERS[0];LD_COMM_TIERS.forEach(x=>{if(vol>=x.min)t=x;});return t;}
+function isCommissionable(){const m=window.FT_MYCOMP;return !(m&&m.ok&&m.commissionable===false);}
+function loadMyComp(){
+  fetch('/agent-tools/api/my-comp',{credentials:'same-origin',headers:{accept:'application/json'}})
+    .then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null)
+    .then(d=>{if(d&&d.ok){window.FT_MYCOMP=d;if(typeof render==='function')render();}})
+    .catch(()=>{});
+}
 function getCommForCard(c,key){
+  if(!isCommissionable())return null;
   const total=c.total;
   if(key==='CS'&&c.csAvail&&c.csProg){
-    const bandTotal=c.csProg.comm.total;
-    return{
-      base:bandTotal,
-      baseWhen:'20th of the month after Payment 1 clears',
-      grandTotal:bandTotal,
-      clawback:UNIVERSAL_CLAWBACK,
-      note:`Flat rate. Program ${c.csProg.k}`, isLD:false
-    };
+    return{base:c.csProg.comm.total,basis:`Flat · Shield Program ${c.csProg.k}`,when:'Paid the 20th of the month after the 1st payment clears'};
   }
   if(key==='LEVEL'&&c.ldAvail){
-    const base=Math.round(total*0.010),t2=Math.round(total*0.0115),t3=Math.round(total*0.013);
-    return{
-      base, baseWhen:'1st of the following month (Payment 1 clears 1st\u201315th) or 15th of the following month (clears 16th\u2013end of month)',
-      grandTotal:base,
-      clawback:LEVEL_CLAWBACK,
-      note:`T1 ${fmt(base)} · T2 ${fmt(t2)} · T3 ${fmt(t3)}`,
-      isLD:true, t2, t3
-    };
+    const m=window.FT_MYCOMP;const known=!!(m&&m.ok);
+    const vol=(known?Number(m.levelVolume)||0:0)+total;
+    const t=ldTierFor(vol);const next=LD_COMM_TIERS.find(x=>x.min>vol);
+    const base=Math.round(total*t.rate);
+    const basis=`Tier ${t.id} · ${(t.rate*100).toFixed(2)}% of ${fmt(total)}`+(known?'':' (default tier)');
+    const hint=next?`${fmt(next.min-vol)} more Level volume this month → Tier ${next.id}`:'Top tier this month';
+    return{base,basis,hint,when:'Clears 1st–15th → paid the 1st · 16th–end → paid the 15th'};
   }
   if(key==='LEGACY'&&c.legacyAvail){
     const band=getLegacyComm(total);if(!band)return null;
-    const bandTotal=legacyCommAtFee(band.total,legacyState.feeRate);
-    return{
-      base:bandTotal,
-      baseWhen:'20th of the month after Payment 1 clears',
-      grandTotal:bandTotal,
-      clawback:UNIVERSAL_CLAWBACK,
-      note:`Band ${band.code} @ ${Math.round(legacyState.feeRate*100)}% fee`, isLD:false
-    };
+    return{base:band.total,basis:`Flat · ELP Band ${band.code}`,when:'Paid the 20th of the month after the 1st payment clears'};
   }
   return null;
 }
 
-function commContentHtml(comm,isRec){
-  if(!comm)return `<div style="font-size:11px;color:rgba(255,255,255,.72);padding:4px 0;">Commission data not available for this scenario.</div>`;
-  let noteLine=comm.note?`<div style="font-size:10px;color:rgba(255,255,255,.76);font-weight:700;margin-top:10px;line-height:1.55;">${comm.note}</div>`:'';
-  let rows='';
-  if(comm.isLD){
-    rows=`<tr style="border-bottom:1px solid rgba(255,255,255,.10);">
-      <td style="padding:10px 12px;color:#fff;font-weight:800;">Tier 1</td>
-      <td style="padding:10px 12px;font-size:18px;font-weight:900;color:#86efac;text-align:right;">${fmt(comm.base)}</td>
-      <td style="padding:10px 12px;text-align:right;max-width:150px;"><span style="font-size:11px;font-weight:800;color:rgba(255,255,255,.82);">${comm.baseWhen}</span></td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,.10);opacity:.92;">
-      <td style="padding:10px 12px;color:rgba(255,255,255,.82);font-weight:800;">Tier 2</td>
-      <td style="padding:10px 12px;font-size:16px;font-weight:900;color:#5eead4;text-align:right;">${fmt(comm.t2)}</td>
-      <td style="padding:10px 12px;text-align:right;"><span style="font-size:10px;color:rgba(255,255,255,.62);font-weight:700;">$1M–$1.99M/mo</span></td>
-    </tr>
-    <tr>
-      <td style="padding:10px 12px;color:rgba(255,255,255,.7);font-weight:800;">Tier 3</td>
-      <td style="padding:10px 12px;font-size:16px;font-weight:900;color:#2dd4bf;text-align:right;">${fmt(comm.t3)}</td>
-      <td style="padding:10px 12px;text-align:right;"><span style="font-size:10px;color:rgba(255,255,255,.62);font-weight:700;">$2M+/mo</span></td>
-    </tr>`;
-  } else {
-    rows=`<tr>
-      <td style="padding:10px 12px;color:#fff;font-weight:800;">Base</td>
-      <td style="padding:10px 12px;font-size:18px;font-weight:900;color:#86efac;text-align:right;">${fmt(comm.base)}</td>
-      <td style="padding:10px 12px;text-align:right;max-width:150px;"><span style="font-size:11px;font-weight:800;color:rgba(255,255,255,.82);">${comm.baseWhen}</span></td>
-    </tr>`;
+// ── 1st payment target date ───────────────────────────────────────────────────
+// Funding Tier rule for every backend: first draft as early as the client can
+// make it (business day after their next paycheck), never more than 21 days out.
+//   Shield: same day allowed.
+//   ELP: same day only by debit card (client calls ELP); ACH from next business day.
+//   Level: next business day; CA clients have a 2-day right to cancel, so the
+//          contract is active — and can draft — on day 3.
+function _d0(d){const x=new Date(d);x.setHours(12,0,0,0);return x;}
+function _addDays(d,n){const x=_d0(d);x.setDate(x.getDate()+n);return x;}
+function _nextBiz(d){let x=_d0(d);while(x.getDay()===0||x.getDay()===6)x=_addDays(x,1);return x;}
+function _prevBiz(d){let x=_d0(d);while(x.getDay()===0||x.getDay()===6)x=_addDays(x,-1);return x;}
+function _fd(d,wd){return d.toLocaleDateString('en-US',wd?{weekday:'short',month:'short',day:'numeric'}:{month:'short',day:'numeric'});}
+function firstPayPlan(key,state){
+  const today=_d0(new Date());
+  let earliest,note='';
+  if(key==='CS'){earliest=_nextBiz(today);note='Same day allowed';}
+  else if(key==='LEGACY'){earliest=_nextBiz(_addDays(today,1));note='Same day by debit card only (client calls ELP)';}
+  else{
+    if(state==='CA'){earliest=_nextBiz(_addDays(today,3));note='CA: 2-day right to cancel — drafts from day 3';}
+    else{earliest=_nextBiz(_addDays(today,1));note='Next business day at the earliest';}
   }
-  return `<div class="comm-block-inner">
-    <div class="comm-inline-hd">Agent Commission <span style="font-size:20px;font-weight:900;color:#86efac;margin-left:6px;">${fmt(comm.grandTotal)}</span></div>
-    <div style="border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.05);min-height:150px;">
-      <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
-        <thead><tr style="background:rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.10);">
-          <th style="padding:8px 12px;text-align:left;font-size:10px;font-weight:800;color:rgba(255,255,255,.70);text-transform:uppercase;letter-spacing:.5px;">Payment</th>
-          <th style="padding:8px 12px;text-align:right;font-size:10px;font-weight:800;color:rgba(255,255,255,.70);text-transform:uppercase;letter-spacing:.5px;">Amount</th>
-          <th style="padding:8px 12px;text-align:right;font-size:10px;font-weight:800;color:rgba(255,255,255,.70);text-transform:uppercase;letter-spacing:.5px;">When Paid</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    ${noteLine}
-  </div>`;
+  const latest=_prevBiz(_addDays(today,21));
+  // When to have it clear to get paid soonest.
+  let payLine='';
+  const y=earliest.getFullYear(),mo=earliest.getMonth();
+  if(key==='LEVEL'){
+    if(earliest.getDate()<=15){payLine=`Clears by ${_fd(new Date(y,mo,15))} → you're paid ${_fd(new Date(y,mo+1,1))}`;}
+    else{payLine=`Clears by ${_fd(new Date(y,mo+1,0))} → you're paid ${_fd(new Date(y,mo+1,15))}`;}
+  }else{
+    payLine=`Clears by ${_fd(new Date(y,mo+1,0))} → you're paid ${_fd(new Date(y,mo+1,20))}`;
+  }
+  return{earliest,latest,note,payLine};
 }
-  
-  
-function ftLogoFallback(img,txt,color,size){img.style.display='none';img.parentElement.innerHTML='<span style="font-size:'+(size||8)+'px;font-weight:800;color:'+(color||'#64748b')+';">'+txt+'</span>';}
-function logoBox(url,name){const init=name.split(' ').map(w=>w[0]).join('').slice(0,3);return `<div class="logo-sm"><img src="${url}" alt="${name}" onerror="ftLogoFallback(this,'${init}','#64748b',8)"/></div>`;}
-// ── Deal bar highlights: what pays the agent most, what costs the prospect least ──
+
+// ── Deal bar highlights ───────────────────────────────────────────────────────
 function programSummaries(c){
   const out=[];
   if(!(c.total>0))return out;
-  if(c.csAvail&&c.csProg){const cm=getCommForCard(c,'CS');out.push({key:'CS',name:'Shield Services',mp:c.csProg.pay,comm:cm?cm.base:0});}
-  if(c.ldAvail){const r=getLDSuccessFeeRate(c),t=getLDSelectedTerm(c.total,r);const cm=getCommForCard(c,'LEVEL');out.push({key:'LEVEL',name:'Level Debt',mp:Math.round(getLDProgramCost(c.total,r,t)/Math.max(1,t)),comm:cm?cm.base:0});}
-  if(c.legacyAvail){const mo=legacyEffectiveMonths(c);const pr=legacyPriced(c.total,legacyState.feeRate,mo,legacyState.splitPay);const cm=getCommForCard(c,'LEGACY');out.push({key:'LEGACY',name:'Elite Legal Practice (ELP)',mp:pr.mp,comm:cm?cm.base:0});}
+  if(c.csAvail&&c.csProg){const cm=getCommForCard(c,'CS');out.push({key:'CS',name:'Shield Services',mp:c.csProg.pay,tc:c.csProg.pay*c.csProg.term,comm:cm?cm.base:0});}
+  if(c.ldAvail){const r=getLDSuccessFeeRate(c),t=getLDSelectedTerm(c.total,r),tc=getLDProgramCost(c.total,r,t);const cm=getCommForCard(c,'LEVEL');out.push({key:'LEVEL',name:'Level Debt',mp:Math.round(tc/Math.max(1,t)),tc,comm:cm?cm.base:0});}
+  if(c.legacyAvail){const mo=legacyEffectiveMonths(c);const pr=legacyPriced(c.total,legacyState.feeRate,mo,legacyState.splitPay);const cm=getCommForCard(c,'LEGACY');out.push({key:'LEGACY',name:'Elite Legal Practice',mp:pr.mp,tc:pr.tc,comm:cm?cm.base:0});}
   return out;
 }
 function dealPicks(c){
   const list=programSummaries(c);
-  if(!list.length)return{list,comm:null,pay:null};
-  const comm=list.reduce((a,b)=>b.comm>a.comm?b:a);
+  if(!list.length)return{list,comm:null,pay:null,cost:null};
+  const comm=isCommissionable()?list.reduce((a,b)=>b.comm>a.comm?b:a):null;
   const pay=list.reduce((a,b)=>b.mp<a.mp?b:a);
-  return{list,comm,pay};
+  const cost=list.reduce((a,b)=>b.tc<a.tc?b:a);
+  return{list,comm,pay,cost};
 }
 function renderDealHighlights(c){
   const box=$('dealHighlights');if(!box)return;
-  const{comm,pay}=dealPicks(c);
+  const{comm,pay,cost}=dealPicks(c);
   if(!app.sel||!(c.total>0)){box.innerHTML='<div class="deal-hl-empty">Pick a state and enter total unsecured debt to see program options.</div>';return;}
-  if(!comm){box.innerHTML='<div class="deal-hl-empty">No program is available for this state and debt amount.</div>';return;}
-  box.innerHTML=`<div class="deal-hl" title="Program that pays you the highest commission on this deal"><div class="ic" style="background:#ecfdf5;">💰</div><div style="min-width:0;"><div class="k">Highest Commission</div><div class="v">${esc(comm.name)} · <b>${fmt(comm.comm)}</b></div></div></div>
-  <div class="deal-hl" title="Program with the lowest monthly payment for the prospect"><div class="ic" style="background:#eff6ff;">📉</div><div style="min-width:0;"><div class="k">Lowest Monthly Payment</div><div class="v">${esc(pay.name)} · <b style="color:#1d4ed8;">${fmt(pay.mp)}/mo</b></div></div></div>`;
+  if(!pay){box.innerHTML='<div class="deal-hl-empty">No program is available for this state and debt amount.</div>';return;}
+  const first=comm
+    ?`<div class="deal-hl" title="Program that pays you the highest estimated commission on this deal"><div class="ic" style="background:#ecfdf5;">💰</div><div style="min-width:0;"><div class="k">Highest Est. Commission</div><div class="v">${esc(comm.name)} · <b>${fmt(comm.comm)}</b></div></div></div>`
+    :`<div class="deal-hl" title="Program with the lowest total cost for the prospect"><div class="ic" style="background:#ecfdf5;">🏷️</div><div style="min-width:0;"><div class="k">Lowest Total Cost</div><div class="v">${esc(cost.name)} · <b>${fmt(cost.tc)}</b></div></div></div>`;
+  box.innerHTML=first+`<div class="deal-hl" title="Program with the lowest monthly payment for the prospect"><div class="ic" style="background:#eff6ff;">📉</div><div style="min-width:0;"><div class="k">Lowest Monthly Payment</div><div class="v">${esc(pay.name)} · <b style="color:#1d4ed8;">${fmt(pay.mp)}/mo</b></div></div></div>`;
 }
-function planFactsHtml(c,key){
-  const tags=(()=>{const{comm,pay,list}=dealPicks(c);if(list.length<2)return'';const t=[];if(comm&&comm.key===key)t.push('<span class="plan-tag comm">💰 Highest commission</span>');if(pay&&pay.key===key)t.push('<span class="plan-tag pay">📉 Lowest monthly payment</span>');return t.length?`<div class="plan-tags">${t.join('')}</div>`:'';})();
-  const fact=(k,v,sub)=>`<div class="plan-fact"><div class="k">${k}</div><div class="v">${v}</div>${sub?`<div class="s">${sub}</div>`:''}</div>`;
-  let f='';
-  if(key==='CS')f=fact('Program Type','Debt Validation')+fact('Min Debt',fmt(FT_PRICING.ROUTING.csMin));
-  if(key==='LEVEL'){const pct=Math.round(getLDSuccessFeeRate(c)*100);const attorney=c.lds&&c.lds.status==='RED';f=fact('Program Type','Debt Settlement')+fact('Min Debt',fmt(FT_PRICING.ROUTING.ldMin))+fact('Fee',`${pct}%`,`of enrolled debt · ${app.sel?app.sel+' ':''}${attorney?'attorney-model':'standard'} state`);}
-  if(key==='LEGACY')f=fact('Program Type','Attorney-Led Resolution')+fact('Min Debt',fmt(FT_PRICING.ROUTING.elpMin));
-  return tags+`<div class="plan-facts">${f}</div>`;
-}
+
 function renderPanel(c){
   // Teal route badge with logo
   const rLogo=c.route.route==='LEVEL'?LD_LOGO:c.route.route==='CONSUMER SHIELD'?CS_LOGO:c.route.route==='LEGACY'?LEGACY_LOGO:'';
@@ -2797,167 +2830,105 @@ function renderCSCard(c){
   $('csActiveDetail').innerHTML=`<div style="background:rgba(26,110,216,.06);border:2px solid var(--bl);border-radius:12px;padding:16px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><div><span style="font-size:15px;font-weight:900;color:var(--bl);">CS Program ${p.k}</span><span style="font-size:12px;color:#64748b;margin-left:10px;">${p.range}</span></div><span class="pill p-b">Active Program</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center;margin-bottom:14px;">${[['Monthly Payment',fmt(p.pay),'per month'],['Program Length',`${p.term} mo`,'total term'],['Total Cost',fmt(p.term*p.pay),`${fmt(p.pay)} x ${p.term}`]].map(([l,v,s])=>`<div><div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;">${l}</div><div style="font-size:22px;font-weight:900;color:var(--bl);margin-top:4px;">${v}</div><div style="font-size:11px;color:#94a3b8;margin-top:2px;">${s}</div></div>`).join('')}</div><div style="font-size:12px;color:#334155;line-height:1.8;"><div style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Program Explanation</div><ul style="padding-left:18px;display:grid;gap:6px;"><li>Shield Services uses a fixed monthly structure, so the client knows the payment and estimated program term up front.</li><li>This option is often useful when the priority is stability, predictability, and a lower-friction monthly commitment.</li><li>The program is not a loan, and results vary based on the client’s circumstances and enrolled accounts.</li><li>It can help organize unsecured debt into a simpler plan while preserving a clearer monthly budget.</li></ul></div></div>`;
   $('csTileGrid').innerHTML=CS_PROGS.map(pr=>`<div class="cs-tile${pr.k===p.k?' act':''}"><div style="font-size:12px;font-weight:800;color:${pr.k===p.k?'var(--bl)':'#64748b'};">Prog ${pr.k}</div><div style="font-size:9px;color:#94a3b8;margin-top:1px;">${pr.range}</div><div style="font-size:18px;font-weight:900;color:${pr.k===p.k?'var(--bl)':'var(--dk)'};margin-top:5px;">${fmt(pr.pay)}</div><div style="font-size:11px;color:#64748b;margin-top:1px;">${pr.term} mo</div></div>`).join('');
 }
+// ── Program cards ─────────────────────────────────────────────────────────────
+// Every card has the same six rows, laid on a shared grid (subgrid) so each row
+// lines up across cards: head · numbers · tags · 1st payment · commission · adjust.
+function pcStat(label,val,cls){return `<div class="pc-stat${cls?' '+cls:''}"><div class="k">${label}</div><div class="v">${val}</div></div>`;}
+function pcCard(o){
+  const showComm=isCommissionable();
+  const fp=o.fp;
+  return `<div class="plan-card-v pcard ${o.cls}${o.isRec?' rec':''}"${o.id?` id="${o.id}"`:''}${o.off?' data-off="1"':''}>
+    <div class="pc-head">
+      <div class="logo-sm"><img src="${o.logo}" alt="" onerror="ftLogoFallback(this,'${o.init}','#64748b',8)"/></div>
+      <div class="pc-title"><div class="n">${o.name}</div><div class="s">${o.sub}</div></div>
+      <div class="pc-aside">${o.aside||''}</div>
+    </div>
+    <div class="pc-stats">${o.stats}</div>
+    <div class="pc-tags">${o.tags||''}</div>
+    <div class="pc-first">${fp?`<div class="k">1st Payment Target</div>
+      <div class="v">${_fd(fp.earliest,true)} <span>– latest ${_fd(fp.latest)}</span></div>
+      <div class="l">${esc(fp.note)}</div>
+      ${showComm?`<div class="l g">${esc(fp.payLine)}</div>`:''}`:''}</div>
+    ${showComm?`<div class="pc-comm">${o.comm?`<div class="k">Estimated Commission</div>
+      <div class="v">${fmt(o.comm.base)}</div>
+      <div class="l">${esc(o.comm.basis)}</div>
+      <div class="l dim">${esc(o.comm.hint||o.comm.when)}</div>`:'<div class="k">Estimated Commission</div><div class="l">Not available for this scenario.</div>'}</div>`:'<div class="pc-comm pc-comm-none"></div>'}
+    <div class="pc-adjust">${o.adjust||''}</div>
+  </div>`;
+}
 function renderPlanCards(c){
   const cards=[];
+  const picks=dealPicks(c);
+  const tagsFor=key=>{
+    if(picks.list.length<2)return'';const t=[];
+    if(picks.comm&&picks.comm.key===key)t.push('<span class="plan-tag comm">💰 Highest commission</span>');
+    if(picks.pay&&picks.pay.key===key)t.push('<span class="plan-tag pay">📉 Lowest payment</span>');
+    return t.join('');
+  };
 
   if(c.csAvail&&c.csProg){
-    const p=c.csProg,isRec=c.route.route==='CONSUMER SHIELD';
-    const comm=getCommForCard(c,'CS');
-    cards.push(`<div class="plan-card-v pc-cs${isRec?' rec':''}">
-      <div class="plan-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="logo-sm"><img src="${CS_LOGO}" alt="CS"/></div>
-            <div><span style="font-size:14px;font-weight:900;">Shield Services</span></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">${isRec?'<span class="plan-chip-rec">Recommended</span>':'<span class="plan-chip-check">✓</span>'}</div>
-        </div>
-        <div style="border:1.5px solid rgba(26,110,216,.25);border-radius:12px;overflow:hidden;">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
-            <div style="padding:10px 12px;border-right:1px solid rgba(26,110,216,.15);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Payment</div><div style="font-size:18px;font-weight:900;color:var(--bl);line-height:1;">${fmt(p.pay)}</div></div>
-            <div style="padding:10px 12px;border-right:1px solid rgba(26,110,216,.15);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Length (Months)</div><div style="font-size:18px;font-weight:900;color:var(--bl);line-height:1;">${p.term}<span style="font-size:10px;font-weight:700;vertical-align:middle;"> mo</span></div></div>
-            <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div style="font-size:18px;font-weight:900;color:var(--g);line-height:1;">${fmt(p.term*p.pay)}</div></div>
-          </div>
-        </div>
-        ${planFactsHtml(c,'CS')}
-      </div>
-      <hr class="comm-divider"/>
-      <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
-    </div>`);
+    const p=c.csProg;
+    cards.push(pcCard({cls:'pc-cs',isRec:c.route.route==='CONSUMER SHIELD',logo:CS_LOGO,init:'SS',name:'Shield Services',
+      sub:`Debt Validation · ${fmt(FT_PRICING.ROUTING.csMin)} min`,
+      stats:pcStat('Payment',fmt(p.pay))+pcStat('Length',`${p.term}<small> mo</small>`)+pcStat('Total',fmt(p.term*p.pay),'tot'),
+      tags:tagsFor('CS'),fp:firstPayPlan('CS',app.sel),comm:getCommForCard(c,'CS'),
+      adjust:`<div class="pc-note">Fixed pricing — Program ${p.k} (${esc(p.range)}).</div>`}));
   }
 
   if(c.ldAvail){
-    const mt = getLDMaxTerm(c.total);
-    const minTerm = getLDMinTerm(c.total);
-    const minDraft = getLDMinDraft(c.total);
-    const forthPlanRule = getLDForthPlanRule(c.total);
-    // c.feeRate is 0 whenever the recommended route is not LEVEL, which used to
-    // price this card off a $0 program fee. Derive the rate from the state.
-    const _ldRate = getLDSuccessFeeRate(c);
-    const _ldMaxT = getLDEffectiveMaxTerm(c.total, _ldRate);
-    const selectedTerm = getLDSelectedTerm(c.total, _ldRate);
-    const _ldTc = getLDProgramCost(c.total, _ldRate, selectedTerm);
-    const _ldReserve = c.total * LD_SETTLEMENT_PCT;
-    const _ldFee = c.total * _ldRate;
-    const _ldGateway = LD_GATEWAY_FEE_MONTHLY * selectedTerm + LD_GATEWAY_SETUP_FEE;
-    const _ldLegal = LD_LEGAL_FEE_MONTHLY * selectedTerm;
-    const _ldFeePct = Math.round(_ldRate * 100);
-    const _ldModelLabel = c.lds.status === 'RED' ? 'RED / ATTORNEY MODEL STATE' : 'GREEN STATE';
-    const _ldModelClass = c.lds.status === 'RED' ? 'red' : 'green';
-    const mp = Math.round(_ldTc / Math.max(1, selectedTerm));
-    const isRec = c.route.route === 'LEVEL';
-    const comm=getCommForCard(c,'LEVEL');
-    const forthTooltip = `<strong>FORTH CRM Plan: ${esc(forthPlanRule.planType)}</strong><br>${esc(forthPlanRule.instruction)}`;
+    const minTerm=getLDMinTerm(c.total);
+    const _ldRate=getLDSuccessFeeRate(c);
+    const _ldMaxT=getLDEffectiveMaxTerm(c.total,_ldRate);
+    const selectedTerm=getLDSelectedTerm(c.total,_ldRate);
+    const _ldTc=getLDProgramCost(c.total,_ldRate,selectedTerm);
+    const _ldReserve=c.total*LD_SETTLEMENT_PCT,_ldFee=c.total*_ldRate;
+    const _ldGateway=LD_GATEWAY_FEE_MONTHLY*selectedTerm+LD_GATEWAY_SETUP_FEE,_ldLegal=LD_LEGAL_FEE_MONTHLY*selectedTerm;
+    const _ldFeePct=Math.round(_ldRate*100);
+    const attorney=c.lds.status==='RED';
+    const _ldModelLabel=attorney?'RED / ATTORNEY MODEL STATE':'GREEN STATE',_ldModelClass=attorney?'red':'green';
+    const mp=Math.round(_ldTc/Math.max(1,selectedTerm));
+    const minDraft=getLDMinDraft(c.total);
+    const forthPlanRule=getLDForthPlanRule(c.total);
+    const forthTooltip=`<strong>FORTH CRM Plan: ${esc(forthPlanRule.planType)}</strong><br>${esc(forthPlanRule.instruction)}`;
     const ldPricingTooltip = `<div class="ld-price-pop"><div class="ld-price-pop-hd"><div class="ld-price-pop-title">Pricing Breakdown</div><span class="ld-model-pill ${_ldModelClass}">${_ldModelLabel}</span></div><div class="ld-price-pop-row"><span>Estimated settlement reserve</span><strong>${fmt(_ldReserve)} <span style="color:#64748b;font-weight:850;">50%</span></strong></div><div class="ld-price-pop-row"><span>${c.lds.status==='RED'?'Attorney-model success fee':'Success fee'}</span><strong>${fmt(_ldFee)} <span style="color:#64748b;font-weight:850;">${_ldFeePct}%</span></strong></div><div class="ld-price-pop-row"><span>Gateway &mdash; $${LD_GATEWAY_FEE_MONTHLY}/mo &times; ${selectedTerm} + $${LD_GATEWAY_SETUP_FEE} setup</span><strong>${fmt(_ldGateway)}</strong></div><div class="ld-price-pop-row"><span>Legal plan &mdash; $${LD_LEGAL_FEE_MONTHLY}/mo &times; ${selectedTerm}</span><strong>${fmt(_ldLegal)}</strong></div><div class="ld-price-pop-row ld-price-pop-total"><span>Total estimated program cost</span><strong>${fmt(_ldTc)}</strong></div><div class="ld-price-pop-note">Estimate only. Results, fees, timelines, settlement amounts, and creditor participation can vary by individual situation.</div></div>`;
-    cards.push(`<div class="plan-card-v pc-ld${isRec?' rec':''}">
-      <div class="plan-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="logo-sm"><img src="${LD_LOGO}" alt="LD"/></div>
-            <div><span style="font-size:14px;font-weight:900;">Level Debt</span></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;"><span class="ld-model-pill ${_ldModelClass}">${_ldModelLabel}</span>${isRec?'<span class="plan-chip-rec">Recommended</span>':'<span class="plan-chip-check">✓</span>'}</div>
-        </div>
-        <div style="border:1.5px solid rgba(15,157,138,.25);border-radius:12px;overflow:visible;position:relative;z-index:50;">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;overflow:visible;">
-            <div style="padding:10px 12px;border-right:1px solid rgba(15,157,138,.15);background:#fff;text-align:center;position:relative;overflow:visible;">
-              <div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Payment</div>
-              <div class="ttp" style="font-size:18px;font-weight:900;color:#0b7d6e;line-height:1;cursor:help;">
-                <span>${fmt(mp)}</span>
-                <span class="ttp-body">${forthTooltip}</span>
-              </div>
-            </div>
-            <div style="padding:10px 12px;border-right:1px solid rgba(15,157,138,.15);background:#fff;text-align:center;position:relative;overflow:visible;">
-              <div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Length (Months)</div>
-              <div class="ttp" style="font-size:18px;font-weight:900;color:#0b7d6e;line-height:1;cursor:help;">
-                <span>${selectedTerm}<span style="font-size:10px;font-weight:700;vertical-align:middle;"> mo</span></span>
-                <span class="ttp-body">${forthTooltip}</span>
-              </div>
-            </div>
-            <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;position:relative;overflow:visible;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div class="ld-total-tip" style="font-size:18px;font-weight:900;color:var(--g);line-height:1;"><span>${fmt(_ldTc)}</span>${ldPricingTooltip}</div></div>
-          </div>
-        </div>
-        ${planFactsHtml(c,'LEVEL')}
-      </div>
-      <hr class="comm-divider"/>
-      <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
-      <div class="ld-term-slider-wrap" style="margin:14px 18px 18px 18px;">
-        <div class="ld-term-slider-head">
-          <div class="ld-term-slider-label">Adjust Program Length</div>
-          <div class="ld-term-slider-value">${selectedTerm} months → ${fmt(mp)}/mo</div>
-        </div>
+    cards.push(pcCard({cls:'pc-ld',isRec:c.route.route==='LEVEL',logo:LD_LOGO,init:'LD',name:'Level Debt',
+      sub:`Debt Settlement · ${fmt(FT_PRICING.ROUTING.ldMin)} min`,
+      aside:`<div class="pc-fee" title="Level Debt success fee for ${esc(app.sel||'')} — ${attorney?'attorney-model':'standard'} state"><b>${_ldFeePct}% fee</b><span>${attorney?'attorney state':'standard state'}</span></div>`,
+      stats:pcStat('Payment',`<span class="ttp" style="cursor:help;"><span>${fmt(mp)}</span><span class="ttp-body">${forthTooltip}</span></span>`)
+        +pcStat('Length',`${selectedTerm}<small> mo</small>`)
+        +`<div class="pc-stat tot"><div class="k">Total</div><div class="v ld-total-tip"><span>${fmt(_ldTc)}</span>${ldPricingTooltip}</div></div>`,
+      tags:tagsFor('LEVEL'),fp:firstPayPlan('LEVEL',app.sel),comm:getCommForCard(c,'LEVEL'),
+      adjust:`<div class="pc-ctl"><div class="pc-ctl-hd"><span>Program Length</span><b>${selectedTerm} mo → ${fmt(mp)}/mo</b></div>
         <input type="range" class="rng-g" min="${minTerm}" max="${_ldMaxT}" value="${selectedTerm}" step="1" oninput="updateLDTerm(this.value)">
-        <div class="ld-term-slider-note">Allowed Level Debt term range for ${fmt(c.total)} enrolled debt: ${minTerm}–${_ldMaxT} months. This slider defaults to the maximum available term based on the debt amount and the ${fmt(minDraft)}/mo minimum monthly program deposit.</div>
-      </div>
-    </div>`);
+        <div class="pc-ctl-ft"><span>${minTerm} mo</span><span>${_ldMaxT} mo (${fmt(minDraft)}/mo min)</span></div></div>`}));
   }
 
-
   {
-    const isRec=c.route.route==='LEGACY';
     const total=c.total,feeRate=legacyState.feeRate;
     const maxMo=legacyMaxMonths(total,feeRate,legacyState.splitPay),minMo=legacyMinMonths();
     const mo=total>0?legacyEffectiveMonths(c):minMo;
-    const pricedLg=legacyPriced(total,feeRate,mo,legacyState.splitPay);
-    const tc=pricedLg.tc, mp=pricedLg.mp;const feeLabel=Math.round(feeRate*100);
-    const comm=getCommForCard(c,'LEGACY');
-    const cardStyle = c.legacyAvail ? '' : ' style="filter:grayscale(1);opacity:.5;"';
-    cards.push(`<div class="plan-card-v pc-lg${isRec?' rec':''}" id="legacyPlanCard"${cardStyle}>
-      <div class="plan-body">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <div class="logo-sm"><img src="${LEGACY_LOGO}" alt="Legacy" onerror="ftLogoFallback(this,'LCS','#6d28d9',8)"/></div>
-            <div><span style="font-size:14px;font-weight:900;">Elite Legal Practice (ELP)</span></div>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">${isRec?'<span class="plan-chip-rec">Recommended</span>':(c.legacyAvail?'<span class="plan-chip-check">✓</span>':'')}</div>
-        </div>
-        <div style="border:1.5px solid rgba(109,40,217,.2);border-radius:12px;overflow:hidden;">
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
-            <div style="padding:10px 12px;border-right:1px solid rgba(109,40,217,.12);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Payment</div><div style="font-size:18px;font-weight:900;color:#6d28d9;line-height:1;">${fmt(mp)}</div></div>
-            <div style="padding:10px 12px;border-right:1px solid rgba(109,40,217,.12);background:#fff;text-align:center;"><div style="font-size:9px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Length (Months)</div><div style="font-size:18px;font-weight:900;color:#6d28d9;line-height:1;">${mo}<span style="font-size:10px;font-weight:700;vertical-align:middle;"> mo</span></div></div>
-            <div style="padding:10px 12px;background:rgba(15,157,138,.07);text-align:center;"><div style="font-size:9px;font-weight:700;color:#0b7d6e;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">Total</div><div style="font-size:18px;font-weight:900;color:var(--g);line-height:1;">${fmt(tc)}</div></div>
-          </div>
-        </div>
-        ${planFactsHtml(c,'LEGACY')}
-      </div>
-      <hr class="comm-divider"/>
-      <div class="plan-comm-block${isRec?' rec-comm':''}">${commContentHtml(comm,isRec)}</div>
-      <div class="legacy-calc" style="margin:14px 18px 18px 18px;">
-        <div style="margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;color:#334155;">Service Fee</span><span style="font-size:11px;font-weight:800;color:#6d28d9;">${feeLabel}%</span></div>
-          <input type="range" class="rng-p" min="35" max="49" value="${feeLabel}" step="1" oninput="updateLegacyCalc(this.value,null)" ${c.legacyAvail?'':'disabled'}>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;margin-top:1px;"><span>35% (most affordable)</span><span>49% (max)</span></div>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 12px 0;padding:10px 12px;border:1.5px solid ${legacyState.splitPay?'rgba(109,40,217,.45)':'var(--br)'};border-radius:12px;background:${legacyState.splitPay?'linear-gradient(135deg,rgba(109,40,217,.13),rgba(15,157,138,.06))':'#fff'};box-shadow:${legacyState.splitPay?'0 6px 18px rgba(109,40,217,.12)':'none'};">
-          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:${legacyState.splitPay?'#6d28d9':'#e2e8f0'};color:${legacyState.splitPay?'#fff':'#64748b'};font-size:12px;font-weight:900;flex-shrink:0;">⇄</span>
-            <div>
-              <div style="font-size:12px;font-weight:900;color:${legacyState.splitPay?'#6d28d9':'#334155'};line-height:1.2;">Split Pay</div>
-              <div style="font-size:10px;color:#64748b;font-weight:700;margin-top:2px;">Two monthly drafts instead of one</div>
-            </div>
-            <div class="ttp" style="margin-left:2px;">
-              <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;background:#e2e8f0;color:#475569;font-size:11px;font-weight:900;cursor:help;">?</span>
-              <div class="ttp-body">Monthly cost includes:<br>$80 maintenance fee<br>$4 draft fee per transaction<br><br>Standard: 1 draft = $84/month<br>Split Pay: 2 drafts = $88/month</div>
-            </div>
-          </div>
-          <label style="position:relative;display:inline-flex;align-items:center;width:48px;height:26px;flex-shrink:0;cursor:${c.legacyAvail?'pointer':'not-allowed'};opacity:${c.legacyAvail?'1':'.45'};">
-            <input type="checkbox" ${legacyState.splitPay?'checked':''} onchange="updateLegacyCalc(null,null,this.checked)" ${c.legacyAvail?'':'disabled'} style="opacity:0;width:0;height:0;position:absolute;" />
-            <span style="position:absolute;inset:0;border-radius:999px;background:${legacyState.splitPay?'linear-gradient(135deg,#6d28d9,#0f9d8a)':'#cbd5e1'};transition:.18s;box-shadow:inset 0 1px 3px rgba(15,23,42,.18);"></span>
-            <span style="position:absolute;top:3px;left:${legacyState.splitPay?'25px':'3px'};width:20px;height:20px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.25);transition:.18s;"></span>
-          </label>
-        </div>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;color:#334155;">Program Length</span><span style="font-size:11px;font-weight:800;color:#6d28d9;">${mo} mo &rarr; ${fmt(mp)}/mo</span></div>
-          <input type="range" class="rng-p" min="${minMo}" max="${maxMo}" value="${mo}" step="1" oninput="updateLegacyCalc(null,this.value)" ${c.legacyAvail?'':'disabled'}>
-          <div style="display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;margin-top:1px;"><span>${minMo} mo (${fmt(legacyMP(total,feeRate,minMo,legacyState.splitPay))}/mo)</span><span>${maxMo} mo ($250/mo min)</span></div>
-        </div>
-        ${!c.legacyAvail?'<div style="background:#f8fafc;border:1px solid var(--br);border-radius:8px;padding:6px 10px;font-size:11px;color:#64748b;font-weight:700;margin-top:8px;">Elite Legal Practice (ELP) is unavailable for this state or debt range.</div>':(mp<250?'<div style="background:#fef2f2;border:1px solid rgba(239,68,68,.3);border-radius:8px;padding:6px 10px;font-size:11px;color:#b91c1c;font-weight:700;margin-top:8px;">&#9888; Below $250 minimum — increase fee or shorten program.</div>':'')}
-      </div>
-    </div>`);
+    const pr=legacyPriced(total,feeRate,mo,legacyState.splitPay);
+    const feeLabel=Math.round(feeRate*100);
+    const on=c.legacyAvail,dis=on?'':'disabled';
+    const sp=legacyState.splitPay;
+    cards.push(pcCard({cls:'pc-lg'+(on?'':' pc-off'),isRec:c.route.route==='LEGACY',id:'legacyPlanCard',off:!on,logo:LEGACY_LOGO,init:'ELP',name:'Elite Legal Practice',
+      sub:`Attorney-Led Resolution · ${fmt(FT_PRICING.ROUTING.elpMin)} min`,
+      stats:pcStat('Payment',fmt(pr.mp))+pcStat('Length',`${mo}<small> mo</small>`)+pcStat('Total',fmt(pr.tc),'tot'),
+      tags:tagsFor('LEGACY'),fp:on?firstPayPlan('LEGACY',app.sel):null,comm:on?getCommForCard(c,'LEGACY'):null,
+      adjust:on?`<div class="pc-ctl"><div class="pc-ctl-hd"><span>Fee</span><b>${feeLabel}%</b></div>
+          <input type="range" class="rng-p" min="35" max="49" value="${feeLabel}" step="1" oninput="updateLegacyCalc(this.value,null)">
+          <div class="pc-ctl-ft"><span>35% lowest payment</span><span>49% max</span></div></div>
+        <div class="pc-ctl"><div class="pc-ctl-hd"><span>Program Length</span><b>${mo} mo → ${fmt(pr.mp)}/mo</b></div>
+          <input type="range" class="rng-p" min="${minMo}" max="${maxMo}" value="${mo}" step="1" oninput="updateLegacyCalc(null,this.value)">
+          <div class="pc-ctl-ft"><span>${minMo} mo</span><span>${maxMo} mo ($250/mo min)</span></div></div>
+        <label class="pc-toggle"><input type="checkbox" ${sp?'checked':''} onchange="updateLegacyCalc(null,null,this.checked)"><span class="sw"></span><span>Split Pay <small>two drafts a month · $88/mo admin vs $84</small></span></label>
+        ${pr.mp<250?'<div class="pc-warn">Below the $250 minimum — raise the fee or shorten the program.</div>':''}`
+        :`<div class="pc-note">Not available for this state or debt amount.</div>`}));
   }
 
   $('planCards').innerHTML=cards.length?cards.join(''):`<div style="grid-column:1/-1;border:1px solid rgba(239,68,68,.3);background:#fef2f2;color:#b91c1c;border-radius:12px;padding:14px;font-weight:700;">No program options available for this state and debt scenario.</div>`;
 }
+
 
 function renderLDCard(c){
   const card=$('ldProgramCard');
@@ -4494,6 +4465,7 @@ function init(){
   {const t=$('tzSel');if(t){if(![...t.options].some(o=>o.value===dispTZ))t.add(new Option(`Auto-detect: ${dispTZ.split('/').pop().replace(/_/g,' ')}`,dispTZ),0);t.value=dispTZ;}}
   const qs=new URLSearchParams(location.search).get('state');
   if(qs&&STATE_NAMES[qs.toUpperCase()]){app.sel=qs.toUpperCase();if(ss)ss.value=`${app.sel} - ${STATE_NAMES[app.sel]}`;}
+  loadMyComp();
   const tdi=$('totalDebtInput');
   if(tdi){
     tdi.addEventListener('input',()=>setTotalUnsecured(tdi.value));
