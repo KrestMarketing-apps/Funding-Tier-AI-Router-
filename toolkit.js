@@ -750,7 +750,7 @@
         var note = r.note || (r.status === "none" ? "Not listed for this backend \u2014 ask backend support." : "");
         var old = r.older ? '<div class="vc-old">Older list said: ' + escapeHtml((VC[r.older.status] || VC.none)[1].replace(/^\S+\s/, "")) +
           (r.older.note ? " \u2014 " + escapeHtml(r.older.note) : "") + " (newest list wins)</div>" : "";
-        return '<div class="vc-r ' + k[0] + '"><span class="vc-pill vc-' + k[0] + '">' + k[1] + "</span><div>" +
+        return '<div class="vc-r ' + k[0] + '"><span class="vc-pill vc-' + k[0] + '">' + escapeHtml(r.label || k[1]) + "</span><div>" +
           '<div class="vc-b">' + escapeHtml(VC_NAME[r.backend] || r.backend) + "</div>" +
           (note ? '<div class="vc-n">' + escapeHtml(note) + "</div>" : "") + old + "</div></div>";
       }).join("");

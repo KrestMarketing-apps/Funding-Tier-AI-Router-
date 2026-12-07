@@ -30,6 +30,7 @@ const AGENT = require("./_knowledge/agent.json");
 const ADMIN = require("./_knowledge/admin.json");
 const OWNER = require("./_knowledge/owner.json");
 const CREDITORS = require("./_knowledge/creditors.json");
+const PRICING = require("../lib/program-pricing.js");
 
 const MODEL = process.env.FT_ASSISTANT_MODEL || "anthropic/claude-haiku-5.5";
 const GATEWAY = "https://ai-gateway.vercel.sh/v1/chat/completions";
@@ -123,6 +124,63 @@ function buildVerdicts(hits) {
   }));
 }
 
+// ── State and program cards ─────────────────────────────────────────────────
+// Built from lib/program-pricing.js, the same file the Router prices from, so
+// the cards cannot disagree with the Router.
+const STATE_NAMES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",GU:"Guam",PR:"Puerto Rico" };
+// Codes that are also everyday words: only accepted when the full name is written.
+const AMBIGUOUS_CODES = new Set(["IN", "OR", "ME", "HI", "OK", "DE", "LA", "PA", "MA", "AL", "ID"]);
+function findStates(text) {
+  const found = [];
+  let rest = " " + String(text || "").toLowerCase() + " ";
+  // Longest names first so "west virginia" is not read as "virginia".
+  for (const [code, name] of Object.entries(STATE_NAMES).sort((a, b) => b[1].length - a[1].length)) {
+    const n = " " + name.toLowerCase();
+    let i = rest.search(new RegExp("[^a-z]" + name.toLowerCase().replace(/ /g, "\\s+") + "(?![a-z])"));
+    if (i >= 0) { found.push(code); rest = rest.replace(new RegExp(name.toLowerCase().replace(/ /g, "\\s+"), "g"), " "); }
+  }
+  for (const m of String(text || "").matchAll(/(?:^|[^A-Za-z])([A-Z]{2})(?![A-Za-z])/g)) {
+    const c = m[1];
+    if (STATE_NAMES[c] && !AMBIGUOUS_CODES.has(c) && !found.includes(c)) found.push(c);
+  }
+  return found.slice(0, 3);
+}
+const money0 = (n) => "$" + Number(n).toLocaleString("en-US");
+function stateCards(codes) {
+  const S = PRICING.STATES, R = PRICING.ROUTING, LD = PRICING.LD;
+  return codes.map((c) => {
+    const ldBlack = S.ldBlackout.includes(c), ldAtty = S.ldAttorney.includes(c);
+    const elpBlack = S.legacyBlackout.includes(c), csBlack = S.csBlackout.includes(c);
+    const pct = (x) => Math.round(x * 100) + "%";
+    return {
+      name: `${STATE_NAMES[c]} (${c})`,
+      backends: [
+        { backend: "Level Debt", status: ldBlack ? "not_accepted" : ldAtty ? "conditional" : "accepted",
+          label: ldBlack ? "\u2715 Not serviced" : ldAtty ? "\u26A0 Attorney model" : "\u2713 Serviceable",
+          note: ldBlack ? "Level Debt does not service this state." : `Minimum ${money0(R.ldMin)} enrolled debt \u00B7 ${pct(ldAtty ? LD.successFeeAttorney : LD.successFeeStandard)} success fee${ldAtty ? " (attorney-model state)" : ""}` },
+        { backend: "Elite Legal Practice", status: elpBlack ? "not_accepted" : "accepted",
+          label: elpBlack ? "\u2715 Not serviced" : "\u2713 Serviceable",
+          note: elpBlack ? "ELP does not service this state." : `Minimum ${money0(R.elpMin)} enrolled debt` },
+        { backend: "Shield Services", status: csBlack ? "not_accepted" : "accepted",
+          label: csBlack ? "\u2715 Not serviced" : "\u2713 Serviceable",
+          note: csBlack ? "Shield Services does not service this state." : `Minimum ${money0(R.csMin)} enrolled debt` },
+      ],
+    };
+  });
+}
+function programCard() {
+  const R = PRICING.ROUTING, LD = PRICING.LD;
+  return [{
+    name: "Programs at a glance",
+    backends: [
+      { backend: "Shield Services", status: "none", label: "Min " + money0(R.csMin), note: "Debt validation" },
+      { backend: "Elite Legal Practice", status: "none", label: "Min " + money0(R.elpMin), note: "Attorney-led debt resolution" },
+      { backend: "Level Debt", status: "none", label: "Min " + money0(R.ldMin), note: `Debt settlement \u00B7 ${Math.round(LD.successFeeStandard * 100)}% fee (${Math.round(LD.successFeeAttorney * 100)}% in attorney-model states)` },
+    ],
+  }];
+}
+const PROGRAM_ASK = /\b(minimums?|min debt|compare|comparison|which program|programs?|difference|differ|fees?)\b/i;
+
 // "Capital One 5000, Discover $3,200 and medical bill 800" → rows.
 function parseCreditors(text) {
   const out = [];
@@ -215,6 +273,13 @@ async function callAI(req, messages, withTools) {
   }
 }
 
+function allCards(question, hits) {
+  const states = findStates(question);
+  const cards = [...buildVerdicts(hits), ...stateCards(states)];
+  if (!hits.length && !states.length && PROGRAM_ASK.test(question)) cards.push(...programCard());
+  return cards;
+}
+
 function fallbackAnswer(question, hits, docs, page, cards) {
   const lines = [];
   const parsed = page === "router" ? parseCreditors(question) : [];
@@ -225,7 +290,7 @@ function fallbackAnswer(question, hits, docs, page, cards) {
     lines.push("**Creditor lookup:**");
     lines.push(creditorText(hits.slice(0, 12)).replace(/ \[source: ([^\]]+)\]/g, (m, src) => /older/.test(src) ? " _(older ELP list)_" : /Alma/.test(src) ? " _(ELP list 11/18/2026)_" : ""));
   }
-  if (!hits.length && docs.length) {
+  if (!hits.length && docs.length && !(cards && tokens(question).length <= 6)) {
     lines.push("Here is what the knowledge base has on that:");
     for (const d of docs.slice(0, 3)) lines.push(`**${d.title}** (${d.source})\n${d.text.slice(0, 420)}${d.text.length > 420 ? "…" : ""}`);
   }
@@ -280,7 +345,7 @@ export default async function handler(req, res) {
   ], page === "router");
 
   if (!msg) {
-    const verdicts = buildVerdicts(hits);
+    const verdicts = allCards(question, hits);
     const fb = fallbackAnswer(question, hits, docs, page, verdicts.length > 0);
     return res.status(200).json({ ok: true, level, mode: "lookup", verdicts, ...fb, sources: docs.slice(0, 3).map((d) => ({ title: d.title, source: d.source, url: d.url || null })) });
   }
@@ -303,7 +368,7 @@ export default async function handler(req, res) {
     answer = n ? `Done — ${n} creditor${n === 1 ? "" : "s"} put on the deal. Routing and pricing have updated.` : "Done — the Router has been updated.";
   }
   return res.status(200).json({
-    ok: true, level, mode: "ai", answer, actions, verdicts: buildVerdicts(hits),
+    ok: true, level, mode: "ai", answer, actions, verdicts: allCards(question, hits),
     sources: docs.slice(0, 4).map((d) => ({ title: d.title, source: d.source, url: d.url || null })),
   });
 }
