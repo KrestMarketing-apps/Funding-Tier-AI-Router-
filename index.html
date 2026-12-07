@@ -324,6 +324,13 @@ body{top:0!important;}
 .agent-script-kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-bottom:9px;}
 .agent-script-title{font-size:16px;font-weight:950;color:#0f172a;margin-bottom:8px;}
 .agent-script-text{font-size:16px;line-height:1.7;color:#1e293b;font-weight:750;}
+.agent-script-intro{margin-bottom:6px;}
+.agent-script-list{margin:0;padding-left:22px;}
+.agent-script-list li{margin:4px 0;}
+.tip-wrap.say-tip .tip-box{white-space:pre-line;width:380px;max-width:min(380px,86vw);text-align:left;font-size:13px;line-height:1.6;padding:12px 14px;bottom:auto;top:calc(100% + 8px);left:0;transform:none;}
+.tip-wrap.say-tip .tip-box::after{top:auto;bottom:100%;left:18px;transform:none;border-top-color:transparent;border-bottom-color:#1e293b;}
+.cmp-head-tip .tip-box{bottom:auto;top:calc(100% + 8px);left:0;transform:none;}
+.cmp-head-tip .tip-box::after{top:auto;bottom:100%;left:18px;transform:none;border-top-color:transparent;border-bottom-color:#1e293b;}
 .agent-script-assumption{margin-top:10px;padding-top:10px;border-top:1px solid rgba(15,157,138,.18);color:#92400e;font-size:13px;line-height:1.55;font-weight:750;}
 .agent-script-copy-btn{margin-top:12px;border:none;border-radius:10px;padding:9px 14px;background:#0f172a;color:#fff;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit;}
 .best-program-header{display:flex;flex-direction:column;gap:4px;}
@@ -2379,12 +2386,12 @@ function calcDN(rows,total,apr){
     fixedInterestFormatted: neverPaysOff ? 'Keeps growing' : FundingTierCreditCardCalculator.money(fixedInterestVal),
     fixedTotalPaidFormatted: neverPaysOff ? 'Never pays off' : FundingTierCreditCardCalculator.money(fixedTotalVal),
     agentTalkTrack: d > 0 ? (neverPaysOff
-      ? `Here is the simple way to look at it. You told me you are paying about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month. At ${((current.apr||0)*100).toFixed(0)}% APR the interest alone on ${FundingTierCreditCardCalculator.money(dInt)} is about ${fmt(Math.round(dInt*(current.apr||0)/12))} a month, so that payment is not getting ahead of the interest. On this estimate the balance would still be about ${fmt(balanceAt36)} three years from now, and about ${fmt(interestAt36)} of what you paid would have gone to interest.`
-      : `Here is the simple way to look at it. If you keep paying about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month on ${FundingTierCreditCardCalculator.money(d)} at ${((current.apr||0)*100).toFixed(0)}% APR, this estimate has you paying it off in about ${fixedTimelineLabel}, and about ${FundingTierCreditCardCalculator.money(fixedInterestVal)} of that is interest. Over the next three years alone, about ${fmt(interestAt36)} goes to interest and you would still owe about ${fmt(balanceAt36)}.${paymentIsEntered?'':` That is based on the estimated starting minimum payment, so if you are paying more or less than that, tell me and I will adjust it.`}`) : '',
-    minimumOnlyAgentScript: d > 0 ? `Most card companies set the minimum at about 1% of the balance plus the month's interest, and it drops as the balance drops. If you only ever paid the minimum, starting around ${startMinFmt}/mo, this estimate has that path taking about ${minOnly.yearsMonths||'N/A'} and costing about ${FundingTierCreditCardCalculator.money(minOnly.totalInterest||0)} in interest.` : '',
+      ? `This is an estimate of where you are today:\n• You pay about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month on ${FundingTierCreditCardCalculator.money(d)} at ${((current.apr||0)*100).toFixed(0)}% APR\n• Interest alone is about ${fmt(Math.round(dInt*(current.apr||0)/12))} a month, so your payment is not getting ahead of it\n• In 3 years you would still owe about ${fmt(balanceAt36)}\n• About ${fmt(interestAt36)} of what you paid would go to interest${paymentIsEntered?'':`\n• This uses an estimated payment. Tell me what you actually pay and I will adjust it`}`
+      : `This is an estimate of where you are today:\n• You pay about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month on ${FundingTierCreditCardCalculator.money(d)} at ${((current.apr||0)*100).toFixed(0)}% APR\n• It takes about ${fixedTimelineLabel} to pay off\n• About ${FundingTierCreditCardCalculator.money(fixedInterestVal)} of what you pay is interest, which is extra money out of your pocket\n• In 3 years you would still owe about ${fmt(balanceAt36)}${paymentIsEntered?'':`\n• This uses an estimated payment. Tell me what you actually pay and I will adjust it`}`) : '',
+    minimumOnlyAgentScript: d > 0 ? `Estimate if you only pay the minimum:\n• Your payment starts around ${startMinFmt} a month\n• The minimum shrinks as your balance shrinks, so payoff stretches out\n• It takes about ${minOnly.yearsMonths||'N/A'} to pay off\n• About ${FundingTierCreditCardCalculator.money(minOnly.totalInterest||0)} of what you pay is interest` : '',
     fixedPaymentAgentScript: d > 0 ? (neverPaysOff
-      ? `At ${FundingTierCreditCardCalculator.money(fixedPayment)} a month the payment does not cover the interest, so the balance keeps growing instead of going down.`
-      : `Keeping a steady ${FundingTierCreditCardCalculator.money(fixedPayment)} a month, payoff is about ${fixedTimelineLabel} with about ${FundingTierCreditCardCalculator.money(fixedInterestVal)} in interest.`) : '',
+      ? `Estimate at your current payment:\n• You pay about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month\n• Interest alone is about ${fmt(Math.round(dInt*(current.apr||0)/12))} a month\n• So the payment is not getting ahead and the balance keeps growing`
+      : `Estimate at your current payment:\n• You pay about ${FundingTierCreditCardCalculator.money(fixedPayment)} a month\n• It takes about ${fixedTimelineLabel} to pay off\n• About ${FundingTierCreditCardCalculator.money(fixedInterestVal)} is interest, on top of your ${FundingTierCreditCardCalculator.money(d)} balance\n• Total you would pay: about ${FundingTierCreditCardCalculator.money(fixedTotalVal)}`) : '',
     assumption: assumptionText
   };
 }
@@ -3358,16 +3365,22 @@ function renderAgentScriptBubble(dn){
   const script=hasBalance ? (dn.agentTalkTrack||dn.minimumOnlyAgentScript||'') : '';
   if(!script){
     box.style.display='none';
-    txt.textContent='';
+    txt.innerHTML='';txt.dataset.raw='';
     ass.textContent='';
     return;
   }
-  txt.textContent=script;
+  txt.dataset.raw=script;
+  txt.innerHTML='';
+  const lines=script.split('\n').filter(Boolean);
+  const intro=lines.filter(l=>!l.startsWith('• '));
+  const bullets=lines.filter(l=>l.startsWith('• '));
+  intro.forEach(l=>{const p=document.createElement('div');p.className='agent-script-intro';p.textContent=l;txt.appendChild(p);});
+  if(bullets.length){const ul=document.createElement('ul');ul.className='agent-script-list';bullets.forEach(l=>{const li=document.createElement('li');li.textContent=l.slice(2);ul.appendChild(li);});txt.appendChild(ul);}
   ass.textContent=dn.assumption||'This payoff estimate assumes no new purchases, no late payments, no added fees, no penalty APR, and no APR changes.';
   box.style.display='block';
 }
 function copyAgentScriptBubble(){
-  const txt=$('agentScriptBubbleText')?.textContent||'';
+  const txt=$('agentScriptBubbleText')?.dataset.raw||'';
   const ass=$('agentScriptBubbleAssumption')?.textContent||'';
   const out=[txt,ass].filter(Boolean).join('\n\n');
   if(!out)return;
@@ -3398,7 +3411,7 @@ function renderCmpTable(c){
   const fixedMonths=dn.fixedYearsMonths||'N/A';
   const fixedPayment=dn.fixedMonthlyPayment||dn.mp||0;
   const aprVal=Math.round((dn.apr||.28)*100);
-  const sayTip=(text)=>`<span class="tip-wrap" style="margin-left:6px;"><span style="font-size:10px;color:#0b7d6e;cursor:help;border-bottom:1px dashed #0b7d6e;font-weight:900;">what to say</span><span class="tip-box">${esc(text)}</span></span>`;
+  const sayTip=(text)=>`<span class="tip-wrap say-tip" style="margin-left:6px;"><span style="font-size:10px;color:#0b7d6e;cursor:help;border-bottom:1px dashed #0b7d6e;font-weight:900;">what to say</span><span class="tip-box">${esc(text)}</span></span>`;
   const minOnlyScript=dn.minimumOnlyAgentScript||`The starting minimum is ${fmt(dn.mp||0)}/mo. If you only pay the required minimum, the payment usually drops as the balance drops. That is why payoff can take ${dnMonths} and cost about ${fmt(dn.interest||0)} in interest.`;
   const fixedScript=dn.fixedPaymentAgentScript||`If the client pays ${fmt(fixedPayment)} every month as a fixed payment, payoff is about ${fixedMonths} with about ${fmt(dn.fixedInterest||0)} in estimated interest.`;
 

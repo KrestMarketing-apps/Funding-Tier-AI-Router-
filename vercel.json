@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "functions": {
+    "api/assistant.js": {
+      "maxDuration": 45,
+      "includeFiles": "api/_knowledge/**"
+    },
+    "api/router/route.js": {
+      "includeFiles": "lib/program-pricing.js"
+    },
     "api/generate-plan.js": {
       "maxDuration": 45
     }
