@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -540,6 +539,65 @@
   .tpl button{font:600 12.5px 'Inter',sans-serif;border:1px solid #C9D2DE;background:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;color:var(--forest);text-transform:none;letter-spacing:0;}
   .tpl .tpl-body{white-space:pre-wrap;color:var(--ink);}
   @media (max-width:640px){ .ex-jump{grid-template-columns:1fr;} .ex-banner{padding:18px 16px 16px 56px;} .ex-banner::before{left:14px;} }
+
+  /* ---------- Step 6 · C. Make the call (illustrated) ---------- */
+  .call-ready{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 8px;}
+  .call-ready .cr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;}
+  .call-ready .cr .ic{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--green-dk);display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+  .call-ready .cr b{display:block;font-family:'Montserrat',sans-serif;font-size:14px;color:var(--forest);margin-bottom:3px;}
+  .call-ready .cr span{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+  .call-seq{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 6px;counter-reset:cs;}
+  .call-seq .cs{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 12px 14px;position:relative;}
+  .call-seq .cs .cs-n{position:absolute;top:-11px;left:12px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--green);}
+  .call-seq svg{width:100%;height:auto;display:block;margin:4px 0 8px;}
+  .call-seq .cs b{display:block;font-family:'Montserrat',sans-serif;font-size:13.5px;color:var(--forest);margin-bottom:3px;}
+  .call-seq .cs span{font-size:13px;color:var(--ink-soft);line-height:1.5;display:block;}
+  .call-lines{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);margin:2px 0 14px;}
+  .call-lines i{display:inline-block;vertical-align:middle;width:26px;height:0;border-top:3px solid var(--green);margin-right:6px;}
+  .call-lines i.hold{border-top:3px dashed #B7791F;}
+  .call-lines i.mute{border-top:3px solid #B3261E;}
+  .call-agent{background:#F2F5FA;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:14.5px;line-height:1.6;}
+  .call-agent .who{display:block;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--forest-2);margin-bottom:5px;}
+  .call-agent .say{background:#fff;border:1px dashed var(--forest-2);border-radius:8px;padding:8px 12px;margin-top:6px;font-weight:600;color:var(--forest);}
+  .call-script{margin:12px 0 6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+  .call-script .csh,.call-script .csr{display:grid;grid-template-columns:44px 1.05fr 1.25fr 1.5fr;gap:0;}
+  .call-script .csh{background:var(--forest);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+  .call-script .csh div{padding:9px 12px;}
+  .call-script .csr{border-top:1px solid var(--line);}
+  .call-script .csr:nth-child(even){background:#FAFBFD;}
+  .call-script .csr > div{padding:10px 12px;font-size:14px;line-height:1.5;}
+  .call-script .csr .n{display:flex;align-items:flex-start;justify-content:center;padding-top:12px;}
+  .call-script .csr .n em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--green-dk);font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;}
+  .call-script .maria{font-weight:600;color:var(--forest);}
+  .call-script .maria small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;}
+  .call-script .client .bub{display:inline-block;background:var(--accent-soft);border:1px solid #BFE9DE;color:#0B5F53;border-radius:14px 14px 14px 4px;padding:6px 11px;font-weight:600;}
+  .call-script .tip{color:var(--ink-soft);}
+  .call-script .tip b{color:var(--forest);}
+  .call-script .csr.agentrow .n em{background:#E7EDF7;color:var(--forest-2);}
+  .call-script .csr.agentrow .client .bub{background:#E7EDF7;border-color:#C9D5EA;color:var(--forest-2);}
+  .call-script .csr.pay{background:#FFFDF6;}
+  .call-fix{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0 8px;}
+  .call-fix .cf{background:#fff;border:1px solid var(--line);border-left:4px solid #B7791F;border-radius:10px;padding:12px 14px;}
+  .call-fix .cf b{display:block;font-family:'Montserrat',sans-serif;font-size:13.5px;color:var(--forest);margin-bottom:3px;}
+  .call-fix .cf span{font-size:13.5px;color:var(--ink-soft);line-height:1.5;display:block;}
+  .call-fix .cf em{font-style:normal;font-weight:700;color:var(--green-dk);}
+  .call-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 8px;}
+  .call-three .c3{background:linear-gradient(150deg,#0A182E 0%,#022A51 100%);color:#fff;border-radius:12px;padding:14px 16px;}
+  .call-three .c3 .k{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7FE0CF;}
+  .call-three .c3 .v{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:700;margin:4px 0 2px;}
+  .call-three .c3 .d{font-size:13px;color:#C8D4E6;line-height:1.45;}
+  @media (max-width:900px){
+    .call-seq{grid-template-columns:repeat(2,1fr);}
+    .call-ready,.call-three{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .call-script .csh{display:none;}
+    .call-script .csr{grid-template-columns:36px 1fr;}
+    .call-script .csr > div.client,.call-script .csr > div.tip{grid-column:2;padding-top:2px;}
+    .call-fix{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){ .call-seq{grid-template-columns:1fr;} }
+  .call-h{font-family:'Montserrat',sans-serif;font-size:15px;color:var(--forest);margin:22px 0 6px;letter-spacing:-0.005em;}
 </style>
 </head>
 <body>
@@ -1221,18 +1279,62 @@
       </div>
 
       <h4>C. Make the call</h4>
-      <ol class="subs">
-        <li>Confirm the client is <b>not on speakerphone</b> and has the prep sheet open, with their payment info (routing and account number, or debit card) in front of them.</li>
-        <li>Put the client on hold, <b>add a call</b> and dial the Genie.</li>
-        <li>When Maria starts talking, <b>merge the client in</b>.</li>
-        <li>Maria asks the enrollment agent to go first. State your <b>first and last name, then &ldquo;Shield Services&rdquo;</b> as the company name. Then <b>mute</b> and stay on the line.</li>
-        <li>Maria collects: not on speakerphone &rarr; name &rarr; phone &rarr; last 4 of SSN &rarr; DOB &rarr; state &rarr; term in months &rarr; monthly payment date &rarr; exact monthly payment amount &rarr; routing then account number <i>(ACH)</i>, or card number then name on card <i>(debit)</i>.<span class="note">If Maria jumps ahead while the client is still reading a number or name, you or the client say &ldquo;Please repeat the prior question.&rdquo; She restarts that step.</span></li>
-        <li>Billing reminder: charges show on the bank statement as <b>&ldquo;Consumer Shield&rdquo; or &ldquo;Shield Services,&rdquo;</b> with a notification each time a payment goes through. The client answers &ldquo;Yes&rdquo; or &ldquo;I understand.&rdquo;</li>
-        <li>Pre-recording instructions: strict YES or NO answers, questions held until the end. The client answers &ldquo;OK.&rdquo; Then the 16 questions.</li>
-      </ol>
+      <p>This is what the call looks like from start to finish, so you and the client both know what is coming.</p>
+
+      <h5 class="call-h">Before You Dial: The Client Needs These Three Things</h5>
+      <div class="call-ready">
+        <div class="cr"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/><line x1="3" y1="3" x2="21" y2="21"/></svg></div><b>A quiet spot, speakerphone off</b><span>Phone to the ear, no echo, no one talking nearby. Maria needs to hear each answer clearly.</span></div>
+        <div class="cr"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg></div><b>The prep sheet open</b><span>On a second screen or printed, with the 16 questions and the answer each one expects. They answer straight from it.</span></div>
+        <div class="cr"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg></div><b>Payment info in hand</b><span>Check or banking app for ACH (routing and account number). The card itself for debit.</span></div>
+      </div>
+
+      <div class="call-three">
+        <div class="c3"><div class="k">Term</div><div class="v">__ months</div><div class="d">Same as the term you set in Step 3.</div></div>
+        <div class="c3"><div class="k">Monthly Payment Date</div><div class="v">Day of month</div><div class="d">Same as the date you set in Step 4.</div></div>
+        <div class="c3"><div class="k">Payment Amount</div><div class="v">$ exact amount</div><div class="d">Same as the amount you set in Steps 3 and 4, with cents.</div></div>
+      </div>
       <div class="callout">
         <strong>The term, date and amount must match the file</strong>
-        The client must state the same term, monthly payment date and payment amount you set in Steps 3 and 4. Remind the client of all three before you dial.
+        The client must state the same term, monthly payment date and payment amount you set in Steps 3 and 4. Read all three to the client and have them repeat them back to you <b>before you dial</b>.
+      </div>
+
+      <h5 class="call-h">Connecting the Three-Way Call</h5>
+      <div class="call-seq">
+        <div class="cs"><div class="cs-n">1</div><svg viewBox="0 0 200 128" role="img" aria-hidden="true"><line x1="58" y1="26" x2="142" y2="26" stroke="#B7791F" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/><rect x="72.3" y="17" width="55.4" height="17" rx="8.5" fill="#B7791F"/><text x="100" y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">ON HOLD</text><circle cx="40" cy="26" r="15" fill="#0A182E"/><circle cx="40" cy="22" r="4.5" fill="#fff"/><path d="M32 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="40" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">You</text><circle cx="160" cy="26" r="15" fill="#4A5A6E"/><circle cx="160" cy="22" r="4.5" fill="#fff"/><path d="M152 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="160" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Client</text></svg><b>Put the client on hold</b><span>Confirm first that they are off speakerphone and have the prep sheet and payment info ready.</span></div>
+        <div class="cs"><div class="cs-n">2</div><svg viewBox="0 0 200 128" role="img" aria-hidden="true"><line x1="58" y1="26" x2="142" y2="26" stroke="#B7791F" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/><rect x="72.3" y="17" width="55.4" height="17" rx="8.5" fill="#B7791F"/><text x="100" y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">ON HOLD</text><line x1="54" y1="40" x2="88" y2="74" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"/><rect x="18.3" y="75" width="55.4" height="17" rx="8.5" fill="#0F9D8A"/><text x="46" y="87.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">DIALING</text><circle cx="40" cy="26" r="15" fill="#0A182E"/><circle cx="40" cy="22" r="4.5" fill="#fff"/><path d="M32 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="40" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">You</text><circle cx="160" cy="26" r="15" fill="#4A5A6E"/><circle cx="160" cy="22" r="4.5" fill="#fff"/><path d="M152 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="160" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Client</text><circle cx="100" cy="88" r="15" fill="#0F9D8A"/><path d="M93 89 l3-7 3 7 3-7 3 7 3-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="93" y="92" width="14" height="3" rx="1.5" fill="#fff"/><text x="100" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Maria</text></svg><b>Add a call, dial the Genie</b><span>Use the ACH or debit number for the Genie you picked in section A.</span></div>
+        <div class="cs"><div class="cs-n">3</div><svg viewBox="0 0 200 128" role="img" aria-hidden="true"><line x1="58" y1="26" x2="142" y2="26" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"/><rect x="75.4" y="17" width="49.2" height="17" rx="8.5" fill="#0F9D8A"/><text x="100" y="29.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">MERGED</text><line x1="54" y1="40" x2="88" y2="74" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"/><line x1="146" y1="40" x2="112" y2="74" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="26" r="15" fill="#0A182E"/><circle cx="40" cy="22" r="4.5" fill="#fff"/><path d="M32 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="40" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">You</text><circle cx="160" cy="26" r="15" fill="#4A5A6E"/><circle cx="160" cy="22" r="4.5" fill="#fff"/><path d="M152 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="160" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Client</text><circle cx="100" cy="88" r="15" fill="#0F9D8A"/><path d="M93 89 l3-7 3 7 3-7 3 7 3-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="93" y="92" width="14" height="3" rx="1.5" fill="#fff"/><text x="100" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Maria</text></svg><b>Merge when Maria talks</b><span>Wait until you hear Maria speak, then merge the client in.</span></div>
+        <div class="cs"><div class="cs-n">4</div><svg viewBox="0 0 200 128" role="img" aria-hidden="true"><line x1="58" y1="26" x2="142" y2="26" stroke="#B3261E" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="54" y1="40" x2="88" y2="74" stroke="#B3261E" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4"/><rect x="12.099999999999994" y="75" width="67.80000000000001" height="17" rx="8.5" fill="#B3261E"/><text x="46" y="87.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">YOU: MUTE</text><line x1="146" y1="40" x2="112" y2="74" stroke="#0F9D8A" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="26" r="15" fill="#0A182E"/><circle cx="40" cy="22" r="4.5" fill="#fff"/><path d="M32 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="40" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">You</text><circle cx="160" cy="26" r="15" fill="#4A5A6E"/><circle cx="160" cy="22" r="4.5" fill="#fff"/><path d="M152 35 a8 8 0 0 1 16 0z" fill="#fff"/><text x="160" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Client</text><circle cx="100" cy="88" r="15" fill="#0F9D8A"/><path d="M93 89 l3-7 3 7 3-7 3 7 3-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="93" y="92" width="14" height="3" rx="1.5" fill="#fff"/><text x="100" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">Maria</text></svg><b>Introduce yourself, then mute</b><span>Maria asks you first. After your intro, mute and stay on the line.</span></div>
+      </div>
+      <div class="call-lines"><span><i></i>Live</span><span><i class="hold"></i>On hold</span><span><i class="mute"></i>Muted</span></div>
+
+      <div class="call-agent">
+        <span class="who">What You Say When Maria Asks You to Go First</span>
+        Your first and last name, then the company name. The company name is always <b>Shield Services</b>.
+        <div class="say">&ldquo;[Your first name] [Your last name], Shield Services.&rdquo;</div>
+      </div>
+
+      <h5 class="call-h">What Maria Asks, in Order, and What the Client Says</h5>
+      <p>Maria goes in this exact order. Her wording can vary a little, but the information she wants does not. Walk the client through this table on the phone before you dial.</p>
+      <div class="call-script" role="table" aria-label="What Maria asks in order">
+        <div class="csh" role="row"><div></div><div>Maria Asks</div><div>Answer</div><div>How to Say It</div></div>
+        <div class="csr agentrow"><div class="n"><em>0</em></div><div class="maria">&ldquo;Enrollment agent, go first.&rdquo;<small>Maria asks you before she asks the client.</small></div><div class="client"><span class="bub">&ldquo;[First Last], Shield Services.&rdquo;</span></div><div class="tip">Then press <b>mute</b> and stay on the line. Do not speak again unless you are saying &ldquo;Please repeat the prior question.&rdquo;</div></div>
+        <div class="csr "><div class="n"><em>1</em></div><div class="maria">Not on speakerphone?</div><div class="client"><span class="bub">&ldquo;Yes, I&rsquo;m not on speakerphone.&rdquo;</span></div><div class="tip">Switch speaker <b>off</b> before the merge. Speakerphone echo makes it hard for Maria to hear the answer.</div></div><div class="csr "><div class="n"><em>2</em></div><div class="maria">Your full name</div><div class="client"><span class="bub">First and last name, as on the file</span></div><div class="tip">Say it the way it appears on the documents they signed. No nicknames.</div></div><div class="csr "><div class="n"><em>3</em></div><div class="maria">Your phone number</div><div class="client"><span class="bub">The 10-digit number on the file</span></div><div class="tip">Say it one digit at a time, with a short pause after the area code and after the next three digits.</div></div><div class="csr "><div class="n"><em>4</em></div><div class="maria">Last 4 of your Social Security number<small>Only the last 4. Never the full number.</small></div><div class="client"><span class="bub">Four digits, one at a time</span></div><div class="tip">Do not rush. If Maria talks over a digit, say <b>&ldquo;Please repeat the prior question.&rdquo;</b></div></div><div class="csr "><div class="n"><em>5</em></div><div class="maria">Your date of birth</div><div class="client"><span class="bub">Month, day, year</span></div><div class="tip">Say the month as a word, then the day, then the four-digit year. Example: &ldquo;March fourteenth, nineteen eighty-five.&rdquo;</div></div><div class="csr "><div class="n"><em>6</em></div><div class="maria">Your state</div><div class="client"><span class="bub">The state they live in</span></div><div class="tip">Say the full state name.</div></div><div class="csr "><div class="n"><em>7</em></div><div class="maria">Term in months</div><div class="client"><span class="bub">The number from the file</span></div><div class="tip"><b>Must match the file.</b> Say only the number of months. Example: &ldquo;twenty-four.&rdquo;</div></div><div class="csr "><div class="n"><em>8</em></div><div class="maria">Monthly payment date</div><div class="client"><span class="bub">The day of the month from the file</span></div><div class="tip"><b>Must match the file.</b> Example: &ldquo;the fifteenth.&rdquo;</div></div><div class="csr "><div class="n"><em>9</em></div><div class="maria">Exact monthly payment amount</div><div class="client"><span class="bub">Dollars and cents</span></div><div class="tip"><b>Must match the file.</b> Say the full amount, including cents.</div></div><div class="csr pay"><div class="n"><em>10</em></div><div class="maria">ACH: routing number, then account number</div><div class="client"><span class="bub">Digits, one at a time, slowly</span></div><div class="tip">Have the check or banking app open. Pause between groups so Maria catches every digit. You may read both back to the client first.</div></div><div class="csr pay"><div class="n"><em>10</em></div><div class="maria">Debit: card number, then name on card</div><div class="client"><span class="bub">Digits, then the name exactly as printed</span></div><div class="tip">Hold the card in hand. Say the name exactly as it is printed on the card, not the way they usually write it.</div></div><div class="csr "><div class="n"><em>11</em></div><div class="maria">Billing reminder<small>Charges show as &ldquo;Consumer Shield&rdquo; or &ldquo;Shield Services,&rdquo; with a notification each payment.</small></div><div class="client"><span class="bub">&ldquo;Yes&rdquo; or &ldquo;I understand.&rdquo;</span></div><div class="tip">Tell the client ahead of time to look for those two names on their bank statement.</div></div><div class="csr "><div class="n"><em>12</em></div><div class="maria">Recording instructions<small>Strict YES or NO answers. Questions are held until the end.</small></div><div class="client"><span class="bub">&ldquo;OK.&rdquo;</span></div><div class="tip">After the client says OK, the recording starts and the <b>16 questions</b> begin (section D below).</div></div>
+      </div>
+      <p class="call-note" style="font-size:13.5px;color:var(--ink-soft);margin:6px 0 4px;">Debit card clients skip the routing and account number and give the card number and name on card instead. ACH clients skip the card questions.</p>
+
+      <h5 class="call-h">If Something Goes Wrong on the Call</h5>
+      <div class="call-fix">
+        <div class="cf"><b>Maria jumps ahead while the client is still reading a number or name</b><span>You or the client say <em>&ldquo;Please repeat the prior question.&rdquo;</em> She restarts that step.</span></div>
+        <div class="cf"><b>The client is on speakerphone or there is echo</b><span>Have the client switch to the handset before the call. Maria has to hear every answer clearly.</span></div>
+        <div class="cf"><b>The client talks while Maria is still asking</b><span>Remind them to wait until Maria finishes the whole question. They answer only YES or NO once she stops.</span></div>
+        <div class="cf"><b>The term, date or amount doesn&rsquo;t match the file</b><span>Stop. Fix the file or correct what the client says before going on. The numbers must match.</span></div>
+        <div class="cf"><b>The client wants to explain or ask a question during the recording</b><span>Questions are held until the end. Maria wants only YES or NO until then. Take their question after the call.</span></div>
+        <div class="cf"><b>The client gives an answer that is not what the file expects</b><span>Maria transfers the call back to you. Find out why, fix the file, and call the Genie again <em>from the start</em>. Never coach a false answer.</span></div>
+      </div>
+
+      <div class="talk">
+        <span class="who">Talk track &mdash; practice the first half together</span>
+        &ldquo;Before we dial, let&rsquo;s do a quick practice. Maria will ask your name, phone number, last four of your Social, date of birth and state. Then she&rsquo;ll ask for your term, payment date and payment amount, and your bank information. Say each one to me now, slowly, and I&rsquo;ll tell you if it matches your file. On the real call I&rsquo;ll be on mute, and you&rsquo;ll answer her directly.&rdquo;
       </div>
 
       <h4>D. The 16 questions and the expected answers</h4>
