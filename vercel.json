@@ -4,7 +4,7 @@
   "functions": {
     "api/assistant.js": {
       "maxDuration": 45,
-      "includeFiles": "api/_knowledge/**"
+      "includeFiles": "{api/_knowledge/**,lib/program-pricing.js}"
     },
     "api/router/route.js": {
       "includeFiles": "lib/program-pricing.js"
