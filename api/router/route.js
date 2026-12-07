@@ -3,7 +3,8 @@ import { put } from '@vercel/blob';
 import { createRequire } from 'node:module';
 import { programContentFor } from '../../agents/prospect-program-content.js';
 
-const require = createRequire(import.meta.url);
+// Vercel compiles this to CommonJS, where import.meta is a syntax error.
+const require = createRequire(process.cwd() + "/api/router/route.js");
 const pricing = require('../../lib/program-pricing.js');
 
 async function updateGhlContact(contactId, fields = {}) {

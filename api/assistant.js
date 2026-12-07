@@ -23,7 +23,9 @@ import { COOKIE, readSession, readCookie } from "../lib/auth.js";
 import { createRequire } from "node:module";
 
 // require() so Vercel's bundler traces and ships these files with the function.
-const require = createRequire(import.meta.url);
+// Vercel compiles this file to CommonJS, where import.meta is a syntax error,
+// so anchor on the function's own path instead.
+const require = createRequire(process.cwd() + "/api/assistant.js");
 const AGENT = require("./_knowledge/agent.json");
 const ADMIN = require("./_knowledge/admin.json");
 const OWNER = require("./_knowledge/owner.json");
