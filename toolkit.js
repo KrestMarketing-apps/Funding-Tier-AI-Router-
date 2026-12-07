@@ -330,7 +330,7 @@
               font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
     .ai-fab[hidden] { display: none; }
     .ai-panel { position: fixed; right: 20px; bottom: var(--ai-bottom, 20px); z-index: 2147482991;
-                width: min(420px, calc(100vw - 24px)); height: min(640px, calc(100vh - ${HEIGHT + 40}px));
+                width: min(460px, calc(100vw - 24px)); height: min(640px, calc(100vh - ${HEIGHT + 40}px));
                 display: flex; flex-direction: column; background: #fff; color: #0f172a;
                 border-radius: 18px; overflow: hidden; border: 1px solid #dbe4ea;
                 box-shadow: 0 30px 70px -20px rgba(2,8,12,.55);
@@ -346,7 +346,7 @@
     .ai-x { width: 28px; height: 28px; border: 0; border-radius: 999px; cursor: pointer;
             background: rgba(255,255,255,.14); color: #fff; font-size: 17px; line-height: 1; }
     .ai-log { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
-    .ai-msg { max-width: 92%; padding: 9px 12px; border-radius: 13px; line-height: 1.5; white-space: normal; word-wrap: break-word; }
+    .ai-msg { max-width: 96%; padding: 9px 12px; border-radius: 13px; line-height: 1.5; white-space: normal; word-wrap: break-word; }
     .ai-msg.u { align-self: flex-end; background: #0f9d8a; color: #fff; border-bottom-right-radius: 4px; }
     .ai-msg.a { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
     .ai-msg.a ul { margin: 4px 0; padding-left: 18px; }
@@ -367,15 +367,16 @@
     /* Creditor acceptance cards: one card per creditor, one colored row per backend. */
     .vc { margin: 0 0 8px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
     .vc-h { padding: 8px 12px; font-weight: 800; font-size: 14px; color: #0f172a; background: #f1f5f9; }
-    .vc-r { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-top: 1px solid #eef2f5; border-left: 4px solid transparent; }
+    .vc-r { padding: 9px 12px 10px; border-top: 1px solid #eef2f5; border-left: 4px solid transparent; }
     .vc-r.ok { border-left-color: #16a34a; } .vc-r.cond { border-left-color: #d97706; }
     .vc-r.no { border-left-color: #dc2626; } .vc-r.na { border-left-color: #cbd5e1; }
-    .vc-pill { flex: none; width: 104px; text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
-               text-transform: uppercase; padding: 5px 6px; border-radius: 999px; }
+    .vc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vc-pill { flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; white-space: nowrap;
+               text-transform: uppercase; padding: 4px 9px; border-radius: 999px; }
     .vc-ok { background: #dcfce7; color: #166534; } .vc-cond { background: #fef3c7; color: #92400e; }
     .vc-no { background: #fee2e2; color: #991b1b; } .vc-na { background: #f1f5f9; color: #64748b; }
-    .vc-b { font-weight: 750; font-size: 13px; color: #0f172a; }
-    .vc-n { font-size: 12.5px; color: #334155; margin-top: 2px; line-height: 1.4; }
+    .vc-b { font-weight: 750; font-size: 13.5px; color: #0f172a; }
+    .vc-n { font-size: 12.5px; color: #334155; margin-top: 5px; line-height: 1.45; }
     .vc-old { font-size: 11px; color: #94a3b8; margin-top: 3px; }
 
     @media (max-width: 1180px) { .tzclock .wd, .tzclock .auto { display: none; } }
@@ -750,9 +751,9 @@
         var note = r.note || (r.status === "none" ? "Not listed for this backend \u2014 ask backend support." : "");
         var old = r.older ? '<div class="vc-old">Older list said: ' + escapeHtml((VC[r.older.status] || VC.none)[1].replace(/^\S+\s/, "")) +
           (r.older.note ? " \u2014 " + escapeHtml(r.older.note) : "") + " (newest list wins)</div>" : "";
-        return '<div class="vc-r ' + k[0] + '"><span class="vc-pill vc-' + k[0] + '">' + escapeHtml(r.label || k[1]) + "</span><div>" +
-          '<div class="vc-b">' + escapeHtml(VC_NAME[r.backend] || r.backend) + "</div>" +
-          (note ? '<div class="vc-n">' + escapeHtml(note) + "</div>" : "") + old + "</div></div>";
+        return '<div class="vc-r ' + k[0] + '"><div class="vc-top"><span class="vc-pill vc-' + k[0] + '">' + escapeHtml(r.label || k[1]) + "</span>" +
+          '<span class="vc-b">' + escapeHtml(VC_NAME[r.backend] || r.backend) + "</span></div>" +
+          (note ? '<div class="vc-n">' + escapeHtml(note) + "</div>" : "") + old + "</div>";
       }).join("");
       return '<div class="vc"><div class="vc-h">' + escapeHtml(v.name) + "</div>" + rows + "</div>";
     }).join("");
@@ -867,7 +868,7 @@
     // it docked by default: window.FT_ASSISTANT = { bottom: 130, open: true }.
     var cfg = window.FT_ASSISTANT || {};
     if (cfg.bottom) root.host.style.setProperty("--ai-bottom", cfg.bottom + "px");
-    if (cfg.width) panel.style.width = Math.max(320, Math.min(460, cfg.width)) + "px";
+    if (cfg.width) panel.style.width = Math.max(320, Math.min(520, cfg.width)) + "px";
     if (cfg.open) open();
   }
 
