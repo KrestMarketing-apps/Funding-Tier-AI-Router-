@@ -61,6 +61,24 @@
     .q .badge{grid-column:2;justify-self:start;}
   }
   @media print{.lang{display:none;} .hero{background:#022A51;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+
+  .callflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px;}
+  .callflow .cf{background:#F7F9FC;border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;text-align:center;}
+  .callflow svg{width:100%;height:auto;display:block;}
+  .callflow b{display:block;font:700 13.5px 'Montserrat',sans-serif;color:var(--navy);margin:2px 0 2px;}
+  .callflow span{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.45;}
+  ol.ask{list-style:none;padding:0;counter-reset:ask;margin:10px 0 0;}
+  ol.ask li{counter-increment:ask;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line);margin:0;}
+  ol.ask li:first-child{border-top:0;}
+  ol.ask li::before{content:counter(ask);position:absolute;left:0;top:11px;width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green-dk);font:700 13px 'Montserrat',sans-serif;display:flex;align-items:center;justify-content:center;}
+  ol.ask li b{display:block;color:var(--ink);font-weight:600;}
+  ol.ask li small{display:block;color:var(--ink-soft);font-size:14.5px;line-height:1.45;margin-top:1px;}
+  ol.ask li.match small{color:#0B5F53;}
+  .fix{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);}
+  .fix:first-of-type{border-top:0;}
+  .fix i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--amber-soft);color:var(--amber);border:1px solid #F0D9A8;font:700 15px 'Montserrat',sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  @media (max-width:560px){ .callflow{grid-template-columns:1fr;} }
+  @media print{.callflow .cf{break-inside:avoid;}}
 </style>
 </head>
 <body>
@@ -89,6 +107,12 @@
   </section>
 
   <section class="card">
+    <h2 data-t="flowH"></h2>
+    <p data-t="flowP"></p>
+    <div class="callflow" id="callflow"></div>
+  </section>
+
+  <section class="card">
     <h2 data-t="rulesH"></h2>
     <div id="rules"></div>
   </section>
@@ -97,6 +121,11 @@
     <h2 data-t="askH"></h2>
     <p data-t="askP"></p>
     <ol class="ask" id="ask"></ol>
+  </section>
+
+  <section class="card">
+    <h2 data-t="fixH"></h2>
+    <div id="fixes"></div>
   </section>
 
   <div class="honest"><strong data-t="honestH"></strong><span data-t="honestP"></span></div>
@@ -151,6 +180,19 @@
         ach: ['Confirm you’re not on speakerphone', 'First and last name', 'Best phone number', 'Last 4 of your Social', 'Date of birth', 'State you live in', 'Program term in months', 'Monthly payment date', 'Exact monthly payment amount', 'Bank routing number, read clearly and slowly', 'Bank account number', 'The billing reminder: answer “Yes”'],
         debit: ['Confirm you’re not on speakerphone', 'First and last name', 'Best phone number', 'Last 4 of your Social', 'Date of birth', 'State you live in', 'Program term in months', 'Monthly payment date', 'Exact monthly payment amount', 'Debit card number, read clearly and slowly', 'Your name exactly as it appears on the card', 'The billing reminder: answer “Yes”']
       },
+      flowH: 'What the call looks like',
+      flowP: 'Your enrollment specialist connects everyone on one three-way call. Here is how it goes:',
+      flow: [['Your specialist adds Maria', 'You wait on hold for a moment while your specialist dials Maria.', 'ON HOLD', 'DIALING'], ['You’re connected', 'Your specialist merges you in. Maria starts talking.', 'MERGED'], ['Maria talks to you', 'Your specialist says their name, then mutes. Maria asks you the questions. They stay on the line.', 'MUTED']],
+      who: ['Specialist', 'You', 'Maria'],
+      askTips: {
+        common: ['Switch speaker off. Hold the phone to your ear.', 'Say it the way it’s written on your documents.', 'One digit at a time. Pause after the area code.', 'Only the last 4 digits, one at a time.', 'Month, then day, then the 4-digit year.', 'Say the full state name.', 'Say only the number of months. It must match your program details.', 'The day of the month, like “the 15th.” It must match.', 'The full amount, with cents. It must match.'],
+        ach: ['Read it slowly from your check or banking app, one digit at a time.', 'Same here: slowly, one digit at a time. Pause between groups.'],
+        debit: ['Read it slowly with the card in your hand, one digit at a time.', 'Exactly as it’s printed on the card.'],
+        end: 'Just say “Yes” or “I understand.”'
+      },
+      matchIdx: [6, 7, 8],
+      fixH: 'If something goes wrong',
+      fixes: ['Maria moves too fast or jumps ahead? Say “Please repeat the prior question.” She restarts that step.', 'Wait for Maria to finish each question before you answer. Don’t talk over her.', 'During the 16 questions, answer with only YES or NO. Save any questions for your specialist until the end.', 'Not sure about a number like your term, date or amount? Check “Your program details” at the top, or ask your specialist before the call.', 'Not sure about an answer? Don’t guess. Tell your specialist, or tell them when Maria transfers you back.'],
       honestH: 'Always answer truthfully',
       honestP: 'The answer shown next to each question is the one that lets your enrollment go through as set up. If your true answer is different, tell your enrollment specialist before the call. Some answers only need an extra disclosure, and some accounts may need to come off the program. Your specialist will sort it out with you first, so the call doesn’t have to be redone.',
       qH: 'The 16 recorded questions',
@@ -187,6 +229,19 @@
         ach: ['Confirmar que no está en altavoz', 'Nombre y apellido', 'Mejor número de teléfono', 'Últimos 4 dígitos de su Seguro Social', 'Fecha de nacimiento', 'Estado donde vive', 'Plazo del programa en meses', 'Fecha de pago mensual', 'Monto exacto del pago mensual', 'Número de ruta bancaria, claro y pausado', 'Número de cuenta bancaria', 'El recordatorio de facturación: responda “Sí”'],
         debit: ['Confirmar que no está en altavoz', 'Nombre y apellido', 'Mejor número de teléfono', 'Últimos 4 dígitos de su Seguro Social', 'Fecha de nacimiento', 'Estado donde vive', 'Plazo del programa en meses', 'Fecha de pago mensual', 'Monto exacto del pago mensual', 'Número de tarjeta de débito, claro y pausado', 'Su nombre tal como aparece en la tarjeta', 'El recordatorio de facturación: responda “Sí”']
       },
+      flowH: 'Cómo es la llamada',
+      flowP: 'Su especialista de inscripción conecta a todos en una sola llamada de tres personas. Así funciona:',
+      flow: [['Su especialista agrega a María', 'Usted queda en espera un momento mientras su especialista llama a María.', 'EN ESPERA', 'LLAMANDO'], ['Usted se conecta', 'Su especialista lo une a la llamada. María empieza a hablar.', 'UNIDOS'], ['María habla con usted', 'Su especialista dice su nombre y silencia su micrófono. María le hace las preguntas. Él o ella sigue en la línea.', 'SILENCIADO']],
+      who: ['Especialista', 'Usted', 'María'],
+      askTips: {
+        common: ['Apague el altavoz. Ponga el teléfono en el oído.', 'Dígalo como está escrito en sus documentos.', 'Un dígito a la vez. Haga una pausa después del código de área.', 'Solo los últimos 4 dígitos, uno a la vez.', 'Mes, luego día, luego el año de 4 dígitos.', 'Diga el nombre completo del estado.', 'Diga solo el número de meses. Debe coincidir con los datos de su programa.', 'El día del mes, como “el 15”. Debe coincidir.', 'El monto completo, con centavos. Debe coincidir.'],
+        ach: ['Léalo despacio desde su cheque o su app del banco, un dígito a la vez.', 'Igual: despacio, un dígito a la vez. Haga pausas entre grupos.'],
+        debit: ['Léalo despacio con la tarjeta en la mano, un dígito a la vez.', 'Exactamente como está impreso en la tarjeta.'],
+        end: 'Solo diga “Sí” o “Entiendo”.'
+      },
+      matchIdx: [6, 7, 8],
+      fixH: 'Si algo sale mal',
+      fixes: ['¿María va muy rápido o se adelanta? Diga “Please repeat the prior question”. Ella reinicia ese paso.', 'Espere a que María termine cada pregunta antes de responder. No hable encima de ella.', 'Durante las 16 preguntas, responda solamente SÍ o NO. Guarde sus preguntas para su especialista hasta el final.', '¿No está seguro de un número como su plazo, fecha o monto? Revise “Los datos de su programa” arriba, o pregúntele a su especialista antes de la llamada.', '¿No está seguro de una respuesta? No adivine. Dígaselo a su especialista, o cuando María lo transfiera de regreso.'],
       honestH: 'Siempre responda con la verdad',
       honestP: 'La respuesta que aparece junto a cada pregunta es la que permite que su inscripción siga como está preparada. Si su respuesta verdadera es diferente, dígaselo a su especialista de inscripción antes de la llamada. Algunas respuestas solo necesitan una divulgación adicional y algunas cuentas quizás deban salir del programa. Su especialista lo resolverá con usted primero, para no tener que repetir la llamada.',
       qH: 'Las 16 preguntas grabadas',
@@ -200,6 +255,30 @@
 
   function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function li(list, items){ list.innerHTML = ''; items.forEach(function(t){ list.appendChild(el('li', null, t)); }); }
+
+  function renderFlow(t){
+    var G = '#0F9D8A', Y = '#B7791F', R = '#B3261E';
+    function ln(x1, y1, x2, y2, c, d){ return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="3" stroke-linecap="round"' + (d ? ' stroke-dasharray="5 4"' : '') + '/>'; }
+    function bd(x, y, tx, c){ var w = tx.length * 6.2 + 12; return '<rect x="' + (x - w / 2) + '" y="' + (y - 9) + '" width="' + w + '" height="17" rx="8.5" fill="' + c + '"/><text x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Inter,sans-serif">' + tx + '</text>'; }
+    function pr(x, y, lab, c){ return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="' + c + '"/><circle cx="' + x + '" cy="' + (y - 4) + '" r="4.5" fill="#fff"/><path d="M' + (x - 8) + ' ' + (y + 9) + ' a8 8 0 0 1 16 0z" fill="#fff"/><text x="' + x + '" y="' + (y + 30) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">' + lab + '</text>'; }
+    function mr(x, y, lab){ return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="' + G + '"/><path d="M' + (x - 7) + ' ' + (y + 1) + ' l3-7 3 7 3-7 3 7 3-7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="' + (x - 7) + '" y="' + (y + 4) + '" width="14" height="3" rx="1.5" fill="#fff"/><text x="' + x + '" y="' + (y + 30) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0A182E" font-family="Montserrat,sans-serif">' + lab + '</text>'; }
+    var w = t.who, f = t.flow;
+    var P = function(){ return pr(32, 26, w[0], '#0A182E') + pr(168, 26, w[1], '#4A5A6E'); };
+    var M = function(){ return mr(100, 88, w[2]); };
+    var svgs = [
+      ln(50, 26, 150, 26, Y, true) + bd(100, 26, f[0][2], Y) + ln(58, 42, 90, 74, G) + bd(40, 90, f[0][3], G) + P() + M(),
+      ln(50, 26, 150, 26, G) + bd(100, 26, f[1][2], G) + ln(58, 42, 90, 74, G) + ln(142, 42, 110, 74, G) + P() + M(),
+      ln(50, 26, 150, 26, R, true) + ln(58, 42, 90, 74, R, true) + bd(40, 90, f[2][2], R) + ln(142, 42, 110, 74, G) + P() + M()
+    ];
+    var box = document.getElementById('callflow'); box.innerHTML = '';
+    svgs.forEach(function(body, i){
+      var d = el('div', 'cf');
+      d.innerHTML = '<svg viewBox="-14 0 228 128" role="img" aria-hidden="true">' + body + '</svg>';
+      d.appendChild(el('b')).textContent = (i + 1) + '. ' + f[i][0];
+      d.appendChild(el('span')).textContent = f[i][1];
+      box.appendChild(d);
+    });
+  }
 
   function render(){
     var t = T[lang];
@@ -218,7 +297,17 @@
     yours.forEach(function(y){ var d = el('div'); d.appendChild(el('b')).textContent = y[0]; d.appendChild(el('span')).textContent = y[1]; yb.appendChild(d); });
 
     li(document.getElementById('ready'), t.ready.common.concat(t.ready[pay]));
-    li(document.getElementById('ask'), t.ask[pay]);
+    var askL = document.getElementById('ask'); askL.innerHTML = '';
+    var tips = t.askTips.common.concat(t.askTips[pay], [t.askTips.end]);
+    t.ask[pay].forEach(function(item, i){
+      var l = el('li', t.matchIdx.indexOf(i) > -1 ? 'match' : null);
+      l.appendChild(el('b')).textContent = item;
+      var sm = el('small'); sm.textContent = tips[i] || ''; l.appendChild(sm);
+      askL.appendChild(l);
+    });
+    renderFlow(t);
+    var fx = document.getElementById('fixes'); fx.innerHTML = '';
+    t.fixes.forEach(function(f){ var d = el('div', 'fix'); d.appendChild(el('i', null, '!')); d.appendChild(el('div')).textContent = f; fx.appendChild(d); });
     var rules = document.getElementById('rules'); rules.innerHTML = '';
     t.rules.forEach(function(r, i){ var d = el('div', 'rule'); d.appendChild(el('i', null, String(i + 1))); d.appendChild(el('div')).textContent = r; rules.appendChild(d); });
 
