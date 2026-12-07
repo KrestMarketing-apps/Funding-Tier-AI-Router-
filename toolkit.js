@@ -364,6 +364,20 @@
                background: linear-gradient(135deg,#0f9d8a,#0b7d6e); cursor: pointer; }
     .ai-send:disabled { opacity: .5; cursor: default; }
 
+    /* Creditor acceptance cards: one card per creditor, one colored row per backend. */
+    .vc { margin: 0 0 8px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+    .vc-h { padding: 8px 12px; font-weight: 800; font-size: 14px; color: #0f172a; background: #f1f5f9; }
+    .vc-r { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-top: 1px solid #eef2f5; border-left: 4px solid transparent; }
+    .vc-r.ok { border-left-color: #16a34a; } .vc-r.cond { border-left-color: #d97706; }
+    .vc-r.no { border-left-color: #dc2626; } .vc-r.na { border-left-color: #cbd5e1; }
+    .vc-pill { flex: none; width: 104px; text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+               text-transform: uppercase; padding: 5px 6px; border-radius: 999px; }
+    .vc-ok { background: #dcfce7; color: #166534; } .vc-cond { background: #fef3c7; color: #92400e; }
+    .vc-no { background: #fee2e2; color: #991b1b; } .vc-na { background: #f1f5f9; color: #64748b; }
+    .vc-b { font-weight: 750; font-size: 13px; color: #0f172a; }
+    .vc-n { font-size: 12.5px; color: #334155; margin-top: 2px; line-height: 1.4; }
+    .vc-old { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+
     @media (max-width: 1180px) { .tzclock .wd, .tzclock .auto { display: none; } }
     @media (max-width: 1000px) { select.msel.lang { display: none; } }
     @media (max-width: 860px)  { .tzclock .caret { display: none; } .label-cov { display: none; } }
@@ -722,6 +736,28 @@
       .replace(/(<br>){3,}/g, "<br><br>");
   }
 
+  // Color-coded creditor acceptance cards, built from the server's structured
+  // verdicts (never from model text), so the colors always match the rules.
+  var VC = {
+    accepted: ["ok", "\u2713 Accepted"], conditional: ["cond", "\u26A0 Conditions"],
+    not_accepted: ["no", "\u2715 Not accepted"], none: ["na", "No rule on file"]
+  };
+  var VC_NAME = { "Elite Legal Practice": "Elite Legal Practice (ELP)", general: "General classification" };
+  function verdictCards(list) {
+    return (list || []).map(function (v) {
+      var rows = (v.backends || []).map(function (r) {
+        var k = VC[r.status] || VC.none;
+        var note = r.note || (r.status === "none" ? "Not listed for this backend \u2014 ask backend support." : "");
+        var old = r.older ? '<div class="vc-old">Older list said: ' + escapeHtml((VC[r.older.status] || VC.none)[1].replace(/^\S+\s/, "")) +
+          (r.older.note ? " \u2014 " + escapeHtml(r.older.note) : "") + " (newest list wins)</div>" : "";
+        return '<div class="vc-r ' + k[0] + '"><span class="vc-pill vc-' + k[0] + '">' + k[1] + "</span><div>" +
+          '<div class="vc-b">' + escapeHtml(VC_NAME[r.backend] || r.backend) + "</div>" +
+          (note ? '<div class="vc-n">' + escapeHtml(note) + "</div>" : "") + old + "</div></div>";
+      }).join("");
+      return '<div class="vc"><div class="vc-h">' + escapeHtml(v.name) + "</div>" + rows + "</div>";
+    }).join("");
+  }
+
   function buildAssistant(root, data) {
     var level = String(data.user.role || "agent");
     var onRouter = function () { return !!(window.FTRouter && window.FTRouter.getDeal); };
@@ -804,7 +840,7 @@
           wait.remove();
           if (!j || !j.ok) { say("a", md((j && j.error) || "Something went wrong — try again.")); return; }
           if (j.level && j.level !== level) { level = j.level; lvlTag.textContent = level; }
-          var html = md(j.answer || "");
+          var html = verdictCards(j.verdicts) + md(j.answer || "");
           if (j.sources && j.sources.length) {
             html += '<div class="src">Sources: ' + j.sources.map(function (s) {
               return s.url ? '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(s.title) + "</a>" : escapeHtml(s.title);

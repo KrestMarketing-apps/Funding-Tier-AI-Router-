@@ -101,6 +101,28 @@ function creditorText(hits) {
   return hits.map((e) => `- ${e.name} — ${e.backend}: ${e.status.replace("_", " ").toUpperCase()}${e.notes ? " — " + e.notes : ""} [source: ${e.source}]`).join("\n");
 }
 
+// Structured version of the lookup for the widget's color-coded cards: one card
+// per creditor, one row per backend. creditorMatches() already lists the newest
+// ELP list first, so the first entry per backend wins and a differing older
+// entry is shown as a small "older list" note rather than a second verdict.
+const BACKENDS = ["Level Debt", "Elite Legal Practice", "Shield Services"];
+function buildVerdicts(hits) {
+  const byName = new Map();
+  for (const e of hits) {
+    const key = norm(e.name);
+    if (!byName.has(key)) byName.set(key, { name: e.name, rows: new Map() });
+    const card = byName.get(key);
+    const b = /^All backends/i.test(e.backend) ? "general" : e.backend;
+    const row = { status: e.status, note: e.notes || "" };
+    if (!card.rows.has(b)) card.rows.set(b, row);
+    else if (card.rows.get(b).status !== e.status && !card.rows.get(b).older) card.rows.get(b).older = row;
+  }
+  return [...byName.values()].slice(0, 6).map((c) => ({
+    name: c.name,
+    backends: [...BACKENDS, "general"].filter((b) => b !== "general" || c.rows.has("general")).map((b) => ({ backend: b, ...(c.rows.get(b) || { status: "none", note: "" }) })),
+  }));
+}
+
 // "Capital One 5000, Discover $3,200 and medical bill 800" → rows.
 function parseCreditors(text) {
   const out = [];
@@ -193,13 +215,13 @@ async function callAI(req, messages, withTools) {
   }
 }
 
-function fallbackAnswer(question, hits, docs, page) {
+function fallbackAnswer(question, hits, docs, page, cards) {
   const lines = [];
   const parsed = page === "router" ? parseCreditors(question) : [];
   if (parsed.length) {
     lines.push(`Added ${parsed.length} creditor${parsed.length === 1 ? "" : "s"} to the deal.`);
   }
-  if (hits.length) {
+  if (hits.length && !cards) {
     lines.push("**Creditor lookup:**");
     lines.push(creditorText(hits.slice(0, 12)).replace(/ \[source: ([^\]]+)\]/g, (m, src) => /older/.test(src) ? " _(older ELP list)_" : /Alma/.test(src) ? " _(ELP list 11/18/2026)_" : ""));
   }
@@ -207,7 +229,7 @@ function fallbackAnswer(question, hits, docs, page) {
     lines.push("Here is what the knowledge base has on that:");
     for (const d of docs.slice(0, 3)) lines.push(`**${d.title}** (${d.source})\n${d.text.slice(0, 420)}${d.text.length > 420 ? "…" : ""}`);
   }
-  if (!lines.length) lines.push("I couldn't find that in the knowledge base. Try a creditor name, a state, or a program rule — or ask backend support.");
+  if (!lines.length && !cards) lines.push("I couldn't find that in the knowledge base. Try a creditor name, a state, or a program rule — or ask backend support.");
   return {
     answer: lines.join("\n\n"),
     actions: parsed.length ? [{ type: "set_deal_creditors", mode: "add", creditors: parsed.map((p) => ({ ...p, debtType: "Unsecured" })) }] : [],
@@ -258,8 +280,9 @@ export default async function handler(req, res) {
   ], page === "router");
 
   if (!msg) {
-    const fb = fallbackAnswer(question, hits, docs, page);
-    return res.status(200).json({ ok: true, level, mode: "lookup", ...fb, sources: docs.slice(0, 3).map((d) => ({ title: d.title, source: d.source, url: d.url || null })) });
+    const verdicts = buildVerdicts(hits);
+    const fb = fallbackAnswer(question, hits, docs, page, verdicts.length > 0);
+    return res.status(200).json({ ok: true, level, mode: "lookup", verdicts, ...fb, sources: docs.slice(0, 3).map((d) => ({ title: d.title, source: d.source, url: d.url || null })) });
   }
 
   const actions = [];
@@ -280,7 +303,7 @@ export default async function handler(req, res) {
     answer = n ? `Done — ${n} creditor${n === 1 ? "" : "s"} put on the deal. Routing and pricing have updated.` : "Done — the Router has been updated.";
   }
   return res.status(200).json({
-    ok: true, level, mode: "ai", answer, actions,
+    ok: true, level, mode: "ai", answer, actions, verdicts: buildVerdicts(hits),
     sources: docs.slice(0, 4).map((d) => ({ title: d.title, source: d.source, url: d.url || null })),
   });
 }
