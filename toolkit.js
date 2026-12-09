@@ -210,6 +210,22 @@
              transition: background .12s ease; }
     .sitem:hover { background: var(--hover); }
     .sitem .sb { font-size: 12.5px; color: var(--dim); margin-left: auto; }
+    /* Backend hours: name on top, live status + days/hours underneath.
+       Green while inside the backend's hours, red when outside them. */
+    .sinfo { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .shrs { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px;
+            font-weight: 600; line-height: 1.35; }
+    .shrs .sdot { flex: none; width: 8px; height: 8px; border-radius: 50%;
+                  margin-top: 4px; background: currentColor;
+                  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+    .shrs .stxt { display: flex; flex-direction: column; }
+    .shrs .snow { font-weight: 800; letter-spacing: .02em; }
+    .shrs .ssch { font-weight: 500; opacity: .9; }
+    .shrs.open { color: #34d399; }
+    .shrs.closed { color: #f87171; }
+    .sitem.is-open { background: rgba(52,211,153,.07); }
+    .sitem.is-closed { background: rgba(248,113,113,.07); }
+    .sitem.is-open:hover, .sitem.is-closed:hover { background: var(--hover); }
     /* A backend that also has a reference page on this site carries it on the
        same row: chat link left, page chip right. One row, two doors, no
        duplicate entry up in the Admins list. */
@@ -872,6 +888,78 @@
     if (cfg.open) open();
   }
 
+  /* ─────────────────────────────────────────────────────────────────────────
+     BACKEND HOURS — open / closed, judged in the backend's own time zone.
+     hours = { tz, schedule: [{ days: [0-6], windows: [["HH:MM","HH:MM"]] }] }
+     ───────────────────────────────────────────────────────────────────────── */
+  var DAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function toMin(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function fmtTime(t) {
+    var p = t.split(":"), h = +p[0], m = p[1];
+    return ((h % 12) || 12) + ":" + m + " " + (h < 12 ? "AM" : "PM");
+  }
+  function nowInZone(tz) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+    }).formatToParts(new Date());
+    var wd = "", h = 0, m = 0;
+    parts.forEach(function (p) {
+      if (p.type === "weekday") wd = p.value;
+      if (p.type === "hour") h = +p.value % 24;
+      if (p.type === "minute") m = +p.value;
+    });
+    return { day: DAY_ABBR.indexOf(wd), min: h * 60 + m };
+  }
+  function windowsFor(hours, day) {
+    var out = [];
+    (hours.schedule || []).forEach(function (r) {
+      if (r.days.indexOf(day) > -1) out = out.concat(r.windows);
+    });
+    out.sort(function (a, b) { return toMin(a[0]) - toMin(b[0]); });
+    return out;
+  }
+  /* "Mon–Fri 6:00 AM–6:30 PM · Sat 8:00 AM–4:30 PM · Sun Closed (PT)" */
+  function hoursSummary(hours) {
+    var rows = [], i = 0;
+    var key = function (d) { return windowsFor(hours, d).map(function (w) { return w.join("-"); }).join("|"); };
+    var order = [1, 2, 3, 4, 5, 6, 0];
+    while (i < order.length) {
+      var j = i;
+      while (j + 1 < order.length && key(order[j + 1]) === key(order[i])) j++;
+      var wins = windowsFor(hours, order[i]);
+      var label = i === j ? DAY_ABBR[order[i]] : DAY_ABBR[order[i]] + "–" + DAY_ABBR[order[j]];
+      rows.push(label + " " + (wins.length
+        ? wins.map(function (w) { return fmtTime(w[0]) + "–" + fmtTime(w[1]); }).join(", ")
+        : "Closed"));
+      i = j + 1;
+    }
+    return rows.join(" · ") + " (" + (zoneAbbr(hours.tz) || hours.tz) + ")";
+  }
+  /* { open, text } — text is "Open now · until 6:30 PM" or "Closed · opens Mon 6:00 AM". */
+  function hoursStatus(hours) {
+    var n = nowInZone(hours.tz);
+    var today = windowsFor(hours, n.day);
+    for (var i = 0; i < today.length; i++) {
+      if (n.min >= toMin(today[i][0]) && n.min < toMin(today[i][1])) {
+        return { open: true, text: "Open now · until " + fmtTime(today[i][1]) };
+      }
+    }
+    for (var k = 0; k < 8; k++) {
+      var d = (n.day + k) % 7, wins = windowsFor(hours, d);
+      for (var w = 0; w < wins.length; w++) {
+        if (k === 0 && toMin(wins[w][0]) <= n.min) continue;
+        var when = k === 0 ? "today" : k === 1 ? "tomorrow" : DAY_ABBR[d];
+        return { open: false, text: "Closed · opens " + when + " " + fmtTime(wins[w][0]) };
+      }
+    }
+    return { open: false, text: "Closed" };
+  }
+  var hoursTimer = null;
+  function startHoursTimer(fn) {
+    if (hoursTimer) clearInterval(hoursTimer);
+    hoursTimer = setInterval(fn, 30000);
+  }
+
   function mount(data) {
     var host = el("div", { id: "ft-toolkit" });
     document.body.appendChild(host);
@@ -936,6 +1024,15 @@
         // hand, and then stays however they last left it.
         var subOpen = collapsed["backend-support"] === false;
         var slist = el("div", { class: "slist", role: "group" });
+        var hoursRows = [];
+        function paintHours() {
+          hoursRows.forEach(function (h) {
+            var st = hoursStatus(h.hours);
+            h.nowEl.textContent = st.text;
+            h.hrs.className = "shrs " + (st.open ? "open" : "closed");
+            if (h.row) h.row.className = "sitem " + (st.open ? "is-open" : "is-closed");
+          });
+        }
         data.support.forEach(function (s) {
           var kids = [];
           if (s.logo) {
@@ -945,11 +1042,22 @@
               text: s.logo.initials,
             }));
           }
-          kids.push(el("span", { text: s.label }));
+          var info = el("span", { class: "sinfo" }, [el("span", { text: s.label })]);
+          var chatClass = "sitem";
+          if (s.hours && validTZ(s.hours.tz)) {
+            var dot = el("span", { class: "sdot", "aria-hidden": "true" });
+            var nowEl = el("span", { class: "snow" });
+            var schEl = el("span", { class: "ssch", text: hoursSummary(s.hours) });
+            var hrs = el("span", { class: "shrs" }, [dot, el("span", { class: "stxt" }, [nowEl, schEl])]);
+            info.appendChild(hrs);
+            hoursRows.push({ hours: s.hours, row: null, hrs: hrs, nowEl: nowEl });
+          }
+          kids.push(info);
           if (s.blurb) kids.push(el("span", { class: "sb", text: s.blurb }));
           var chat = el("a", {
-            class: "sitem", href: s.href, role: "menuitem", target: "_blank", rel: "noopener",
+            class: chatClass, href: s.href, role: "menuitem", target: "_blank", rel: "noopener",
           }, kids);
+          if (s.hours && hoursRows.length) hoursRows[hoursRows.length - 1].row = chat;
           if (!s.page) { slist.appendChild(chat); return; }
           // Internal page, so it opens in place — nesting it inside the chat
           // anchor would be invalid markup, hence the wrapping row.
@@ -963,6 +1071,8 @@
           slist.appendChild(el("div", { class: "srow" }, [chat, page]));
         });
         if (!subOpen) slist.hidden = true;
+        paintHours();
+        if (hoursRows.length) startHoursTimer(paintHours);
 
         var shead = el("button", {
           class: "shead", type: "button", "aria-expanded": subOpen ? "true" : "false",
