@@ -3,7 +3,7 @@
 // Adds the matching Genie prep tag to the contact in app.krestmarketing.com
 // (Funding Tier sub-account). The tag triggers one of four workflows in the
 // "Shield Services-Consumer Shield" folder, which text and email the client
-// the 16 Genie questions with the expected answers, then remove the tag so
+// the 17 Genie questions with the expected answers, then remove the tag so
 // it can be sent again later:
 //
 //   Shield Services-Consumer Shield-Genie Prep-ACH-English

@@ -9,6 +9,21 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-10
+
+### Shield Services / Consumer Shield — AI Genie script updated to 17 questions (Key Stone Consumer Services)
+- **Source:** "Key Stone Consumer 17 question Genie updated 12.7.26" → `partner-rules/sources/shield-services/2026-12-07_Key-Stone-Consumer-17-question-Genie.docx`
+- **Change:** Genie now asks **17** questions (was 16). New **Q17** (YES): at the end of the term, any unresolved enrolled debts are referred to an independent law firm at no added cost, with the legal review paid by the company. **Q7** reworded to "Are you aware this program could potentially have an adverse effect on your credit?" **Q1 and Q5** now say "Key Stone Consumer Services". Agent says "[First Last], Key Stone." Success line is "Welcome to Key Stone Consumer Services!" Billing reminder names "Key Stone Consumer Services".
+- **Updated:**
+  - `genie-prep/genie-data.json` — 17 questions, Q1/Q5/Q7 wording, new Q17 (English + Spanish)
+  - `genie-prep/index.html` — client prep sheet (English + Spanish): 17 questions, Key Stone name, billing reminder, welcome line
+  - `agents/debt-validation/consumer-shield/enrollment-process/index.html` — Step 6: counts, agent name line, billing row, welcome line
+  - `agents/call-scripts/index.html` — Genie call summary line
+  - `api/agents/genie-prep-send.js` — comment only (question count)
+- **Open questions:** (1) Spanish Q1/Q5/Q7/Q17 are our translation — confirm the Spanish Genie was updated to the 17-question Key Stone script. (2) The billing line in the source reads "either Key Stone Consumer Services'" with only one name — confirm the exact name(s) shown on the client's bank statement. (3) GHL tags and workflow names stay "Shield Services-Consumer Shield-Genie Prep-…"; the text/email templates inside those workflows still say "16 questions" / "Shield Services" and need the same edit in app.krestmarketing.com.
+
+---
+
 ## 2026-12-03
 
 ### Legacy Capital Services / ELP — Georgia (GA) is now an acceptable state
