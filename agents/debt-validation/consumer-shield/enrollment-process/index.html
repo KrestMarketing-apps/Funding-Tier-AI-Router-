@@ -780,6 +780,16 @@
         After Save, the first five digits show as <code>xxx-xx-</code> and can't be read back. Read the full SSN back to the client <em>before</em> you save. If you see &ldquo;this social already exists,&rdquo; the SSN is already on another file &mdash; stop and find that file rather than working around it.
       </div>
 
+      <div class="callout warn">
+        <strong>Pushed files: the SSN does not carry over to the documents (known Shield Services bug)</strong>
+        The API push fills in the SSN, but for some reason it doesn&rsquo;t transfer to the documents, and once it masks you can&rsquo;t read it back. Do both of these <b>every time</b>, before you send any documents:
+        <ol class="subs" style="margin:8px 0 0;">
+          <li><b>Copy and paste the full SSN into the Tags field</b> on the contact, as a just-in-case backup. Do this while the SSN is still readable, before you save.</li>
+          <li><b>Hand-type the SSN into the Shield Services SSN box in masked format with the last 4:</b> <code>xxx-xx-6226</code> (use the client&rsquo;s real last 4). If you don&rsquo;t, the SSN won&rsquo;t show on the documents.</li>
+        </ol>
+        <span class="note" style="display:block;margin-top:8px;">Keep the full SSN only in that Tags field. Never put it in a text, email, chat or note. You re-check it on the documents in Step 5.</span>
+      </div>
+
       <figure class="shot">
         <img loading="lazy" src="/agents/debt-validation/consumer-shield/enrollment-process/img/s2-tabs-ssn.jpg" width="1400" height="595" alt="Contact record tab bar and masked SSN highlighted">
         <figcaption><b>After saving.</b> (1) The tabs you'll use for the rest of the enrollment: Contact Info, Adtl. Info, Creditors, Budget, Documents. (2) SSN now masked.</figcaption>
@@ -1115,6 +1125,11 @@
 
       <p>This is the last step before the disclosure recording. Documents go out in <b>two separate sends</b>: first the National Lit + RAM ACH pair, then the Consumer Shield ATC on its own.</p>
 
+      <div class="callout warn">
+        <strong>Before you send anything: the SSN must show on the documents</strong>
+        Because of the Shield Services bug, the SSN from the API push doesn&rsquo;t always reach the documents. Confirm you already (1) pasted the full SSN into the <b>Tags</b> field as a backup and (2) hand-typed it in the SSN box as <code>xxx-xx-####</code> with the client&rsquo;s last 4 (see <a href="#es-2">Step 2</a>). Then, after you send, open a document and check that the masked SSN is on it. If it&rsquo;s blank, fix the box, save and send again.
+      </div>
+
       <h4>A. Make sure the send button is live</h4>
       <ol class="subs">
         <li>An <b>email address</b> must be on file. Enter it on Contact Info.</li>
@@ -1201,9 +1216,17 @@
         A personal answering service (PAS) number is assigned to the client automatically when the ATC goes out. Because of a glitch in the system, it is <b>not</b> assigned if the ATC is sent together with the other documents. Send it on its own every time.
       </div>
 
+      <h4>E. Get the Genie prep sheet to the client now, so they&rsquo;re prepared</h4>
+      <p>The client has to answer all 17 Genie questions correctly the first time, and one wrong answer restarts the call. So don&rsquo;t wait until you&rsquo;re ready to dial. Send the prep sheet <b>while they sign the documents</b>:</p>
+      <ol class="subs">
+        <li>In <a href="#es-6">Step 6, section B</a>, pick the right Genie (ACH or debit, English or Spanish), enter their mobile or email and click <span class="ui">Send to client</span>. It texts and emails them a link to their prep sheet with all 17 questions and the answer each one expects.</li>
+        <li>Stay on the line and have them open it. Tell them to read it through and to have their term, monthly payment date, payment amount and bank (or debit card) information in front of them.</li>
+        <li>Walk through the 17 questions together on the phone. If any expected answer doesn&rsquo;t match their situation, fix the file first. Never coach a false answer.</li>
+      </ol>
+
       <div class="callout">
         <strong>Next: the AI Genie verification call (Step 6)</strong>
-        With all documents signed, keep the client on the line, send them the 17 Genie questions and go straight into <a href="#es-6">Step 6</a>. The enrollment isn't final until the Genie passes and the file is submitted.
+        With all documents signed and the prep sheet already in the client&rsquo;s hands, keep them on the line and go straight into <a href="#es-6">Step 6</a>. The enrollment isn't final until the Genie passes and the file is submitted.
       </div>
 
     </section>
@@ -1237,7 +1260,7 @@
       </div>
 
       <h4>B. Send the client the 17 questions before you dial</h4>
-      <p>The client has to answer every question correctly the first time, so send them the prep sheet and <b>walk through it together on the phone</b> before you dial. The text and email link to a page with the full question list, the answer each one expects and what to have ready, in English or Spanish.</p>
+      <p>The client has to answer every question correctly the first time, so send them the prep sheet <b>while they sign the documents (Step 5, section E)</b> and <b>walk through it together on the phone</b> before you dial. The text and email link to a page with the full question list, the answer each one expects and what to have ready, in English or Spanish.</p>
 
       <div class="genie-send" id="genie-send">
         <div class="gs-row">

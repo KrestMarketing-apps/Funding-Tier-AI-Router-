@@ -20,6 +20,7 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
   - `agents/debt-validation/consumer-shield/enrollment-process/index.html` — Step 6: counts, agent name line, billing row, welcome line
   - `agents/call-scripts/index.html` — Genie call summary line
   - `api/agents/genie-prep-send.js` — comment only (question count)
+- **Also added (SOP):** (1) Step 2 + Step 5: Shield Services bug — the SSN the API pushes does not reach the documents. Agents paste the full SSN into the Tags field as a backup, then hand-type it in the SSN box as `xxx-xx-####` (real last 4), and confirm it shows on the documents. (2) Step 5 section E: send the Genie prep sheet to the client while they sign the documents, so they are prepared before the call.
 - **Open questions:** (1) Spanish Q1/Q5/Q7/Q17 are our translation — confirm the Spanish Genie was updated to the 17-question Key Stone script. (2) The billing line in the source reads "either Key Stone Consumer Services'" with only one name — confirm the exact name(s) shown on the client's bank statement. (3) GHL tags and workflow names stay "Shield Services-Consumer Shield-Genie Prep-…"; the text/email templates inside those workflows still say "16 questions" / "Shield Services" and need the same edit in app.krestmarketing.com.
 
 ---
