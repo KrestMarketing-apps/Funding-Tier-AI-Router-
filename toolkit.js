@@ -244,6 +244,38 @@
                                   border-color: var(--ring-soft); }
     .glist[hidden] { display: none; }
 
+    /* --- Table form -------------------------------------------------------
+       Every tool is a row in a bordered table: a header, a divider between
+       rows, alternating shading, and two columns (tool | what it does) so the
+       rows stop blending together. Stacks to one column on narrow screens. */
+    .glist { margin: 2px 6px 8px; border: 1px solid var(--line-strong); border-radius: 10px;
+             overflow: hidden; background: rgba(0,0,0,.12); }
+    .thead { display: grid; grid-template-columns: minmax(190px, 40%) 1fr; column-gap: 14px;
+             padding: 6px 12px; font-size: 10px; font-weight: 800; letter-spacing: .09em;
+             text-transform: uppercase; color: var(--dim);
+             background: var(--chip); border-bottom: 1px solid var(--line-strong); }
+    .glist > .item { border-radius: 0; border-top: 1px solid var(--line);
+                     display: grid; grid-template-columns: minmax(190px, 40%) 1fr;
+                     column-gap: 14px; align-items: center; padding: 9px 12px; }
+    .glist > .thead + .item { border-top: 0; }
+    .glist > .item:nth-of-type(even) { background: rgba(255,255,255,.035); }
+    .glist > .item:hover { background: var(--hover); }
+    .glist > .item[aria-current="page"] { background: var(--accent-soft); }
+    .glist > .item .b { margin-top: 0; font-size: 12.5px; }
+    .glist > .item.flagship { padding: 10px 12px; }
+    .glist > .item.flagship::before { left: 0; top: 0; bottom: 0; border-radius: 0; }
+    .glist > .item[aria-current="page"]::before { left: 0; top: 0; bottom: 0; border-radius: 0; }
+    .glist .subgroup { border-top: 1px solid var(--line-strong); padding: 4px 6px 6px; }
+    .slist { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; }
+    .slist > .sitem, .slist > .srow { border-top: 1px solid var(--line); }
+    .slist > :first-child { border-top: 0; }
+    .slist > :nth-child(even) { background: rgba(255,255,255,.035); }
+    .slist .sitem { border-radius: 0; padding: 8px 10px; }
+    @media (max-width: 640px) {
+      .thead { display: none; }
+      .glist > .item { grid-template-columns: 1fr; row-gap: 2px; }
+    }
+
     .item { position: relative; display: block; text-decoration: none; color: var(--text);
             padding: 9px 10px 9px 12px; border-radius: 9px; line-height: 1.35;
             transition: background .12s ease; }
@@ -993,6 +1025,9 @@
       var open = holdsCurrent || !collapsed[g.key];
 
       var list = el("div", { class: "glist", role: "group" });
+      list.appendChild(el("div", { class: "thead", "aria-hidden": "true" }, [
+        el("span", { text: "Tool" }), el("span", { text: "What It Does" }),
+      ]));
       g.tools.forEach(function (t) {
         var titleKids = [];
         if (t.logo) {
