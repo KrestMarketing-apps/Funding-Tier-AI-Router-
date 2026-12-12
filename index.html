@@ -243,7 +243,7 @@ input[type=range].rng-p::-webkit-slider-thumb{-webkit-appearance:none;width:16px
 .ttp .ttp-body{max-width:340px;white-space:normal;}
 .tip-wrap .tip-box{max-width:340px;}
 .delivery-fab{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
-.support-fab-panel{display:none;width:min(420px,calc(100vw - 28px));background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);overflow:visible;}
+.support-fab-panel{display:none;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow-y:auto;background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);overflow:visible;}
 .support-fab-panel.open{display:block;}
 .support-fab-body{padding:14px 16px;background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 45%,#0f766e 100%);}
 .support-fab-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:none;border-radius:999px;background:linear-gradient(135deg,#0f172a,#0b3b50,#0f9d8a);color:#fff;font-size:13px;font-weight:900;box-shadow:0 14px 30px rgba(15,23,42,.26);cursor:pointer;}
@@ -1559,39 +1559,71 @@ function fmt12(h,m){
   return m>0?`${h12}:${String(m).padStart(2,'0')}${ampm}`:`${h12}${ampm}`;
 }
 
-function fmtHoursInDisplayTZ(provider){
-  const open=convertToDispTZ(provider.oh,provider.om,provider.tz);
-  const close=convertToDispTZ(provider.ch,provider.cm,provider.tz);
-  return `${fmt12(open.h,open.m)} - ${fmt12(close.h,close.m)} ${tzLabel()}`;
+function dayLabel(days){const k=days.join(',');if(k==='1,2,3,4,5')return 'Mon\u2013Fri';const n=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];return days.map(d=>n[d]).join(', ');}
+function provWindows(c){return c.sched||[{days:c.days,oh:c.oh,om:c.om,ch:c.ch,cm:c.cm}];}
+function fmtWindows(windows,tz,withDays){
+  const parts=windows.map(w=>{
+    const o=convertToDispTZ(w.oh,w.om,tz),cl=convertToDispTZ(w.ch,w.cm,tz);
+    return `${withDays?dayLabel(w.days)+' ':''}${fmt12(o.h,o.m)} - ${fmt12(cl.h,cl.m)}`;
+  });
+  return parts.join(' \u00b7 ')+' '+tzLabel();
 }
+function fmtHoursInDisplayTZ(provider){return fmtWindows(provWindows(provider),provider.tz,provWindows(provider).length>1||!!provider.sched);}
 function tzLabel(){
   const s=new Intl.DateTimeFormat('en-US',{timeZone:dispTZ,timeZoneName:'short'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName');
   return s?s.value:'TZ';
 }
 
+// Backend support hours and contacts. Each backend has a support window (drives the
+// Open / Closed pill) and a list of lines: who to call, when, and whether a person
+// or an AI answers. who: 'person' | 'ai' | 'tbd' (not confirmed yet) | undefined (chat).
+// Sources: ELP Welcome Call Script 11.23.26 and ELP SOP (transfer line, Client Care,
+// Affiliate Support); Level Debt Forth SOP (AI-QC lines); Consumer Shield SOP (Genie).
 const SUPP_HOURS=[
   {
     key:'LEVEL',label:'Level Debt',logo:LD_LOGO,color:'var(--g)',
-    tz:'America/Los_Angeles',
-    days:[1,2,3,4,5],oh:9,om:0,ch:18,cm:0,
-    contacts:[
-      {type:'slack',label:'Slack Support',url:'https://funding-tier.slack.com/archives/C0AMBM9EBNV',style:'color:#6d28d9;background:#f5f3ff;border-color:#ddd6fe;'}
+    tz:'America/Los_Angeles',winLabel:'Support hours',
+    sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:18,cm:0}],
+    lines:[
+      {label:'Slack Support',url:'https://funding-tier.slack.com/archives/C0AMBM9EBNV',type:'slack'},
+      {label:'AI-QC Line: Green States, With Benefits/Coaching',tel:'916-954-9713',who:'ai'},
+      {label:'AI-QC Line: Green States, No Benefits/Coaching',tel:'916-249-6493',who:'ai'},
+      {label:'AI-QC Line: Red States (Pinnacle), With Benefits/Coaching',tel:'916-252-4551',who:'ai'},
+      {label:'AI-QC Line: Red States (Pinnacle), No Benefits/Coaching',tel:'916-302-9310',who:'ai',
+        note:'These four are bots, not people. Pick the line that matches the state color and benefits. Bot hours are not stated in the SOP.'},
+      {label:'Welcome Call',who:'tbd',hoursText:'No phone line on file',
+        note:'Level Debt\u2019s internal team schedules the welcome call after enrollment. Need the number clients are called from, and whether a live transfer exists.'},
+      {label:'Support Phone Line',who:'tbd',hoursText:'Not on file',
+        note:'Only Slack is on file. Need Level Debt\u2019s support phone number and hours.'}
     ]
   },
   {
     key:'CS',label:'Shield Services',logo:CS_LOGO,color:'var(--bl)',
-    tz:'America/New_York',
-    days:[1,2,3,4,5],oh:9,om:0,ch:19,cm:0,
-    contacts:[
-      {type:'teams',label:'Teams Support',url:'https://teams.live.com/l/invite/FBA2mu0C9EQERh1bQ8',style:'color:#1d4ed8;background:#eff6ff;border-color:#bfdbfe;'}
+    tz:'America/New_York',winLabel:'Support hours',
+    sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:19,cm:0}],
+    lines:[
+      {label:'Teams Support',url:'https://teams.live.com/l/invite/FBA2mu0C9EQERh1bQ8',type:'teams'},
+      {label:'Welcome Call: Genie (AI Enrollment QC Call)',tel:'434-337-4190',who:'ai',hoursText:'Not stated',
+        note:'A bot, not a person. This is the only Genie number on file (April SOP). Confirm it is current, and whether the Spanish and debit card Genies use their own numbers.'},
+      {label:'Support Phone Line',who:'tbd',hoursText:'Not on file',
+        note:'Only Teams is on file. Need Consumer Shield\u2019s support phone number and hours.'}
     ]
   },
   {
     key:'LEGACY',label:'Elite Legal Practice (ELP)',logo:LEGACY_LOGO,color:'#6d28d9',
-    tz:'America/Chicago',
-    days:[1,2,3,4,5],oh:8,om:0,ch:17,cm:0,
-    contacts:[
-      {type:'phone',label:'(888) 536-2961',url:'tel:8885362961',style:'color:#0f172a;background:#ffffff;border-color:#e2e8f0;'}
+    tz:'America/Los_Angeles',winLabel:'Live transfer hours',
+    sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:19,cm:0},{days:[6],oh:8,om:30,ch:17,cm:0}],
+    lines:[
+      {label:'Welcome Call Line (Live Transfer)',tel:'866-556-7450',ext:'press 1',who:'person',
+        sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:19,cm:0},{days:[6],oh:8,om:30,ch:17,cm:0}],
+        note:'A live ELP Client Care agent answers. Hard transfer right after the sales call: say the handoff line, then disconnect. No Sunday transfers.'},
+      {label:'Support Line: Client Care (Client Questions)',tel:'800-718-9606',who:'person',
+        sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:17,cm:0}],
+        note:'clientcare@elitelegalpractice.com. Give clients these hours for follow-up calls; they are shorter than the transfer hours.'},
+      {label:'Affiliate Support (Agents)',tel:'725-218-2796',who:'person',
+        hoursText:'8AM - 4:30PM PST · lunch 12 - 12:30PM'},
+      {label:'Affiliate Support Manager (Backup)',tel:'725-347-2897',who:'person',hoursText:'If the main line is unavailable'},
+      {label:'Teams Chat',url:'https://teams.microsoft.com/l/channel/19%3ASE93Yw0ZMFs_-Zv1fzl6403VvLuRhi62NmZUQTN6rlE1%40thread.tacv2/Funding%20Tier%20x%20LCS?groupId=32e20068-54b0-47cb-93ee-475fa78602e3&tenantId=407986d0-5c0a-4322-bea0-be5783fe1d6e',type:'teams'}
     ]
   },
 ];
@@ -2640,16 +2672,18 @@ function clockParts(tz){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,wee
 function fmtTime(tz){return new Intl.DateTimeFormat('en-US',{timeZone:dispTZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date());}
 function clockStatus(c){
   const{h,min,wd}=clockParts(c.tz);
-  const cur=h*60+min,op=c.oh*60+c.om,cl=c.ch*60+c.cm;
-  const isWorkday=c.days.includes(wd);
-  const isOpen=isWorkday&&cur>=op&&cur<cl;
-  const toClose=cl-cur;
-  if(isOpen){
-    if(toClose<=60)return{cls:'clk-soon',dot:'🟡',txt:`Open · Closes in ${toClose}m`,now:fmtTime(c.tz)};
-    return{cls:'clk-open',dot:'🟢',txt:'Open · Safe to push',now:fmtTime(c.tz)};
+  const cur=h*60+min;
+  const w=provWindows(c).find(x=>x.days.includes(wd));
+  if(w){
+    const op=w.oh*60+w.om,cl=w.ch*60+w.cm;
+    if(cur>=op&&cur<cl){
+      const toClose=cl-cur;
+      if(toClose<=60)return{cls:'clk-soon',dot:'🟡',txt:`Open · Closes in ${toClose}m`,now:fmtTime(c.tz)};
+      return{cls:'clk-open',dot:'🟢',txt:'Open · Safe to push',now:fmtTime(c.tz)};
+    }
+    // On a workday but outside hours — just "Closed"
+    return{cls:'clk-closed',dot:'🔴',txt:'Closed',now:fmtTime(c.tz)};
   }
-  // On a workday but outside hours — just "Closed"
-  if(isWorkday)return{cls:'clk-closed',dot:'🔴',txt:'Closed',now:fmtTime(c.tz)};
   // Weekend / off day — "Closed Today"
   return{cls:'clk-closed',dot:'🔴',txt:'Closed Today',now:fmtTime(c.tz)};
 }
@@ -2663,37 +2697,47 @@ function renderClocks(){
   const box=$('clockBox');if(!box)return;
   const dayFmt=new Intl.DateTimeFormat('en-US',{timeZone:dispTZ,weekday:'long'});
   const todayName=dayFmt.format(new Date());
+  const WHO={
+    person:'<span style="font-size:9.5px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:1px 7px;white-space:nowrap;">Live Person</span>',
+    ai:'<span style="font-size:9.5px;font-weight:800;color:#5b21b6;background:#ede9fe;border:1px solid #c4b5fd;border-radius:999px;padding:1px 7px;white-space:nowrap;">AI Bot</span>',
+    tbd:'<span style="font-size:9.5px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:1px 7px;white-space:nowrap;">Confirm</span>'
+  };
+  const lineHtml=(c,ln)=>{
+    const hrs=ln.hoursText||(ln.sched?fmtWindows(ln.sched,ln.tz||c.tz,true):'');
+    const num=ln.tel?`<a href="tel:+1${ln.tel.replace(/\D/g,'')}" style="font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">&#128222; ${ln.tel}${ln.ext?' · '+ln.ext:''}</a>`
+      :ln.url?`<a href="${ln.url}" target="_blank" rel="noopener" style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">${ln.type==='slack'?'#':'&#128279;'} Open Chat</a>`:'';
+    return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.08);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="min-width:0;flex:1 1 200px;"><div style="font-size:11.5px;font-weight:800;color:#fff;">${ln.label}</div>${hrs?`<div class="supp-time" style="color:rgba(255,255,255,.72);white-space:normal;">${hrs}</div>`:''}</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${ln.who?WHO[ln.who]:''}${num}</div>
+      </div>
+      ${ln.note?`<div style="font-size:10.5px;color:rgba(255,255,255,.6);line-height:1.5;margin-top:3px;">${ln.note}</div>`:''}
+    </div>`;
+  };
   const rows=SUPP_HOURS.map(c=>{
     const s=clockStatus(c);
     const init=c.label.split(' ').map(w=>w[0]).join('').slice(0,3);
     const logoHtml=`<div class="logo-sm" style="width:38px;height:20px;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.95);"><img src="${c.logo}" alt="${c.label}" onerror="ftLogoFallback(this,'${init}','#64748b',9)"/></div>`;
-    const hoursLine=fmtHoursInDisplayTZ(c);
-    const scheduleTip=`${todayName}: ${c.days.includes(new Date(new Date().toLocaleString('en-US',{timeZone:c.tz})).getDay())?hoursLine:'Closed'}`;
+    const wdNow=clockParts(c.tz).wd;
+    const wToday=provWindows(c).find(x=>x.days.includes(wdNow));
+    const todayHrs=wToday?fmtWindows([wToday],c.tz,false):'Closed';
+    const scheduleTip=`${todayName}: ${todayHrs}`;
     const statusBadge=s.txt==='Closed Today'||s.txt==='Closed'
-      ?`<span class="ttp"><span class="closed-x">✕</span><span class="ttp-body">Closed. ${scheduleTip}</span></span>`
+      ?`<span class="ttp ttp-left"><span class="closed-x">✕</span><span class="ttp-body">Closed. ${scheduleTip}</span></span>`
       :`<span class="pill ${s.cls}" style="font-size:10px;padding:3px 8px;white-space:nowrap;">${s.txt}</span>`;
-    const contactLinks=c.contacts.map(ct=>{
-      const base=`font-size:11px;font-weight:700;${ct.style}border:1px solid;border-radius:8px;padding:3px 8px;text-decoration:none;white-space:nowrap;`;
-      if(ct.type==='phone')return `<a href="${ct.url}" style="${base}">&#128222; ${ct.label}</a>`;
-      return `<a href="${ct.url}" target="_blank" style="${base}">${ct.type==='slack'?'#':'&#128279;'} ${ct.label}</a>`;
-    }).join('');
-    return `<tr>
-      <td style="padding:12px;border-bottom:1px solid rgba(255,255,255,.08);background:#0f2a5e;color:#fff;">
-        <div class="supp-prov">${logoHtml}<div><div style="font-size:12px;font-weight:800;color:#fff;">${c.label}</div><div class="supp-time" style="color:rgba(255,255,255,.72);">${hoursLine}</div></div></div>
-      </td>
-      <td style="padding:12px;border-bottom:1px solid rgba(255,255,255,.08);background:#0f2a5e;color:#fff;">${statusBadge}</td>
-      <td style="padding:12px;border-bottom:1px solid rgba(255,255,255,.08);background:#0f2a5e;color:#fff;"><div class="supp-contact">${contactLinks||'<span style="color:rgba(255,255,255,.65);">-</span>'}</div></td>
-    </tr>`;
+    return `<div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:#0f2a5e;color:#fff;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div class="supp-prov">${logoHtml}<div><div style="font-size:13px;font-weight:900;color:#fff;">${c.label}</div><div class="supp-time" style="color:rgba(255,255,255,.8);white-space:normal;">${c.winLabel||'Support hours'}: ${fmtHoursInDisplayTZ(c)}</div></div></div>
+        ${statusBadge}
+      </div>
+      ${c.lines.map(ln=>lineHtml(c,ln)).join('')}
+    </div>`;
   }).join('');
   box.innerHTML=`<div style="background:#0f2a5e;border-radius:0 0 12px 12px;overflow:hidden;">
-    <table class="supp-table" style="width:100%;border-collapse:collapse;background:#0f2a5e;">
-      <thead><tr>
-        <th style="background:#0b1f47;color:rgba(255,255,255,.7);">Provider</th>
-        <th style="background:#0b1f47;color:rgba(255,255,255,.7);">Status</th>
-        <th style="background:#0b1f47;color:rgba(255,255,255,.7);">Support</th>
-      </tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <div style="padding:8px 14px;background:#0b1f47;font-size:10.5px;color:rgba(255,255,255,.75);line-height:1.6;">
+      <b>Live Person</b> = a human answers. <b>AI Bot</b> = an automated call. <b>Confirm</b> = not verified yet. Times shown in ${tzLabel()}.
+    </div>
+    ${rows}
   </div>`;
 }
 
