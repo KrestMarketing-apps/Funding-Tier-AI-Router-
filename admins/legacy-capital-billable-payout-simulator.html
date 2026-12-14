@@ -46,18 +46,28 @@
     input[type="range"]::-moz-range-thumb { width:17px;height:17px;border-radius:50%;background:#fff;border:2px solid var(--green);cursor:pointer; }
     .header {
       background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 45%, var(--dark3) 100%);
-      padding: 13px 20px 14px;
+      padding: 16px 24px 16px;
       position: sticky; top: var(--ft-toolkit-height, 0px); z-index: 50;
       box-shadow: 0 4px 24px rgba(15,23,42,0.22);
     }
-    .hstrip { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; }
-    .hdiv   { width: 1px; height: 44px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+    .hstrip { display: flex; flex-direction: column; gap: 16px; }
+    .hrow   { display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+    .hrow + .hrow { padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.10); }
+    .hout   { margin-left: auto; display: flex; gap: 32px; align-items: flex-start; }
+    .hint   { font-size: 10px; line-height: 1.35; color: rgba(255,255,255,0.5); margin-top: 3px; font-weight: 500; }
+    .hint.at { color: #fbbf24; }
+    .hdiv   { width: 1px; height: 64px; align-self: center; background: rgba(255,255,255,0.15); flex-shrink: 0; }
     .htitl  { font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.2px; line-height: 1.2; white-space: nowrap; }
     .hsub   { font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 1px; font-weight: 500; white-space: nowrap; }
-    .hgrp   { display: flex; flex-direction: column; gap: 4px; min-width: 105px; }
+    .hgrp   { display: flex; flex-direction: column; gap: 4px; min-width: 130px; max-width: 200px; }
+    .hgrp.wide { max-width: none; }
+    .hrow > .hgrp:not(.wide) { flex: 0 0 auto; }
+    .hrow .dual { width: 150px; }
+    .mbtn { padding: 7px 12px; font-size: 11px; }
+    @media(max-width:900px){ .hout{ margin-left:0; width:100%; } .header{ position:static; } }
     .tnote  { font-weight: 600; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,0.38); }
     .tnote.at { color: #fbbf24; }
-    .ilbl   { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.55); display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+    .ilbl   { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.55); display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
     .dual   { display: flex; flex-direction: column; gap: 4px; }
     .drow   { display: flex; align-items: center; gap: 4px; }
     .pwrap  { position: relative; flex: 1; }
@@ -75,7 +85,7 @@
     .mbtn{flex:1;padding:5px 6px;border-radius:6px;border:0.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.5);font-family:'Inter',sans-serif;font-size:10px;font-weight:700;cursor:pointer;text-align:center;transition:all 0.15s;user-select:none;white-space:nowrap;}
     .mbtn.active{background:rgba(15,157,138,0.25);border-color:rgba(15,157,138,0.5);color:#5eead4;}
     .mbtn.active-amber{background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.45);color:#fcd34d;}
-    .hbig{font-family:'Inconsolata',monospace;font-size:17px;font-weight:700;color:#fff;line-height:1;white-space:nowrap;}
+    .hbig{font-family:'Inconsolata',monospace;font-size:22px;font-weight:700;color:#fff;line-height:1;white-space:nowrap;}
     .accent-bar{height:3px;background:linear-gradient(90deg,var(--green),#0891b2);}
     .content{max-width:1600px;margin:0 auto;padding:24px 20px 60px;}
     .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:0 3px 12px rgba(15,23,42,0.05);}
@@ -133,10 +143,10 @@
   <!-- Title, subtitle and badge now come from the shared hero band (see
        window.FT_TOOL above). What stays here are the live controls. -->
   <div class="hstrip">
+    <div class="hrow">
     <img src="https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69f13f2e011ebfb8f93239b4.png"
       alt="Legacy Capital Services" style="height:26px;width:auto;object-fit:contain;flex-shrink:0;display:block">
     <div class="hdiv"></div>
-
     <!-- Enrolled debt -->
     <div class="hgrp">
       <label class="ilbl">Enrolled debt</label>
@@ -161,69 +171,30 @@
 
     <!-- Term -->
     <div class="hgrp">
-      <label class="ilbl">Term <span class="tnote" id="termNote"></span></label>
+      <label class="ilbl">Term</label>
       <div class="dual">
         <div class="drow"><div class="pwrap">
           <input type="number" id="termField" class="hfld nopfx" min="1" max="60" step="1" value="60">
         </div><span class="sfx">mo</span></div>
         <input type="range" id="termSlider" min="1" max="60" step="1" value="60">
       </div>
+      <div class="hint" id="termNote"></div>
     </div>
 
     <!-- Enrollments/mo -->
     <div class="hgrp">
-      <label class="ilbl" id="tierLbl">Enrollments / mo</label>
+      <label class="ilbl">Enrollments / mo</label>
       <div class="dual">
         <div class="drow"><div class="pwrap">
           <input type="number" id="filesField" class="hfld nopfx" min="1" max="500" step="1" value="10">
         </div><span class="sfx">/ mo</span></div>
         <input type="range" id="filesSlider" min="1" max="100" step="1" value="10">
       </div>
+      <div class="hint" id="tierNote"></div>
     </div>
 
-    <!-- Maintenance fee -->
-    <div class="hgrp" style="min-width:115px">
-      <label class="ilbl">Maint. fee</label>
-      <div class="mbtns" id="maintBtns">
-        <div class="mbtn active" data-val="80">$80</div>
-        <div class="mbtn" data-val="120">$120</div>
-      </div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;white-space:nowrap">Backed out P3+ &middot; affiliate</div>
-    </div>
-
-    <!-- Payment schedule -->
-    <div class="hgrp" style="min-width:130px">
-      <label class="ilbl">Payment schedule</label>
-      <div class="mbtns" id="splitBtns">
-        <div class="mbtn active" data-val="monthly">Monthly</div>
-        <div class="mbtn" data-val="split">Split</div>
-      </div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;white-space:nowrap">Split = 2 drafts &times; half payment</div>
-    </div>
-
-    <!-- Payout model (Exhibit D) -->
-    <div class="hgrp" style="min-width:150px">
-      <label class="ilbl">Payout model</label>
-      <div class="mbtns" id="modelBtns">
-        <div class="mbtn active" data-val="residual">Residual</div>
-        <div class="mbtn" data-val="accelerated">Accelerated</div>
-      </div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;white-space:nowrap">Accel. = 90% &times; 7 mo, 25% &times; 17 mo</div>
-    </div>
-
-    <!-- Accelerated base -->
-    <div class="hgrp" style="min-width:150px" id="accBaseGrp">
-      <label class="ilbl">Accel. paid on</label>
-      <div class="mbtns" id="accBaseBtns">
-        <div class="mbtn active" data-val="net">Net</div>
-        <div class="mbtn" data-val="draft">Pmt &minus; draft</div>
-      </div>
-      <div style="font-size:9px;color:rgba(255,255,255,0.28);margin-top:2px;white-space:nowrap">Net = less maint. + fees &middot; confirm w/ LCS</div>
-    </div>
-
-    <div class="hdiv"></div>
-
-    <!-- Computed -->
+    
+    <div class="hout">
     <div class="hgrp">
       <label class="ilbl">Client pmt / mo</label>
       <div id="hClientPmt" class="hbig">&#8212;</div>
@@ -232,8 +203,51 @@
       <label class="ilbl">Total payout / client</label>
       <div id="hTotalPayout" class="hbig" style="color:#5eead4">&#8212;</div>
     </div>
+    </div>
+    </div>
+    <div class="hrow">
+    <!-- Maintenance fee -->
+    <div class="hgrp" style="min-width:150px">
+      <label class="ilbl">Maint. fee</label>
+      <div class="mbtns" id="maintBtns">
+        <div class="mbtn active" data-val="80">$80</div>
+        <div class="mbtn" data-val="120">$120</div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px">Backed out P3+ &middot; affiliate</div>
+    </div>
 
+    <!-- Payment schedule -->
+    <div class="hgrp" style="min-width:200px">
+      <label class="ilbl">Payment schedule</label>
+      <div class="mbtns" id="splitBtns">
+        <div class="mbtn active" data-val="monthly">Monthly</div>
+        <div class="mbtn" data-val="split">Split</div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px">Split = 2 drafts &times; half payment</div>
+    </div>
 
+    <!-- Payout model (Exhibit D) -->
+    <div class="hgrp" style="min-width:210px">
+      <label class="ilbl">Payout model</label>
+      <div class="mbtns" id="modelBtns">
+        <div class="mbtn active" data-val="residual">Residual</div>
+        <div class="mbtn" data-val="accelerated">Accelerated</div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px">Accel. = 90% &times; 7 mo, 25% &times; 17 mo</div>
+    </div>
+
+    <!-- Accelerated base -->
+    <div class="hgrp" style="min-width:210px" id="accBaseGrp">
+      <label class="ilbl">Accel. paid on</label>
+      <div class="mbtns" id="accBaseBtns">
+        <div class="mbtn active" data-val="net">Net</div>
+        <div class="mbtn" data-val="draft">Pmt &minus; draft</div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.5);margin-top:3px">Net = less maint. + fees &middot; confirm w/ LCS</div>
+    </div>
+
+    
+    </div>
   </div>
 </div>
 <div class="accent-bar"></div>
@@ -890,17 +904,17 @@
     const termNote = document.getElementById("termNote");
     if(termNote){
       const atCap = term >= mxTerm;
-      termNote.className = "tnote" + (atCap ? " at" : "");
+      termNote.className = "hint" + (atCap ? " at" : "");
       termNote.textContent = mxTerm >= TERM_MAX
-        ? `\u00b7 max ${TERM_MAX} mo`
-        : `\u00b7 max ${mxTerm} mo at $${MIN_PMT}/mo floor`;
+        ? `Max ${TERM_MAX} mo`
+        : `Max ${mxTerm} mo at $${MIN_PMT}/mo floor`;
     }
 
     const payRate = files >= 100 ? 0.65 : 0.60;
 
     // Tier label
-    const tierLbl = document.getElementById("tierLbl");
-    if(tierLbl) tierLbl.textContent = files>=100 ? "Enrollments / mo (Tier 2 \u2014 65%)" : "Enrollments / mo (Tier 1 \u2014 60%)";
+    const tierNote = document.getElementById("tierNote");
+    if(tierNote) tierNote.textContent = files>=100 ? "Tier 2 \u2014 65% pay rate" : "Tier 1 \u2014 60% pay rate";
 
     const R = calcPerEnrollment(debt, fee, term, maintFee, payRate, isSplit, payoutModel, accBase);
     const Rres = payoutModel === "residual" ? R : calcPerEnrollment(debt, fee, term, maintFee, payRate, isSplit, "residual", accBase);
