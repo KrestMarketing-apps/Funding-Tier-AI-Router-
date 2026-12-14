@@ -69,15 +69,9 @@
              padding: 5px 6px 5px 4px; border-radius: 9px; white-space: nowrap; }
     .brand:hover { background: var(--hover); }
     /* Gradient ring around the mark, drawn as a padded backdrop. */
-    .brand .ring { width: 30px; height: 30px; border-radius: 9px; flex: none;
-                   padding: 1.5px; background: linear-gradient(135deg, var(--g2), var(--g3));
-                   display: block; }
-    .brand img { width: 100%; height: 100%; border-radius: 7.5px; display: block;
-                 background: var(--surface); }
-    .brand span.wordmark { font-size: 14.5px;
-                  background: linear-gradient(92deg, var(--text) 26%, var(--g2));
-                  -webkit-background-clip: text; background-clip: text;
-                  -webkit-text-fill-color: transparent; }
+    .brand img.logo { height: 22px; width: auto; display: block; flex: none; }
+    .brand .bsep { width: 1px; height: 18px; flex: none; background: var(--line-strong); }
+    .brand span.wordmark { font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .01em; }
 
     .sep { width: 1px; height: 20px; flex: none;
            background: linear-gradient(180deg, transparent, var(--line-strong), transparent); }
@@ -92,7 +86,7 @@
       position: relative; display: inline-flex; align-items: center; gap: 7px;
       font: inherit; font-weight: 600; color: var(--text);
       background: var(--chip); border: 1px solid var(--line-strong);
-      border-radius: 9px; padding: 7px 11px; cursor: pointer;
+      border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 12.5px;
       text-decoration: none; white-space: nowrap;
       transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
     }
@@ -100,6 +94,23 @@
       background: var(--hover); border-color: var(--g1);
       box-shadow: 0 0 0 3px var(--ring-soft);
     }
+    /* Tools: the primary navigation, so it is lit rather than quiet. */
+    button.trigger.hl {
+      color: #fff; font-weight: 700;
+      background: linear-gradient(135deg, rgba(45,212,191,.22), rgba(34,211,238,.10));
+      border-color: var(--g2);
+      box-shadow: 0 0 0 3px var(--ring-soft), 0 0 14px -2px var(--ring-soft);
+    }
+    button.trigger.hl:hover { background: linear-gradient(135deg, rgba(45,212,191,.32), rgba(34,211,238,.18)); }
+    /* CRM: solid brand gradient with a phone mark. */
+    a.chip.crm {
+      color: #04191c; font-weight: 700; border-color: transparent;
+      background: linear-gradient(135deg, var(--g2), var(--g3));
+      box-shadow: 0 2px 12px -3px var(--ring-soft);
+    }
+    a.chip.crm:hover { background: linear-gradient(135deg, var(--g2), var(--g3)); filter: brightness(1.1);
+                       border-color: transparent; box-shadow: 0 0 0 3px var(--ring-soft); }
+    a.chip.crm svg { width: 14px; height: 14px; flex: none; }
     button.trigger[aria-expanded="true"] {
       border-color: var(--g2); background: var(--hover);
       box-shadow: 0 0 0 3px var(--ring-soft);
@@ -113,7 +124,7 @@
              border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px,-2px);
              opacity: .5; flex: none; }
 
-    .avatar { width: 25px; height: 25px; border-radius: 50%; flex: none;
+    .avatar { width: 22px; height: 22px; border-radius: 50%; flex: none;
               display: grid; place-items: center; font-size: 10.5px; font-weight: 700;
               background: linear-gradient(135deg, var(--g2), var(--g3));
               color: #04191c; letter-spacing: .02em;
@@ -329,29 +340,35 @@
        The same strip the Router used to carry on its own, now on every tool. */
     .meta { display: flex; align-items: center; gap: 8px; flex: none; }
     select.msel {
-      font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
-      background: var(--chip); border: 1px solid var(--line-strong); border-radius: 9px;
-      padding: 7px 8px; cursor: pointer; max-width: 190px; color-scheme: dark;
+      font: inherit; font-size: 12px; font-weight: 600; color: var(--text);
+      background: var(--chip); border: 1px solid var(--line-strong); border-radius: 8px;
+      padding: 5px 7px; cursor: pointer; max-width: 190px; color-scheme: dark;
     }
-    select.msel.lang { width: 82px; max-width: 82px; flex: none; padding: 7px 6px; }
+    select.msel.lang { width: 74px; max-width: 74px; flex: none; padding: 5px 5px; }
     select.msel:hover { border-color: var(--g1); background: var(--hover); }
     select.msel option { color: #0f172a; background: #fff; }
     .clock { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
              font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
              background: var(--chip); border: 1px solid var(--line); }
-    /* Time zone + clock, merged: the pill shows the live time, and a native
-       select laid invisibly over it opens the zone list when clicked. */
-    .tzclock { position: relative; display: inline-flex; align-items: center; gap: 6px;
-               font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
-               font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 9px;
-               background: var(--chip); border: 1px solid var(--line-strong); cursor: pointer; }
-    .tzclock:hover { border-color: var(--g1); background: var(--hover); }
+    /* Time zone: just a clock icon. Hover (or keyboard focus) opens a small
+       panel with the live time and the zone list. */
+    .tzclock { position: relative; display: inline-flex; align-items: center; justify-content: center;
+               width: 30px; height: 30px; border-radius: 8px; font-size: 14px; cursor: pointer;
+               color: var(--text); background: var(--chip); border: 1px solid var(--line-strong); }
+    .tzclock:hover, .tzclock:focus-within { border-color: var(--g1); background: var(--hover); }
+    .tzpop { position: absolute; top: 100%; right: -4px; padding-top: 8px; display: none; z-index: 5; }
+    .tzclock:hover .tzpop, .tzclock:focus-within .tzpop { display: block; }
+    .tzpanel { display: flex; flex-direction: column; gap: 8px; min-width: 210px; padding: 10px 12px;
+               border-radius: 10px; background: var(--pop); border: 1px solid var(--line-strong);
+               box-shadow: 0 16px 34px -14px rgba(0,0,0,.8); cursor: default; }
+    .tzline { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;
+              white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text); }
     .tzclock .auto { font-size: 9.5px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
                      padding: 1px 5px; border-radius: 5px; background: rgba(16,185,129,.18); color: #6ee7b7; }
-    .tzclock .caret { opacity: .7; font-size: 10px; }
-    .tzclock select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
-                      cursor: pointer; font: inherit; color-scheme: dark; }
-    .tzclock select option { color: #0f172a; background: #fff; }
+    .tzpanel select { font: inherit; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer;
+                      background: var(--chip); border: 1px solid var(--line-strong); border-radius: 8px;
+                      padding: 5px 7px; color-scheme: dark; width: 100%; }
+    .tzpanel select option { color: #0f172a; background: #fff; }
     .cov-veil { position: fixed; left: 0; right: 0; bottom: 0; top: ${HEIGHT}px;
                 background: rgba(2,8,12,.55); z-index: 2147483002;
                 display: flex; justify-content: center; align-items: flex-start; padding: 14px; }
@@ -428,8 +445,7 @@
     .vc-n { font-size: 12.5px; color: #334155; margin-top: 5px; line-height: 1.45; }
     .vc-old { font-size: 11px; color: #94a3b8; margin-top: 3px; }
 
-    @media (max-width: 1180px) { .tzclock .wd, .tzclock .auto { display: none; } }
-    @media (max-width: 860px)  { .tzclock .caret { display: none; } .label-cov { display: none; } }
+    @media (max-width: 860px)  { .label-cov { display: none; } }
 
     @media (max-width: 640px) {
       .brand span.wordmark, .here, .sep { display: none; }
@@ -695,8 +711,15 @@
     var timeEl = el("span", { class: "tm" });
     var zoneEl = el("span", { class: "zn" });
     var autoTag = el("span", { class: "auto", text: "Auto" });
-    var tzBox = el("label", { class: "tzclock" },
-      [el("span", { text: "🕒" }), wdEl, timeEl, zoneEl, autoTag, el("span", { class: "caret", text: "▾" }), tzSel]);
+    var tzBox = el("div", { class: "tzclock", tabindex: "0", role: "group", "aria-label": "Time zone" }, [
+      el("span", { text: "🕒" }),
+      el("div", { class: "tzpop" }, [
+        el("div", { class: "tzpanel" }, [
+          el("div", { class: "tzline" }, [wdEl, timeEl, zoneEl, autoTag]),
+          tzSel
+        ])
+      ])
+    ]);
     function tick() {
       var c = clockText(tz);
       wdEl.textContent = c.wd; timeEl.textContent = c.time; zoneEl.textContent = c.zone;
@@ -1154,7 +1177,7 @@
     });
 
     var toolsBtn = el("button", {
-      class: "trigger", type: "button", "aria-expanded": "false", "aria-haspopup": "menu",
+      class: "trigger hl", type: "button", "aria-expanded": "false", "aria-haspopup": "menu",
     }, [el("span", { text: "Tools" }), el("span", { class: "caret" })]);
 
     // --- account popover ---
@@ -1175,23 +1198,27 @@
     ]);
 
     // --- bar ---
+    var crmLink = el("a", {
+      class: "chip crm", href: data.crm.href, target: "_blank", rel: "noopener",
+      title: "Open " + data.crm.label,
+    }, [el("span", { class: "ico" }), el("span", { class: "label-crm", text: "CRM" })]);
+    // Static, trusted SVG (never API data): a phone handset.
+    crmLink.firstChild.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
     var metaBox = buildMeta(root, data);
     var bar = el("div", { class: "bar" }, [
       // Brand always returns to "/" — the Router, which is where signing in
       // lands you too. One home, reachable from every tool.
       el("a", { class: "brand", href: "/", title: "Funding Tier Tools — Router" }, [
-        el("span", { class: "ring" }, [el("img", { src: "/apple-touch-icon.png", alt: "" })]),
-        el("span", { class: "wordmark", text: "Funding Tier Tools" }),
+        el("img", { class: "logo", src: "https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/68783cf82035bab4d790ae7e.png", alt: "Funding Tier" }),
+        el("span", { class: "bsep" }),
+        el("span", { class: "wordmark", text: "Tools" }),
       ]),
       el("div", { class: "sep" }),
       el("div", { class: "here", text: current ? current.label : "" }),
       el("div", { class: "spacer" }),
       metaBox,
       toolsBtn,
-      el("a", {
-        class: "chip", href: data.crm.href, target: "_blank", rel: "noopener",
-        title: "Open " + data.crm.label,
-      }, [el("span", { class: "label-crm", text: "CRM" }), el("span", { text: "↗" })]),
+      crmLink,
       accBtn,
       metaBox.langSel,
     ]);
