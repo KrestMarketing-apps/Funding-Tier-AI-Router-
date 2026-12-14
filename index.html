@@ -385,7 +385,8 @@ body{top:0!important;}
 }
 .pc-ld .ttp{
   position:relative;
-  z-index:999999!important;
+  /* Must stay below .topbar (z-index:80) or card prices show through the sticky deal bar. */
+  z-index:70!important;
 }
 .pc-ld .ttp .ttp-body{
   z-index:2147483647!important;
@@ -409,7 +410,7 @@ body{top:0!important;}
 .ld-model-pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid;border-radius:999px;padding:6px 11px;font-size:10px;font-weight:900;letter-spacing:.03em;white-space:nowrap;text-transform:uppercase;}
 .ld-model-pill.red{background:#fef2f2;color:#b91c1c;border-color:rgba(239,68,68,.4);}
 .ld-model-pill.green{background:#ecfdf5;color:#0b7d6e;border-color:rgba(15,157,138,.35);}
-.ld-total-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:help;z-index:99999;}
+.ld-total-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;cursor:help;z-index:70;}
 .ld-total-tip .ld-price-pop{visibility:hidden;opacity:0;position:absolute;right:0;bottom:calc(100% + 14px);width:min(560px,calc(100vw - 44px));background:#f8fffd;border:2px solid rgba(15,157,138,.22);border-radius:18px;padding:20px 24px;box-shadow:0 24px 64px rgba(15,23,42,.28);z-index:2147483647;text-align:left;transition:opacity .15s ease, transform .15s ease;transform:translateY(6px);pointer-events:none;}
 .ld-total-tip .ld-price-pop:after{content:"";position:absolute;right:28px;top:100%;border:10px solid transparent;border-top-color:#c7e7df;}
 .ld-total-tip:hover .ld-price-pop{visibility:visible;opacity:1;transform:translateY(0);}
