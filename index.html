@@ -3928,6 +3928,27 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     y+=boxH+8;
   }
 
+  // ── Debt Resolution Program only: example letters a legal team may send ──
+  // Examples, not results. The caption must stay with the image.
+  if(est&&pc&&pc.key==='LEGACY'){
+    const lettersImg=await loadImageAsDataURL('/elp-letter-examples.png');
+    if(lettersImg){
+      const imgW=contentW, imgH=imgW*540/1181;
+      const capLines=doc.splitTextToSize('These are examples of possible letters. They are samples only, not letters from your case. Responses, results and outcomes vary by account and are not guaranteed.',contentW);
+      ensure(8+4.4+imgH+capLines.length*3.8+8);
+      doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(...NAVY);
+      doc.text('Examples Of Letters Your Legal Team May Send',margin,y+4);y+=8;
+      doc.setFont(undefined,'normal');doc.setFontSize(8.4);doc.setTextColor(...GRAY);
+      const intro=doc.splitTextToSize('Letters of representation, contact violation notices, dispute responses and dismissals are common examples.',contentW);
+      doc.text(intro,margin,y);y+=intro.length*3.8+2;
+      try{doc.addImage(lettersImg,'PNG',margin,y,imgW,imgH,undefined,'NONE');}catch(e){}
+      doc.setDrawColor(226,232,240);doc.setLineWidth(0.25);doc.rect(margin,y,imgW,imgH);
+      y+=imgH+4;
+      doc.setFont(undefined,'italic');doc.setFontSize(8);doc.setTextColor(...GRAY);
+      doc.text(capLines,margin,y);y+=capLines.length*3.8+8;
+    }
+  }
+
   // ── Primary comparison table: current path at the stated payment vs the program ──
   const aprPct=Math.round((c.dn.apr||0)*100);
   const prog36=est?fmt(Math.round(est.mp*Math.min(36,est.term))):'--';

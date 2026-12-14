@@ -188,6 +188,7 @@ const OPEN_FILES = new Set([
   "/apple-touch-icon.png",
   "/android-chrome-192x192.png",
   "/robots.txt",
+  "/elp-letter-examples.png", // sample letters shown on the prospect plan page; no data in it
 ]);
 
 function matches(pathname: string, prefix: string): boolean {

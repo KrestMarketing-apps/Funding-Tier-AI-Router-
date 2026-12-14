@@ -156,6 +156,21 @@ export default async function handler(req, res) {
     </section>`
       : '';
 
+    // Debt Resolution Program only: sample letters a legal team may send.
+    // Shown as examples, never as a promise of what any account will get.
+    const letterExamplesSection =
+      program && program.key === 'LEGACY'
+        ? `
+    <section class="section letter-examples">
+      <h2>Examples Of Letters Your Legal Team May Send</h2>
+      <p class="lead">When a legal team takes on your enrolled accounts, it works through letters like these. Here are four common types: letters of representation, contact violation notices, dispute responses and dismissals.</p>
+      <figure class="letters-figure">
+        <img src="/elp-letter-examples.png" width="1181" height="540" alt="Four sample letters: a letter of representation, a contact violation notice, a legal dispute of debt response and an order of dismissal" loading="lazy">
+        <figcaption>These are examples of possible letters. They are samples only, not letters from your case. Responses, results and outcomes vary by account and are not guaranteed.</figcaption>
+      </figure>
+    </section>`
+        : '';
+
     const mo = minimumOnly || {};
     const cr = creditRunway;
     const marks = [3, 6, 12, 18, 24, 36];
@@ -510,6 +525,10 @@ export default async function handler(req, res) {
       grid-template-columns: 1.2fr .6fr .8fr;
       gap: 14px;
     }
+    .letters-figure { margin: 18px 0 0; }
+    .letters-figure img { display: block; width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .letters-figure figcaption { margin-top: 10px; font-size: 13px; line-height: 1.7; color: #64748b; }
+    .letter-examples { break-inside: avoid; page-break-inside: avoid; }
     .footer-note {
       margin-top: 18px;
       font-size: 13px;
@@ -588,6 +607,7 @@ export default async function handler(req, res) {
     <div class="est-banner"><strong>Estimates only.</strong> ${escapeHtml(ESTIMATE_DISCLOSURE)}</div>
 
     ${programSection}
+    ${letterExamplesSection}
 
     <section class="section">
       <h2>Your Estimated Snapshot</h2>
