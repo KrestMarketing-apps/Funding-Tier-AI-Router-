@@ -120,6 +120,18 @@
     .deduct-lbl.late{color:#b91c1c;}
     .deduct-val{font-size:16px;font-weight:900;color:#0f172a;font-family:'Inconsolata',monospace;}
     .deduct-sub{font-size:11px;color:#64748b;margin-top:3px;line-height:1.5;}
+    .mstep-card{border:1px solid var(--border);border-radius:14px;padding:16px 18px;background:#fff;border-top:3px solid var(--green);}
+    .mstep-card.amber{border-top-color:var(--amber);}
+    .mstep-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+    .mstep-list{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--border);display:grid;gap:12px;}
+    .mstep-list li{position:relative;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+    .mstep-list li::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--green);border:2px solid #fff;box-shadow:0 0 0 1px var(--green);}
+    .mstep-card.amber .mstep-list li::before{background:var(--amber);box-shadow:0 0 0 1px var(--amber);}
+    .mstep-when{font-size:13px;font-weight:800;color:var(--text);min-width:118px;}
+    .mstep-when.end{color:var(--text3);}
+    .mstep-what{font-size:13px;color:var(--text2);}
+    .mstep-foot{font-size:12px;color:var(--text3);margin-top:12px;}
+    .mstep-notes{margin:0 0 18px 18px;font-size:12px;color:var(--text2);line-height:1.7;}
     .disclaimer{font-size:11px;color:var(--text3);line-height:1.7;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:24px;}
     .footer{display:flex;align-items:center;justify-content:center;gap:8px;padding-top:14px;border-top:1px solid var(--border);margin-top:20px;}
     @media(max-width:900px){.g4{grid-template-columns:1fr 1fr;}.g3{grid-template-columns:1fr 1fr;}.g2{grid-template-columns:1fr;}}
@@ -294,7 +306,31 @@
   <!-- Residual vs Accelerated (Exhibit D) -->
   <div class="card mb" id="modelCompareCard">
     <h2 class="section-head">Residual vs Accelerated &mdash; this enrollment</h2>
-    <p class="section-sub">LCS Exhibit D lets Funding Tier elect either model per file. <strong>Accelerated</strong> pays 90% of the payment for months 1&ndash;7, then 25% for months 8&ndash;24, and nothing after &mdash; files written under 24 months can only be paid <strong>Residual</strong>. Residual pays months 1&ndash;2 in full (less the draft fee), then the tier rate on the service fee, for up to 48 months. No cancellations are assumed here &mdash; the Operating Model&rsquo;s <em>ELP Accelerated</em> section weights both by the survival curve.</p>
+    <p class="section-sub">LCS Exhibit D lets Funding Tier elect either payout model on each file.</p>
+    <div class="g2 mb" style="gap:14px">
+      <div class="mstep-card">
+        <div class="mstep-title"><span class="pill" style="background:rgba(15,157,138,0.12);color:var(--greend)">Residual</span> Paid over the life of the file</div>
+        <ol class="mstep-list">
+          <li><span class="mstep-when">Months 1&ndash;2</span><span class="mstep-what">Paid in full, less the draft fee</span></li>
+          <li><span class="mstep-when">Months 3&ndash;48</span><span class="mstep-what">Tier rate on the service fee</span></li>
+          <li><span class="mstep-when end">After month 48</span><span class="mstep-what">Nothing more is paid</span></li>
+        </ol>
+        <div class="mstep-foot">Available on any term length.</div>
+      </div>
+      <div class="mstep-card amber">
+        <div class="mstep-title"><span class="pill" style="background:rgba(245,158,11,0.15);color:#92400e">Accelerated</span> Paid faster, for less time</div>
+        <ol class="mstep-list">
+          <li><span class="mstep-when">Months 1&ndash;7</span><span class="mstep-what">90% of the payment</span></li>
+          <li><span class="mstep-when">Months 8&ndash;24</span><span class="mstep-what">25% of the payment</span></li>
+          <li><span class="mstep-when end">After month 24</span><span class="mstep-what">Nothing more is paid</span></li>
+        </ol>
+        <div class="mstep-foot">Only for files written at 24 months or longer. Shorter files are paid Residual.</div>
+      </div>
+    </div>
+    <ul class="mstep-notes">
+      <li>No cancellations are assumed in this comparison.</li>
+      <li>The Operating Model&rsquo;s <em>ELP Accelerated</em> section weights both models by the survival curve.</li>
+    </ul>
     <div style="overflow-x:auto">
       <table class="tbl" style="width:100%;border-collapse:collapse;font-size:13px" id="modelCompareTbl"></table>
     </div>
