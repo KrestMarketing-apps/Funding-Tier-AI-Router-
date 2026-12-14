@@ -504,10 +504,10 @@
   let payoutModel = "residual";
   let accBase     = "net";
 
-  // The term defaults to the longest one this deal can run. It stays pinned to
-  // that ceiling until the user moves the term control themselves, and re-pins
-  // whenever a term-defining input (debt, service fee, maintenance fee,
-  // payment schedule) changes — the ceiling is a function of those.
+  // The term defaults to the longest one this deal can run and follows that
+  // ceiling until the user moves the term control themselves. Once they have,
+  // their term is kept when debt, service fee, maintenance fee or payment
+  // schedule change; it is only pulled back if it would break the $250 floor.
   let termUserSet = false;
 
   // ── SVG helper ────────────────────────────────────────────
@@ -531,11 +531,6 @@
     e.addEventListener("input",()=>{termUserSet=true;});
     e.addEventListener("change",()=>{termUserSet=true;});
   });
-  ["debtField","debtSlider","feeField","feeSlider"].forEach(id=>{
-    const e=document.getElementById(id);
-    e.addEventListener("input",()=>{termUserSet=false;});
-    e.addEventListener("blur", ()=>{termUserSet=false;});
-  });
 
   linkDual("debtField","debtSlider",6000,500000);
   linkDual("feeField","feeSlider",35,49);
@@ -546,7 +541,7 @@
   document.getElementById("maintBtns").addEventListener("click",e=>{
     const b=e.target.closest(".mbtn");if(!b)return;
     document.querySelectorAll("#maintBtns .mbtn").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");maintFee=+b.dataset.val;termUserSet=false;update();
+    b.classList.add("active");maintFee=+b.dataset.val;update();
   });
 
   // payment schedule toggle
@@ -555,7 +550,6 @@
     document.querySelectorAll("#splitBtns .mbtn").forEach(x=>x.classList.remove("active","active-amber"));
     if(b.dataset.val==="split"){b.classList.add("active-amber");}else{b.classList.add("active");}
     isSplit = b.dataset.val === "split";
-    termUserSet = false;
     update();
   });
 
