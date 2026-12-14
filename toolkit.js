@@ -331,8 +331,9 @@
     select.msel {
       font: inherit; font-size: 13px; font-weight: 600; color: var(--text);
       background: var(--chip); border: 1px solid var(--line-strong); border-radius: 9px;
-      padding: 7px 10px; cursor: pointer; max-width: 190px; color-scheme: dark;
+      padding: 7px 8px; cursor: pointer; max-width: 190px; color-scheme: dark;
     }
+    select.msel.lang { width: 82px; max-width: 82px; flex: none; padding: 7px 6px; }
     select.msel:hover { border-color: var(--g1); background: var(--hover); }
     select.msel option { color: #0f172a; background: #fff; }
     .clock { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap;
@@ -428,7 +429,6 @@
     .vc-old { font-size: 11px; color: #94a3b8; margin-top: 3px; }
 
     @media (max-width: 1180px) { .tzclock .wd, .tzclock .auto { display: none; } }
-    @media (max-width: 1000px) { select.msel.lang { display: none; } }
     @media (max-width: 860px)  { .tzclock .caret { display: none; } .label-cov { display: none; } }
 
     @media (max-width: 640px) {
@@ -706,8 +706,9 @@
     }
     tick(); setInterval(tick, 1000);
 
-    var langSel = el("select", { class: "msel lang", "aria-label": "Language" });
-    LANGS.forEach(function (l) { langSel.appendChild(el("option", { value: l[0], text: l[1] + " " + l[2] })); });
+    // Compact: flag + short code (full name on hover), parked at the far right of the bar.
+    var langSel = el("select", { class: "msel lang notranslate", translate: "no", "aria-label": "Language", title: "Language" });
+    LANGS.forEach(function (l) { langSel.appendChild(el("option", { value: l[0], text: l[1] + " " + l[0].toUpperCase(), title: l[2] })); });
     var lang = currentLang();
     langSel.value = LANGS.some(function (l) { return l[0] === lang; }) ? lang : "en";
     // A language picked on another tool carries over: Google reads the cookie.
@@ -762,7 +763,9 @@
     window.FTToolkit.closeCoverage = closeCov;
     document.documentElement.classList.add("ft-toolkit-meta");
 
-    return el("div", { class: "meta" }, [covBtn, tzBox, langSel]);
+    var metaBox = el("div", { class: "meta" }, [covBtn, tzBox]);
+    metaBox.langSel = langSel;
+    return metaBox;
   }
 
   // ── AI Assistant widget ───────────────────────────────────────────────
@@ -1172,6 +1175,7 @@
     ]);
 
     // --- bar ---
+    var metaBox = buildMeta(root, data);
     var bar = el("div", { class: "bar" }, [
       // Brand always returns to "/" — the Router, which is where signing in
       // lands you too. One home, reachable from every tool.
@@ -1182,13 +1186,14 @@
       el("div", { class: "sep" }),
       el("div", { class: "here", text: current ? current.label : "" }),
       el("div", { class: "spacer" }),
-      buildMeta(root, data),
+      metaBox,
       toolsBtn,
       el("a", {
         class: "chip", href: data.crm.href, target: "_blank", rel: "noopener",
         title: "Open " + data.crm.label,
       }, [el("span", { class: "label-crm", text: "CRM" }), el("span", { text: "↗" })]),
       accBtn,
+      metaBox.langSel,
     ]);
 
     root.appendChild(bar);

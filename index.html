@@ -554,7 +554,7 @@ body{top:0!important;}
         <option value="UTC">UTC</option>
       </select>
       <span id="sysClockBadge" style="font-size:11px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:4px 10px;letter-spacing:.3px;font-variant-numeric:tabular-nums;white-space:nowrap;"></span>
-      <select id="langSel" class="meta-sel" onchange="setLang(this.value)"></select>
+      <select id="langSel" class="meta-sel" style="width:78px;padding:5px 6px;" onchange="setLang(this.value)"></select>
     </div>
   </div>
 
@@ -1459,7 +1459,8 @@ function getGoogTransLang(){
 function populateLanguageSelector(){
   const sel=$('langSel');
   if(!sel) return;
-  sel.innerHTML=LANG_OPTIONS.map(([code,flag,label])=>`<option value="${code}">${flag} ${label}</option>`).join('');
+  sel.innerHTML=LANG_OPTIONS.map(([code,flag,label])=>`<option value="${code}" title="${label}">${flag} ${code.toUpperCase()}</option>`).join('');
+  sel.title='Language';sel.classList.add('notranslate');sel.setAttribute('translate','no');
   appLang=getGoogTransLang();
   if(!LANG_OPTIONS.some(([c])=>c===appLang)) appLang='en';
   sel.value=appLang;
