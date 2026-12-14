@@ -130,12 +130,12 @@ body{font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;background:var(--bg
 /* Commission inside program comparison */
 .comm-section{border-top:1.5px solid var(--br);margin-top:20px;padding-top:20px;}
 .comm-title{font-size:14px;font-weight:900;color:var(--am);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-#planResultBox{display:none;margin:0 0 10px 0;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.12);backdrop-filter:blur(6px);}
-.delivery-result-title{font-size:12px;font-weight:800;color:#fff;margin-bottom:6px;}
-.delivery-result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,.72);}
+#planResultBox{display:none;width:min(420px,calc(100vw - 28px));margin:0;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:#0f172a;box-shadow:0 14px 34px rgba(15,23,42,.35);}
+.delivery-result-title{font-size:13px;font-weight:700;color:#fff;line-height:1.4;}
+.delivery-result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}
 .delivery-result-close{border:none;background:rgba(255,255,255,.1);color:#fff;width:24px;height:24px;border-radius:999px;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;}
 .delivery-result-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.delivery-url-input{flex:1 1 280px;min-width:220px;height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.95);color:#0f172a;font-size:12px;font-weight:700;}
+.delivery-url-input{flex:1 1 160px;min-width:0;height:34px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.95);color:#0f172a;font-size:12px;font-weight:700;}
 .delivery-mini-btn{height:34px;border:none;border-radius:9px;padding:0 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;}
 .delivery-copy-btn{background:#fff;color:#0f172a;}
 .delivery-open-btn{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;}
@@ -242,7 +242,7 @@ input[type=range].rng-p::-webkit-slider-thumb{-webkit-appearance:none;width:16px
 .spiff-acc-body,.spiff-acc,.spiff-acc > div{overflow:visible!important;}
 .ttp .ttp-body{max-width:340px;white-space:normal;}
 .tip-wrap .tip-box{max-width:340px;}
-.delivery-fab{position:fixed;right:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.delivery-fab{position:fixed;left:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
 .support-fab-panel{display:none;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow-y:auto;background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);overflow:visible;}
 .support-fab-panel.open{display:block;}
 .support-fab-body{padding:14px 16px;background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 45%,#0f766e 100%);}
@@ -250,13 +250,35 @@ input[type=range].rng-p::-webkit-slider-thumb{-webkit-appearance:none;width:16px
 .support-fab-btn img{width:15px;height:15px;object-fit:contain;filter:brightness(0) invert(1);}
 .support-fab-panel .acc-body,.support-fab-panel #clockBox{display:block!important;}
 .delivery-fab-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-size:13px;font-weight:900;box-shadow:0 14px 30px rgba(15,157,138,.32);cursor:pointer;}
-.delivery-fab-panel{display:none;width:min(420px,calc(100vw - 28px));background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);overflow:visible;}
+.delivery-fab-panel{display:none;width:min(420px,calc(100vw - 28px));max-height:calc(100vh - 150px);overflow-y:auto;background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);}
 .delivery-fab-panel.open{display:block;}
-.delivery-fab-body{padding:16px;background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 45%,#0f766e 100%);}
+.delivery-fab-body{padding:20px;background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 45%,#0f766e 100%);}
 .delivery-fab-grid{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;}
-.dp-box{margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);}
+.dp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.dp-title{font-size:17px;font-weight:800;color:#fff;line-height:1.25;}
+.dp-sub{font-size:12.5px;color:rgba(255,255,255,.65);font-weight:500;margin-top:3px;}
+.dp-x{border:none;background:rgba(255,255,255,.12);color:#fff;width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:16px;flex:none;}
+.dp-step{margin-bottom:18px;}
+.dp-step>.dp-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#fff;margin-bottom:8px;}
+.dp-step>.dp-h i{font-style:normal;width:20px;height:20px;border-radius:50%;background:rgba(94,234,212,.2);color:#5eead4;display:inline-flex;align-items:center;justify-content:center;font-size:11px;}
+.dp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dp-fields .full{grid-column:1/-1;}
+.dp-fields label{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,.65);margin-bottom:4px;}
+.dp-fields input{width:100%;font-size:13.5px;padding:9px 11px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);}
+.dp-opt{margin-bottom:18px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);}
+.dp-opt>summary{cursor:pointer;list-style:none;padding:10px 12px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.85);display:flex;justify-content:space-between;align-items:center;}
+.dp-opt>summary::-webkit-details-marker{display:none;}
+.dp-opt>summary::after{content:"+";font-size:16px;color:rgba(255,255,255,.6);}
+.dp-opt[open]>summary::after{content:"\2212";}
+.dp-opt .dp-box{margin:0;border:0;background:none;padding:0 12px 12px;}
+#deliveryCardBox>.dp-lbl{display:none;}
+.dp-go{width:100%;height:44px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;}
+.dp-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.dp-alt button{height:38px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+.dp-alt button:hover{background:rgba(255,255,255,.16);}
+.dp-box{margin:0;padding:0;}
 .dp-lbl{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;}
-.dp-select{width:100%;font-size:12px;padding:7px 10px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);}
+.dp-select{width:100%;font-size:13.5px;padding:9px 11px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);}
 .dp-summary{margin-top:8px;font-size:12px;color:#fff;line-height:1.5;}
 .dp-muted{color:rgba(255,255,255,.6);font-weight:600;font-size:11px;}
 .dp-metrics{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
@@ -692,22 +714,36 @@ body{top:0!important;}
   <div id="planResultBox"></div>
   <div id="deliveryFabPanel" class="delivery-fab-panel">
     <div class="delivery-fab-body">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div class="dp-head">
         <div>
-          <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.4px;">Prospect Delivery</div>
-          <div style="font-size:13px;font-weight:900;color:#fff;margin-top:2px;">Generate the plan link, PDF, or email delivery</div>
+          <div class="dp-title">Send to Prospect</div>
+          <div class="dp-sub">Pick a program, add their details, then send.</div>
         </div>
-        <button type="button" onclick="toggleDeliveryFab(false)" style="border:none;background:rgba(255,255,255,.12);color:#fff;width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:16px;">×</button>
+        <button type="button" class="dp-x" aria-label="Close" onclick="toggleDeliveryFab(false)">&times;</button>
       </div>
-      <div id="deliveryProgramBox" class="dp-box"></div>
-      <div id="deliveryCardBox" class="dp-box"></div>
-      <div class="delivery-fab-grid">
-        <div style="flex:0 0 auto;width:120px;"><label style="display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.55);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">First Name</label><input id="fName" class="fi" style="font-size:13px;padding:7px 10px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);" type="text" placeholder="John"/></div>
-        <div style="flex:0 0 auto;width:120px;"><label style="display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.55);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Last Name</label><input id="lName" class="fi" style="font-size:13px;padding:7px 10px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);" type="text" placeholder="Smith"/></div>
-        <div style="flex:1 1 180px;min-width:180px;"><label style="display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.55);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">Email</label><input id="pEmail" class="fi" style="font-size:13px;padding:7px 10px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.18);" type="email" placeholder="prospect@email.com"/></div>
-        <button id="pdfBtn" class="btn btn-g" style="height:34px;font-size:12px;padding:0 14px;flex-shrink:0;">↓ PDF</button>
-        <button id="urlBtn" class="btn" style="height:34px;font-size:12px;padding:0 12px;flex-shrink:0;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);color:#fff;">🔗 URL</button>
-        <button id="sendBtn" class="btn btn-dk" style="height:34px;font-size:12px;padding:0 14px;flex-shrink:0;">Generate + Send</button>
+      <div class="dp-step">
+        <div class="dp-h"><i>1</i>Program</div>
+        <div id="deliveryProgramBox" class="dp-box"></div>
+      </div>
+      <details class="dp-opt">
+        <summary>Credit runway (optional)</summary>
+        <div id="deliveryCardBox" class="dp-box"></div>
+      </details>
+      <div class="dp-step">
+        <div class="dp-h"><i>2</i>Prospect</div>
+        <div class="dp-fields">
+          <div><label for="fName">First name</label><input id="fName" class="fi" type="text" placeholder="John"/></div>
+          <div><label for="lName">Last name</label><input id="lName" class="fi" type="text" placeholder="Smith"/></div>
+          <div class="full"><label for="pEmail">Email</label><input id="pEmail" class="fi" type="email" placeholder="prospect@email.com"/></div>
+        </div>
+      </div>
+      <div class="dp-step" style="margin-bottom:0;">
+        <div class="dp-h"><i>3</i>Send</div>
+        <button id="sendBtn" class="dp-go" type="button">Generate + Send</button>
+        <div class="dp-alt">
+          <button id="pdfBtn" type="button">&darr; Download PDF</button>
+          <button id="urlBtn" type="button">&#128279; Get Link</button>
+        </div>
       </div>
     </div>
   </div>
@@ -3312,9 +3348,9 @@ function renderDeliveryProgram(c){
       <option value="LOWEST" ${mode==='LOWEST'?'selected':''}>Lowest price — ${esc(lowest?internalProgramName(lowest):'n/a')} (lowest total cost)</option>
       ${routes.map(r=>`<option value="${r}" ${mode===r?'selected':''}>${esc(opt(r))}</option>`).join('')}
     </select>
-    ${est?`<div class="dp-summary"><div><strong>${esc(pc?pc.publicName:publicProgramName(sel))}</strong> <span class="dp-muted">(${esc(internalProgramName(sel))} — prospect sees program type only)</span></div>
+    ${est?`<div class="dp-summary"><div><strong>${esc(pc?pc.publicName:publicProgramName(sel))}</strong></div>
       <div class="dp-metrics"><span>${fmt(est.mp)}/mo</span><span>${est.term} months</span><span>${fmt(est.tc)} total</span></div>
-      <div class="dp-save">${c.dn.neverPaysOff?`At ${fmt(Math.round(c.dn.fixedMonthlyPayment||c.dn.mp))}/mo the current path never pays off — still ~${fmt(c.dn.balanceAt36||0)} owed after 36 months`:`Saves ~${fmt(save)} vs paying their current ${fmt(Math.round(c.dn.fixedMonthlyPayment||c.dn.mp))}/mo`} · ~${fmt(saveMin)} vs minimum-only</div></div>`:''}`;
+      <div class="dp-save" title="${c.dn.neverPaysOff?'':`About ${fmt(saveMin)} less than minimum-only payments`}">${c.dn.neverPaysOff?`Their current path never pays off — still ~${fmt(c.dn.balanceAt36||0)} owed after 36 months`:`Saves ~${fmt(save)} vs their current ${fmt(Math.round(c.dn.fixedMonthlyPayment||c.dn.mp))}/mo`}</div></div>`:''}`;
   const dd=$('deliveryProgramSelect');
   if(dd)dd.onchange=()=>{app.selectedProgramRoute=dd.value;render();};
 }
@@ -4470,7 +4506,7 @@ window.FTRouter={
 };
 // Lift the assistant above the Router's own floating buttons; dock it open on wide screens.
 // Docked open only when the margin beside the 1420px page can hold it.
-(function(){const gutter=(window.innerWidth-1420)/2;window.FT_ASSISTANT={bottom:128,open:gutter>=360,width:gutter>=360?gutter-28:420};})();
+(function(){const gutter=(window.innerWidth-1420)/2;window.FT_ASSISTANT={bottom:window.innerWidth<=760?128:20,open:gutter>=360,width:gutter>=360?gutter-28:420};})();
 
 // Reliable APR/payment adjuster helpers for Current Situation table
 function ftClampApr(v){return Math.min(100,Math.max(5,Math.round(num(v)||28)));}
