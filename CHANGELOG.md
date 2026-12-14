@@ -9,6 +9,18 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-14
+
+### Legacy Capital Services / ELP — "Negotiations Only" review checkboxes on the Enrollment Summary
+- **Source:** Sarah Mitz, "Legacy Capital Services - ELP Affiliate Updates | Negotiation Cases" (Affiliate Updates | December 2026) -> `partner-rules/sources/legacy-capital/2026-12-14_Sarah-Mitz_Negotiations-Only-review.md`
+- **Change:** New optional step on the ELP Enrollment Summary. Affiliates check the box beside each enrolled creditor that may need a negotiations-only review, then Save Enrollment; the system auto-creates a case for ELP to review. Checking a box does not classify the debt (the firm decides). Unchecked = enrollment proceeds normally, no case. Not required on every enrollment; does not override eligibility rules; disclosures and expectation-setting still apply. No pricing, fee, state or eligibility change.
+- **Updated:**
+  - `agents/debt-resolution/elite-legal-practice/enrollment-process/index.html` — new step "Negotiations Only — Flag Accounts for ELP Review" with screenshot (`img/negotiations-only-summary.png`) after the Enrollment Summary step; Save Enrollment step now points to it; "cannot say" rule added to the Compliance Script tab (do not tell a client a flagged account is negotiations only); automatic case added to the case-note templates table; final checklist item added
+  - `api/_knowledge/*.json` — rebuilt with `scripts/build_knowledge.py` so the AI Assistant answers from the new step
+- **Compliance note:** ELP affiliates still may not describe the program as debt negotiation or settlement; the box only asks the firm to review.
+
+---
+
 ## 2026-12-10
 
 ### Shield Services / Consumer Shield — AI Genie script updated to 17 questions (Key Stone Consumer Services)
