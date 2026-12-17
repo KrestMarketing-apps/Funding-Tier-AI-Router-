@@ -9,6 +9,15 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-17
+
+### Get Support panel — scroll fix and Affiliate Support vs Customer Service split
+- **Source:** Nathan (Dec 17, 2026): top and bottom of the panel were cut off, Level Debt logo not visible, and affiliate support and customer service were easy to confuse. Shield Services customer support hours: Mon-Fri 9:00 AM - 5:00 PM Eastern.
+- **Change:** Panel now scrolls (a stray `overflow:visible` was overriding the scroll) with a pinned title bar; logos enlarged. Every partner's lines are grouped into **Transfer & Welcome Call Lines**, **Affiliate Support** (for our agents) and **Customer Service** (for enrolled clients). Shield Services Customer Service now shows Mon-Fri 9-5 ET (phone number still needed). Level Debt Customer Service shows "Not on file" until we get the number. Shield header label changed from "Support hours" to "Transfer window" (the 9-7 ET window that drives the Open pill is unchanged; confirm it with Shield).
+- **Updated:** `index.html` (`SUPP_HOURS`, `renderClocks`, support panel CSS)
+
+---
+
 ## 2026-12-16
 
 - Debt Resolution Program (ELP) prospect PDF and plan page now follow the legal-reviewed layout from Legacy Capital Services: revised How It Works / What You Get wording, Fees And Costs and Next Steps boxes, letters first on page 2, revised 9-row payments table, ELP-specific disclosures. Numbers and prospect details stay dynamic.

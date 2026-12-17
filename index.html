@@ -243,7 +243,17 @@ input[type=range].rng-p::-webkit-slider-thumb{-webkit-appearance:none;width:16px
 .ttp .ttp-body{max-width:340px;white-space:normal;}
 .tip-wrap .tip-box{max-width:340px;}
 .delivery-fab{position:fixed;left:18px;bottom:18px;z-index:1200;display:flex;flex-direction:column;align-items:flex-start;gap:10px;}
-.support-fab-panel{display:none;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 90px);overflow-y:auto;background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);overflow:visible;}
+.support-fab-panel{display:none;width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#0f172a;border:1px solid rgba(255,255,255,.08);border-radius:18px;box-shadow:0 18px 42px rgba(15,23,42,.36);}
+.support-fab-hd{position:sticky;top:0;z-index:3;margin:-14px -16px 10px;padding:12px 16px;background:#0b1f47;border-bottom:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.supp-logo{width:72px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#fff;padding:3px 6px;flex-shrink:0;overflow:hidden;}
+.supp-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;}
+.supp-grp{margin-top:10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);padding:2px 12px 6px;}
+.supp-grp-hd{display:flex;align-items:center;gap:8px;padding:8px 0 2px;font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;}
+.supp-grp-hd small{font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.6);}
+.supp-grp.g-aff{border-color:rgba(201,168,76,.55);}.supp-grp.g-aff .supp-grp-hd{color:#e6c866;}
+.supp-grp.g-cust{border-color:rgba(45,212,191,.55);}.supp-grp.g-cust .supp-grp-hd{color:#5eead4;}
+.supp-grp.g-xfer{border-color:rgba(196,181,253,.45);}.supp-grp.g-xfer .supp-grp-hd{color:#c4b5fd;}
+.support-fab-body{padding-bottom:22px!important;}
 .support-fab-panel.open{display:block;}
 .support-fab-body{padding:14px 16px;background:linear-gradient(135deg,#0f172a 0%,#0f2a5e 45%,#0f766e 100%);}
 .support-fab-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:none;border-radius:999px;background:linear-gradient(135deg,#0f172a,#0b3b50,#0f9d8a);color:#fff;font-size:13px;font-weight:900;box-shadow:0 14px 30px rgba(15,23,42,.26);cursor:pointer;}
@@ -685,7 +695,7 @@ body{top:0!important;}
 <div class="delivery-fab">
   <div id="supportFabPanel" class="support-fab-panel">
     <div class="support-fab-body">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div class="support-fab-hd">
         <div>
           <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.4px;">Get Support</div>
           <div style="font-size:13px;font-weight:900;color:#fff;margin-top:2px;">Live backend support hours and contacts</div>
@@ -1623,26 +1633,27 @@ const SUPP_HOURS=[
     tz:'America/Los_Angeles',winLabel:'Support hours',
     sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:18,cm:0}],
     lines:[
-      {label:'Slack Support',url:'https://funding-tier.slack.com/archives/C0AMBM9EBNV',type:'slack'},
-      {label:'AI-QC Line: Green States, With Benefits/Coaching',tel:'916-954-9713',who:'ai'},
-      {label:'AI-QC Line: Green States, No Benefits/Coaching',tel:'916-249-6493',who:'ai'},
-      {label:'AI-QC Line: Red States (Pinnacle), With Benefits/Coaching',tel:'916-252-4551',who:'ai'},
-      {label:'AI-QC Line: Red States (Pinnacle), No Benefits/Coaching',tel:'916-302-9310',who:'ai',
+      {group:'affiliate',label:'Slack Support',url:'https://funding-tier.slack.com/archives/C0AMBM9EBNV',type:'slack'},
+      {group:'transfer',label:'AI-QC Line: Green States, With Benefits/Coaching',tel:'916-954-9713',who:'ai'},
+      {group:'transfer',label:'AI-QC Line: Green States, No Benefits/Coaching',tel:'916-249-6493',who:'ai'},
+      {group:'transfer',label:'AI-QC Line: Red States (Pinnacle), With Benefits/Coaching',tel:'916-252-4551',who:'ai'},
+      {group:'transfer',label:'AI-QC Line: Red States (Pinnacle), No Benefits/Coaching',tel:'916-302-9310',who:'ai',
         note:'Transfer contacts saved in our call system. These four are bots, not people: pick the line that matches the state color and benefits. Level Debt\u2019s team schedules the welcome call afterward.'},
-      {label:'Support Phone Line',who:'tbd',hoursText:'Not on file',
-        note:'Only Slack is on file. Need Level Debt\u2019s support phone number and hours.'}
+      {group:'customer',label:'Customer Service (Clients)',who:'tbd',hoursText:'Not on file',
+        note:'Need Level Debt\u2019s client customer service phone number and hours. Only Slack is on file, and that is for affiliates.'}
     ]
   },
   {
     key:'CS',label:'Shield Services',logo:CS_LOGO,color:'var(--bl)',
-    tz:'America/New_York',winLabel:'Support hours',
+    tz:'America/New_York',winLabel:'Transfer window',
     sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:19,cm:0}],
     lines:[
-      {label:'Teams Support',url:'https://teams.live.com/l/invite/FBA2mu0C9EQERh1bQ8',type:'teams'},
-      {label:'Welcome Call: Genie (AI Enrollment QC Call)',tel:'434-337-4190',who:'ai',hoursText:'Not stated',
+      {group:'affiliate',label:'Teams Support',url:'https://teams.live.com/l/invite/FBA2mu0C9EQERh1bQ8',type:'teams'},
+      {group:'transfer',label:'Welcome Call: Genie (AI Enrollment QC Call)',tel:'434-337-4190',who:'ai',hoursText:'Not stated',
         note:'Transfer contact saved in our call system. A bot, not a person.'},
-      {label:'Support Phone Line',who:'tbd',hoursText:'Not on file',
-        note:'Only Teams is on file. Need Consumer Shield\u2019s support phone number and hours.'}
+      {group:'customer',label:'Customer Service (Clients)',who:'tbd',
+        sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:17,cm:0}],
+        note:'Hours confirmed by Dec 17, 2026: Mon\u2013Fri 9:00 AM \u2013 5:00 PM Eastern. Phone number still needed.'}
     ]
   },
   {
@@ -1650,16 +1661,16 @@ const SUPP_HOURS=[
     tz:'America/Los_Angeles',winLabel:'Live transfer hours',
     sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:19,cm:0},{days:[6],oh:8,om:30,ch:17,cm:0}],
     lines:[
-      {label:'Welcome Call Line (Live Transfer)',tel:'866-556-7450',ext:'press 1',who:'person',
+      {group:'transfer',label:'Welcome Call Line (Live Transfer)',tel:'866-556-7450',ext:'press 1',who:'person',
         sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:19,cm:0},{days:[6],oh:8,om:30,ch:17,cm:0}],
         note:'A live ELP Client Care agent answers. Hard transfer right after the sales call: say the handoff line, then disconnect. No Sunday transfers.'},
-      {label:'Support Line: Client Care (Client Questions)',tel:'800-718-9606',who:'person',
+      {group:'customer',label:'Customer Service: Client Care (Client Questions)',tel:'800-718-9606',who:'person',
         sched:[{days:[1,2,3,4,5],oh:7,om:0,ch:17,cm:0}],
         note:'clientcare@elitelegalpractice.com. Give clients these hours for follow-up calls; they are shorter than the transfer hours.'},
-      {label:'Affiliate Support (Agents)',tel:'725-218-2796',who:'person',
+      {group:'affiliate',label:'Affiliate Support (Agents)',tel:'725-218-2796',who:'person',
         hoursText:'8AM - 4:30PM PST · lunch 12 - 12:30PM'},
-      {label:'Affiliate Support Manager (Backup)',tel:'725-347-2897',who:'person',hoursText:'If the main line is unavailable'},
-      {label:'Teams Chat',url:'https://teams.microsoft.com/l/channel/19%3ASE93Yw0ZMFs_-Zv1fzl6403VvLuRhi62NmZUQTN6rlE1%40thread.tacv2/Funding%20Tier%20x%20LCS?groupId=32e20068-54b0-47cb-93ee-475fa78602e3&tenantId=407986d0-5c0a-4322-bea0-be5783fe1d6e',type:'teams'}
+      {group:'affiliate',label:'Affiliate Support Manager (Backup)',tel:'725-347-2897',who:'person',hoursText:'If the main line is unavailable'},
+      {group:'affiliate',label:'Teams Chat',url:'https://teams.microsoft.com/l/channel/19%3ASE93Yw0ZMFs_-Zv1fzl6403VvLuRhi62NmZUQTN6rlE1%40thread.tacv2/Funding%20Tier%20x%20LCS?groupId=32e20068-54b0-47cb-93ee-475fa78602e3&tenantId=407986d0-5c0a-4322-bea0-be5783fe1d6e',type:'teams'}
     ]
   },
 ];
@@ -2738,6 +2749,11 @@ function renderClocks(){
     ai:'<span style="font-size:9.5px;font-weight:800;color:#5b21b6;background:#ede9fe;border:1px solid #c4b5fd;border-radius:999px;padding:1px 7px;white-space:nowrap;">AI Bot</span>',
     tbd:'<span style="font-size:9.5px;font-weight:800;color:#92400e;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:1px 7px;white-space:nowrap;">Confirm</span>'
   };
+  const GROUPS=[
+    {key:'transfer',cls:'g-xfer',title:'Transfer &amp; Welcome Call Lines',sub:'right after the sales call'},
+    {key:'affiliate',cls:'g-aff',title:'Affiliate Support',sub:'for our agents'},
+    {key:'customer',cls:'g-cust',title:'Customer Service',sub:'for enrolled clients'}
+  ];
   const lineHtml=(c,ln)=>{
     const hrs=ln.hoursText||(ln.sched?fmtWindows(ln.sched,ln.tz||c.tz,true):'');
     const num=ln.tel?`<a href="tel:+1${ln.tel.replace(/\D/g,'')}" style="font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">&#128222; ${ln.tel}${ln.ext?' · '+ln.ext:''}</a>`
@@ -2753,7 +2769,7 @@ function renderClocks(){
   const rows=SUPP_HOURS.map(c=>{
     const s=clockStatus(c);
     const init=c.label.split(' ').map(w=>w[0]).join('').slice(0,3);
-    const logoHtml=`<div class="logo-sm" style="width:38px;height:20px;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.95);"><img src="${c.logo}" alt="${c.label}" onerror="ftLogoFallback(this,'${init}','#64748b',9)"/></div>`;
+    const logoHtml=`<div class="supp-logo"><img src="${c.logo}" alt="${c.label}" onerror="ftLogoFallback(this,'${init}','#64748b',11)"/></div>`;
     const wdNow=clockParts(c.tz).wd;
     const wToday=provWindows(c).find(x=>x.days.includes(wdNow));
     const todayHrs=wToday?fmtWindows([wToday],c.tz,false):'Closed';
@@ -2766,7 +2782,7 @@ function renderClocks(){
         <div class="supp-prov">${logoHtml}<div><div style="font-size:13px;font-weight:900;color:#fff;">${c.label}</div><div class="supp-time" style="color:rgba(255,255,255,.8);white-space:normal;">${c.winLabel||'Support hours'}: ${fmtHoursInDisplayTZ(c)}</div></div></div>
         ${statusBadge}
       </div>
-      ${c.lines.map(ln=>lineHtml(c,ln)).join('')}
+      ${GROUPS.map(g=>{const ls=c.lines.filter(ln=>(ln.group||'affiliate')===g.key);return ls.length?`<div class="supp-grp ${g.cls}"><div class="supp-grp-hd">${g.title} <small>${g.sub}</small></div>${ls.map(ln=>lineHtml(c,ln)).join('')}</div>`:'';}).join('')}
     </div>`;
   }).join('');
   box.innerHTML=`<div style="background:#0f2a5e;border-radius:0 0 12px 12px;overflow:hidden;">
