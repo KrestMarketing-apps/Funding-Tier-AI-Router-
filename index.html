@@ -3420,7 +3420,7 @@ function renderProgramChoice(c){
     </div>
     <div class="cc-impact-grid">
       <div class="cc-impact-metric"><div class="cc-impact-lbl">Month 1 Starting Minimum</div><div class="cc-impact-val">${cs?(cs.minimumOnlyPayoff.startingMinimumPaymentFormatted || cs.selectedMinimumPaymentFormatted):(dn.startingMinimumPaymentFormatted || fmt(dn.mp||0))}/mo</div><div style="font-size:10px;color:#64748b;font-weight:800;margin-top:3px;">not fixed forever</div></div>
-      <div class="cc-impact-metric"><div class="cc-impact-lbl">Declining Minimum-Only Payoff</div><div class="cc-impact-val">${dn.yearsMonths||'N/A'}</div><div style="font-size:10px;color:#64748b;font-weight:800;margin-top:3px;">interest: ${fmt(dn.interest||0)}</div></div>
+      <div class="cc-impact-metric"><div class="cc-impact-lbl">Declining Minimum-only payoff</div><div class="cc-impact-val">${dn.yearsMonths||'N/A'}</div><div style="font-size:10px;color:#64748b;font-weight:800;margin-top:3px;">interest: ${fmt(dn.interest||0)}</div></div>
       <div class="cc-impact-metric"><div class="cc-impact-lbl">If Starting Min Stayed Fixed</div><div class="cc-impact-val">${dn.fixedYearsMonths||'N/A'}</div><div style="font-size:10px;color:#64748b;font-weight:800;margin-top:3px;">interest: ${fmt(dn.fixedInterest||0)}</div></div>
       <div class="cc-impact-metric"><div class="cc-impact-lbl">APR Used</div><div class="cc-impact-val">${((dn.apr||.2799)*100).toFixed(2)}%</div></div>
     </div>
@@ -3888,6 +3888,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
 
   // ── Program summary strip ──
   const pc=deliveryProgramContent(selRoute);
+  const isLegacyPdf=!!(pc&&pc.key==='LEGACY');
   const contentW=pageW-margin*2;
   const ensure=(h)=>{if(y+h>pageH-24){doc.addPage();y=20;}};
   if(est){
@@ -3896,8 +3897,13 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     doc.text(pc?pc.publicName:`${progType} Program`,margin+5,y+6.5);
     doc.setFont(undefined,'normal');doc.setFontSize(9);
     const payLbl=pc&&pc.paymentLabel?pc.paymentLabel.replace(/^./,m=>m.toUpperCase()):'Monthly';
-    doc.text(`${payLbl}: ${fmt(est.mp)}   |   Estimated length: ${est.term} months   |   Estimated total program cost: ${fmt(est.tc)}`,margin+5,y+12.5);
+    doc.text(`${payLbl}: ${fmt(est.mp)}   |   Estimated length: ${est.term} months   |   ${isLegacyPdf?'Estimated total program payments':'Estimated total program cost'}: ${fmt(est.tc)}`,margin+5,y+12.5);
     y+=22;
+    if(isLegacyPdf&&lib.legacyLeadLine){
+      const lead=lib.legacyLeadLine(fixedMp,est.mp,fmt)+' '+(pc.tagline||'');
+      doc.setFont(undefined,'bold');doc.setFontSize(9.4);doc.setTextColor(...NAVY);
+      const ll=doc.splitTextToSize(lead,contentW);ensure(ll.length*4.3+4);doc.text(ll,margin,y);y+=ll.length*4.3+3;
+    }
     if(pc&&pc.debtOutcome){
       doc.setFont(undefined,'normal');doc.setFontSize(8.2);doc.setTextColor(...NAVY);
       const ol=doc.splitTextToSize(pc.debtOutcome,contentW);ensure(ol.length*3.9+4);doc.text(ol,margin,y);y+=ol.length*3.9+4;
@@ -3906,9 +3912,11 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
 
   // ── How the program works + key benefits ──
   if(est&&pc){
+    if(!isLegacyPdf){
     const tag=doc.splitTextToSize(pc.tagline,contentW);
     doc.setFont(undefined,'italic');doc.setFontSize(9.5);doc.setTextColor(...NAVY);
     ensure(tag.length*4.4+4);doc.text(tag,margin,y);y+=tag.length*4.4+4;
+    }
 
     const colGap=6, colW=(contentW-colGap)/2;
     const hiw=pc.howItWorks.map((t,i)=>doc.splitTextToSize(`${i+1}.  ${t}`,colW-6));
@@ -3916,7 +3924,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     const hH=hiw.reduce((a,l)=>a+l.length*3.9+1.6,0), bH=ben.reduce((a,l)=>a+l.length*3.9+1.6,0);
     const boxH=Math.max(hH,bH)+13;
     ensure(boxH+4);
-    [[margin,'How It Works',hiw],[margin+colW+colGap,'Key Benefits',ben]].forEach(([x,title,items])=>{
+    [[margin,'How It Works',hiw],[margin+colW+colGap,isLegacyPdf?'What You Get':'Key Benefits',ben]].forEach(([x,title,items])=>{
       doc.setFillColor(240,253,250);doc.setDrawColor(...TEAL);doc.setLineWidth(0.3);
       doc.roundedRect(x,y,colW,boxH,2,2,'FD');
       doc.setFont(undefined,'bold');doc.setFontSize(8);doc.setTextColor(...TEAL_DK);
@@ -3926,6 +3934,32 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
       items.forEach(lines=>{doc.text(lines,x+3,iy);iy+=lines.length*3.9+1.6;});
     });
     y+=boxH+8;
+
+    // Debt Resolution only: fees box and next steps (wording from the legal-reviewed copy)
+    if(isLegacyPdf){
+      const fill=t=>String(t||'').replace('{mp}',fmt(est.mp)).replace('{term}',String(est.term)).replace('{total}',fmt(est.tc));
+      const fl=(pc.fees||[]).map(f=>doc.splitTextToSize(`${f.lead} ${fill(f.text)}`,contentW-8));
+      const fH=fl.reduce((a,l)=>a+l.length*3.9+1.8,0)+12;
+      ensure(fH+4);
+      doc.setFillColor(240,253,250);doc.setDrawColor(...TEAL);doc.setLineWidth(0.3);
+      doc.roundedRect(margin,y,contentW,fH,2,2,'FD');
+      doc.setFont(undefined,'bold');doc.setFontSize(8.6);doc.setTextColor(...TEAL_DK);
+      doc.text('Fees And Costs',margin+4,y+6);
+      doc.setFont(undefined,'normal');doc.setFontSize(8.2);doc.setTextColor(...NAVY);
+      let fy=y+11.5;
+      fl.forEach(l=>{doc.text(l,margin+4,fy);fy+=l.length*3.9+1.8;});
+      y+=fH+6;
+      const phone=lib.FT_PHONE_TEXT||'(833) 716-3863';
+      const ns=doc.splitTextToSize(`${pc.nextSteps||''} ${phone}`,contentW-8);
+      const nH=ns.length*4+13;
+      ensure(nH+4);
+      doc.setFillColor(...NAVY);doc.roundedRect(margin,y,contentW,nH,2,2,'F');
+      doc.setFont(undefined,'bold');doc.setFontSize(9);doc.setTextColor(255,255,255);
+      doc.text('Next Steps',margin+4,y+6);
+      doc.setFont(undefined,'normal');doc.setFontSize(8.4);
+      doc.text(ns,margin+4,y+11.5);
+      y+=nH+8;
+    }
   }
 
   // ── Debt Resolution Program only: example letters a legal team may send ──
@@ -3935,6 +3969,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     if(lettersImg){
       const imgW=contentW, imgH=imgW*540/1181;
       const capLines=doc.splitTextToSize('These are examples of possible letters. They are samples only, not letters from your case. Responses, results and outcomes vary by account and are not guaranteed.',contentW);
+      doc.addPage();y=20;
       ensure(8+4.4+imgH+capLines.length*3.8+8);
       doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(...NAVY);
       doc.text('Examples Of Letters Your Legal Team May Send',margin,y+4);y+=8;
@@ -3964,31 +3999,56 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     ['Next 36 Months: Total Paid',fmt(c.dn.paidAt36||0),prog36],
     ['Estimated Savings','--',est?(never?'See 36-month rows above':fmt(Math.max(0,(c.dn.fixedTotal||0)-est.tc))):'--'],
   ];
+  const never36=Math.min(36,est?est.term:36);
+  const legacyRows=est?[
+    ['Monthly payment (estimated)',fmt(fixedMp),fmt(est.mp)],
+    ['Interest on payments',`Assumed ${aprPct}% APR`,'None charged on program payments. Interest and fees may continue on unresolved accounts.'],
+    ['Total debt enrolled',fmt(c.total),fmt(c.total)],
+    ['Estimated time to pay off',never?'Never pays off':`${c.dn.fixedYearsMonths||''}${c.dn.fixedMonths?` (${c.dn.fixedMonths} mo)`:''}`.trim(),`${est.term} months`],
+    ['Estimated interest paid',never?'Keeps growing':fmt(c.dn.fixedInterest||0),'Varies by account results'],
+    ['Estimated total paid',never?'Never pays off':fmt(c.dn.fixedTotal||0),`${fmt(est.tc)} in program payments, plus any amount still owed on accounts verified as valid`],
+    ['Next 36 months: total paid',fmt(c.dn.paidAt36||0),`${fmt(Math.round(est.mp*never36))} (${never36} payments)`],
+    ['Next 36 months: interest paid',fmt(c.dn.interestAt36||0),'Varies by account results'],
+    ['Next 36 months: balance still owed',fmt(c.dn.balanceAt36||0),'Depends on program results'],
+  ]:primaryRows;
+  const tableRows=isLegacyPdf?legacyRows:primaryRows;
+  if(isLegacyPdf){
+    ensure(30);
+    doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(...NAVY);
+    doc.text('Your Payments Compared',margin,y+4);y+=7;
+  }
   doc.autoTable({
     startY:y,
-    head:[['Detail','Current Situation',pc?pc.publicName:'Recommended']],
-    body:primaryRows,
+    head:[isLegacyPdf?['Detail','If You Keep Paying As You Do Now',pc.publicName]:['Detail','Current Situation',pc?pc.publicName:'Recommended']],
+    body:tableRows,
     margin:{left:margin,right:margin,bottom:24},
-    styles:{fontSize:8.5,cellPadding:3,textColor:[15,23,42],lineColor:[226,232,240],lineWidth:0.2},
+    styles:{fontSize:8.5,cellPadding:isLegacyPdf?2.2:3,textColor:[15,23,42],lineColor:[226,232,240],lineWidth:0.2},
     headStyles:{fillColor:NAVY,textColor:255,fontStyle:'bold',halign:'left'},
     alternateRowStyles:{fillColor:[248,250,252]},
     columnStyles:{1:{textColor:RED,fontStyle:'bold'}},
     didParseCell:(data)=>{
-      if(data.row.index===primaryRows.length-1){
+      if(!isLegacyPdf&&data.row.index===primaryRows.length-1){
         data.cell.styles.fillColor=TEAL;
         data.cell.styles.textColor=255;
         data.cell.styles.fontStyle='bold';
       }
     }
   });
-  y=doc.lastAutoTable.finalY+10;
+  y=doc.lastAutoTable.finalY+(isLegacyPdf?3:10);
+  if(isLegacyPdf){
+    doc.setFont(undefined,'italic');doc.setFontSize(7.4);doc.setTextColor(...GRAY);
+    if(y>pageH-36){doc.addPage();y=20;}
+    const cmp=doc.splitTextToSize(`This comparison shows payments only. It assumes a ${aprPct}% APR and a fixed ${fmt(fixedMp)} payment for the current-path column. Program results depend on each account and are not guaranteed.`,contentW);
+    doc.text(cmp,margin,y+2);y+=cmp.length*3.5+8;
+  }
 
   // ── The cost of doing nothing ──
   {
     const apr=(c.dn.apr||0), ib=(c.dn.interestBearingBalance!=null?c.dn.interestBearingBalance:c.total)||0, daily=ib*apr/365, monthlyInt=ib*apr/12;
     const saveFixed=est?Math.max(0,(c.dn.fixedTotal||0)-est.tc):0;
     const saveMin=est?Math.max(0,(c.dn.total||0)-est.tc):0;
-    const dnc=lib.DO_NOTHING_COPY||{heading:'The Cost Of Doing Nothing',intro:''};
+    const dnc=(isLegacyPdf&&pc.nothingChanges)?pc.nothingChanges:(lib.DO_NOTHING_COPY||{heading:'The Cost Of Doing Nothing',intro:''});
+    doc.setFont(undefined,'normal');doc.setFontSize(8.2);
     const intro=dnc.intro?doc.splitTextToSize(dnc.intro,contentW-8):[];
     const boxH=16+intro.length*3.9+22;
     ensure(boxH+4);
@@ -4000,10 +4060,10 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     if(intro.length)doc.text(intro,margin+4,y+12.5);
     const my=y+14+intro.length*3.9;
     const stats=[
-      ['Interest Added Daily (About)',`~$${daily.toFixed(2)}/day`],
-      ['Interest Added Monthly (About)',`~${fmt(Math.round(monthlyInt))}`],
-      ['Minimum-Only Payoff',c.dn.yearsMonths||'N/A'],
-      ['Minimum-Only Interest',fmt(c.dn.interest||0)]
+      [isLegacyPdf?'Interest per day (about)':'Interest Added Daily (About)',`~$${daily.toFixed(2)}/day`],
+      [isLegacyPdf?'Interest per month (about)':'Interest Added Monthly (About)',`~${fmt(Math.round(monthlyInt))}`],
+      [isLegacyPdf?'Minimum-only payoff':'Minimum-Only Payoff',c.dn.yearsMonths||'N/A'],
+      [isLegacyPdf?'Minimum-only interest':'Minimum-Only Interest',fmt(c.dn.interest||0)]
     ];
     const sw=(contentW-8)/4;
     stats.forEach(([l,v],i)=>{
@@ -4011,7 +4071,10 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
       doc.setFont(undefined,'bold');doc.setFontSize(6.8);doc.setTextColor(...GRAY);doc.text(l,sx,my+3);
       doc.setFont(undefined,'bold');doc.setFontSize(11.5);doc.setTextColor(...RED);doc.text(String(v),sx,my+9.5);
     });
-    if(est){
+    if(isLegacyPdf){
+      doc.setFont(undefined,'italic');doc.setFontSize(7.2);doc.setTextColor(...GRAY);
+      doc.text(`Based on ${fmt(c.total)} at an assumed ${aprPct}% APR. Actual rates and minimums vary by account.`,margin+4,my+16);
+    } else if(est){
       doc.setFont(undefined,'bold');doc.setFontSize(8.6);doc.setTextColor(...TEAL_DK);
       doc.text(never
         ?`At ${fmt(fixedMp)}/mo the current path does not pay off. Estimated balance after 36 months: ${fmt(c.dn.balanceAt36||0)}, with about ${fmt(c.dn.interestAt36||0)} paid in interest. Estimated program cost over the same 36 months: ${prog36}.`
@@ -4022,7 +4085,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
 
   // ── Credit runway on open cards (not in collections) ──
   const cr=computeCreditRunway(c);
-  if(cr.hasLimit){
+  if(cr.hasLimit&&!isLegacyPdf){
     const rc=lib.CREDIT_RUNWAY_COPY||{heading:'How Fast Interest Can Use Up Your Available Credit',intro:'',disclosure:''};
     const cur=cr.atCurrentPayment, stop=cr.ifPaymentsStop;
     doc.setFont(undefined,'normal');doc.setFontSize(8.2);
@@ -4077,7 +4140,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   }
 
   // ── Program disclosure ──
-  if(pc&&pc.disclosure){
+  if(pc&&pc.disclosure&&!isLegacyPdf){
     doc.setFont(undefined,'normal');doc.setFontSize(7.4);doc.setTextColor(...GRAY);
     const dl=doc.splitTextToSize(pc.disclosure,contentW);
     ensure(dl.length*3.6+6);
@@ -4121,7 +4184,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   y+=noteH+8;
 
   // ── Important disclosures ──
-  const reqd=Array.isArray(lib.REQUIRED_DISCLOSURES)?lib.REQUIRED_DISCLOSURES:[];
+  const reqd=(isLegacyPdf&&pc.disclosures)?pc.disclosures:(Array.isArray(lib.REQUIRED_DISCLOSURES)?lib.REQUIRED_DISCLOSURES:[]);
   if(reqd.length){
     const dls=reqd.map(t=>doc.splitTextToSize(`•  ${t}`,pageW-margin*2-4));
     const dH=dls.reduce((a,l)=>a+l.length*3.6+1.2,0)+8;
@@ -4139,6 +4202,10 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     const estNote=lib.ESTIMATE_DISCLOSURE||'All figures are estimates for illustration only. Actual results and outcomes may change and are not guaranteed.';
     doc.setFont(undefined,'italic');doc.setFontSize(6.6);doc.setTextColor(100,116,139);
     doc.text(doc.splitTextToSize(estNote,pageW-margin*2),margin,pageH-18);
+    if(isLegacyPdf&&!lib.ELP_LEGAL_APPROVED){
+      doc.setFont(undefined,'bold');doc.setFontSize(7.4);doc.setTextColor(185,28,28);
+      doc.text(lib.ELP_LEGAL_DRAFT_BANNER||'',pageW/2,pageH-21.5,{align:'center'});
+    }
     doc.setFillColor(...NAVY);
     doc.rect(0,pageH-10,pageW,10,'F');
     doc.setFont(undefined,'normal');doc.setFontSize(7.5);doc.setTextColor(255,255,255);

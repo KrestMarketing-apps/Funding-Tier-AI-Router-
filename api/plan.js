@@ -5,7 +5,10 @@ import {
   DO_NOTHING_COPY,
   REQUIRED_DISCLOSURES,
   MINIMUM_PAYMENT_NOTE,
-  programContentFor
+  programContentFor,
+  legacyLeadLine,
+  ELP_LEGAL_APPROVED,
+  ELP_LEGAL_DRAFT_BANNER
 } from '../agents/prospect-program-content.js';
 
 // Funding Tier phone line, as a tel: href and as display text.
@@ -163,7 +166,7 @@ export default async function handler(req, res) {
         ? `
     <section class="section letter-examples">
       <h2>Examples Of Letters Your Legal Team May Send</h2>
-      <p class="lead">When a legal team takes on your enrolled accounts, it works through letters like these. Here are four common types: letters of representation, contact violation notices, dispute responses and dismissals.</p>
+      <p class="lead">Letters of representation, contact violation notices, dispute responses and dismissals are common examples.</p>
       <figure class="letters-figure">
         <img src="/elp-letter-examples.png" width="1181" height="540" alt="Four sample letters: a letter of representation, a contact violation notice, a legal dispute of debt response and an order of dismissal" loading="lazy">
         <figcaption>These are examples of possible letters. They are samples only, not letters from your case. Responses, results and outcomes vary by account and are not guaranteed.</figcaption>
@@ -206,7 +209,12 @@ export default async function handler(req, res) {
 
     // Hero figure: savings normally; the 36-month balance when the current
     // payment never pays the debt off (a savings number would be meaningless).
-    const heroFigure = neverPaysOff
+    const isLegacy = !!(program && program.key === 'LEGACY');
+    const heroFigure = isLegacy
+      ? `<div class="label">Estimated Monthly Program Payment</div>
+          <div class="value">${currency(program.monthlyPayment || recommended.monthlyPayment || 0)}</div>
+          <div class="subcopy">Estimate. Results are not guaranteed.</div>`
+      : neverPaysOff
       ? `<div class="label">Balance After 36 Months At Your Current Payment</div>
           <div class="value">${balanceAt36 !== null ? currency(balanceAt36) : 'Not available'}</div>
           <div class="subcopy">Estimate. At your current payment the balance does not pay off.</div>`
@@ -261,7 +269,117 @@ export default async function handler(req, res) {
       ? (interestAt36 !== null ? 'See the 36-month comparison below' : 'Not available')
       : currency(savings);
 
-    const html = `
+    // ── Debt Resolution Program: layout follows the legal-reviewed PDF ──
+    // Wording lives in agents/prospect-program-content.js. Every number comes
+    // from this prospect's stored plan data.
+    let legacyMain = '';
+    if (isLegacy) {
+      const lc = liveContent || {};
+      const mp = Math.round(program.monthlyPayment || recommended.monthlyPayment || 0);
+      const term = Math.round(program.term || recommended.term || 0);
+      const tc = Math.round(program.totalCost || recommended.totalCost || 0);
+      const curPay = Math.round(doNothing.monthlyPayment || 0);
+      const fill = (t) => String(t || '').replace('{mp}', currency(mp)).replace('{term}', String(term)).replace('{total}', currency(tc));
+      const boldLead = (t, leads) => {
+        const lead = (leads || []).find((l) => String(t).startsWith(l));
+        return lead ? `<strong>${escapeHtml(lead)}</strong>${escapeHtml(String(t).slice(lead.length))}` : escapeHtml(t);
+      };
+      const prog36 = Math.round(mp * Math.min(36, term));
+      const n36 = Math.min(36, term);
+      const yrs = neverPaysOff ? 'Never pays off' : `${doNothing.yearsMonths || ''}${doNothing.monthsToPayoff ? ` (${doNothing.monthsToPayoff} mo)` : ''}`.trim() || 'Not available';
+      const row = (a, b, c, cls = '') => `<tr><td>${escapeHtml(a)}</td><td class="${cls}">${escapeHtml(b)}</td><td class="best-col">${escapeHtml(c)}</td></tr>`;
+      const barNow = 100;
+      const barProg = Math.max(6, Math.min(100, Math.round((mp / Math.max(curPay, mp, 1)) * 100)));
+      const feesHtml = (lc.fees || []).map((f) => `<li><strong>${escapeHtml(f.lead)}</strong> ${escapeHtml(fill(f.text))}</li>`).join('');
+      const disclosures = (lc.disclosures && lc.disclosures.length ? lc.disclosures : REQUIRED_DISCLOSURES);
+      const draft = ELP_LEGAL_APPROVED ? '' : `<div class="draft-banner">${escapeHtml(ELP_LEGAL_DRAFT_BANNER)}</div>`;
+      const nc = lc.nothingChanges || { heading: DO_NOTHING_COPY.heading, intro: DO_NOTHING_COPY.intro };
+      legacyMain = `
+    <section class="section program">
+      <span class="pill">Your Recommended Program</span>
+      <div class="lg-hero">
+        <div>
+          <h2 class="big">${escapeHtml(legacyLeadLine(curPay, mp, currency))}</h2>
+          <p class="lead">${escapeHtml(program.tagline || lc.tagline || '')}</p>
+          ${debtOutcome ? `<p class="outcome-note">${escapeHtml(debtOutcome)}</p>` : ''}
+        </div>
+        <div class="lg-bars">
+          <div class="lg-bar now"><div class="t"><span>${doNothing.paymentIsEntered ? 'Your Current Payment' : 'Est. Current Payment'}</span><span>${currency(curPay)}</span></div><div class="track"><div class="fill" style="width:${barNow}%"></div></div></div>
+          <div class="lg-bar prog"><div class="t"><span>Est. Program Payment</span><span>${currency(mp)}</span></div><div class="track"><div class="fill" style="width:${barProg}%"></div></div></div>
+        </div>
+      </div>
+      <div class="lg-stats">
+        <div class="lg-stat"><div class="l">Total Debt Reviewed</div><div class="v">${currency(totalDebt)}</div></div>
+        <div class="lg-stat r"><div class="l">${doNothing.paymentIsEntered ? 'Your Current Payment' : 'Est. Current Payment'}</div><div class="v">${currency(curPay)}</div></div>
+        <div class="lg-stat g"><div class="l">Est. Program Payment</div><div class="v">${currency(mp)}</div></div>
+        <div class="lg-stat g"><div class="l">Est. Program Length</div><div class="v">${escapeHtml(monthsText(term))}</div></div>
+      </div>
+      <div class="lg-h">How It Works</div>
+      <ol class="lg-steps">${list(lc.howItWorks || program.howItWorks).map((t) => `<li>${t}</li>`).join('')}</ol>
+      <div class="lg-h">What You Get</div>
+      <ul class="lg-get">${(lc.benefits || program.benefits || []).map((t) => `<li>${boldLead(t, lc.benefitBold)}</li>`).join('')}</ul>
+      <div class="lg-h">Fees And Costs</div>
+      <div class="lg-fees">${(lc.fees || []).map((f) => `<div class="lg-fee"><strong>${escapeHtml(f.lead)}</strong> ${escapeHtml(fill(f.text))}</div>`).join('')}</div>
+      <div class="next-steps">
+        <h3>Next Steps</h3>
+        <p>${escapeHtml(lc.nextSteps || '')} <a href="${PHONE_TEL}">${PHONE_TEXT}</a></p>
+      </div>
+    </section>
+
+    ${letterExamplesSection}
+
+    <section class="section">
+      <h2>Your Payments Compared</h2>
+      <div class="compare">
+        <table>
+          <thead><tr><th>Detail</th><th>If You Keep Paying As You Do Now</th><th class="best-col">${escapeHtml(programName)}</th></tr></thead>
+          <tbody>
+            ${row('Monthly payment (estimated)', currency(curPay), currency(mp))}
+            ${row('Interest on payments', `Assumed ${aprPercent}% APR`, 'None charged on program payments. Interest and fees may continue on unresolved accounts.')}
+            ${row('Total debt enrolled', currency(totalDebt), currency(totalDebt))}
+            ${row('Estimated time to pay off', yrs, monthsText(term))}
+            ${row('Estimated interest paid', neverPaysOff ? 'Keeps growing' : currency(doNothing.interestCost || 0), 'Varies by account results', 'danger')}
+            ${row('Estimated total paid', neverPaysOff ? 'Never pays off' : currency(doNothing.totalPayback || 0), `${currency(tc)} in program payments, plus any amount still owed on accounts verified as valid`, 'danger')}
+            ${row('Next 36 months: total paid', currency(doNothing.paidAt36 || 0), `${currency(prog36)} (${n36} payments)`)}
+            ${row('Next 36 months: interest paid', interestAt36 !== null ? currency(interestAt36) : 'Not available', 'Varies by account results')}
+            ${row('Next 36 months: balance still owed', balanceAt36 !== null ? currency(balanceAt36) : 'Not available', 'Depends on program results')}
+          </tbody>
+        </table>
+      </div>
+      <div class="footer-note">This comparison shows payments only. It assumes a ${aprPercent}% APR and a fixed ${currency(curPay)} payment for the current-path column. Program results depend on each account and are not guaranteed.</div>
+    </section>
+
+    ${minimumOnly ? `
+    <section class="section do-nothing">
+      <h2>${escapeHtml(nc.heading)} <span class="est-tag">Estimated</span></h2>
+      <p class="lead">${escapeHtml(nc.intro)}</p>
+      <div class="kpi-grid">
+        ${mo.dailyInterest ? `<div class="kpi kpi-warn"><div class="label">Interest per day (about)</div><div class="value">~$${Number(mo.dailyInterest).toFixed(2)}</div></div>` : ''}
+        ${mo.monthlyInterest ? `<div class="kpi kpi-warn"><div class="label">Interest per month (about)</div><div class="value">~${currency(mo.monthlyInterest)}</div></div>` : ''}
+        <div class="kpi kpi-warn"><div class="label">Minimum-only payoff</div><div class="value">${escapeHtml(mo.yearsMonths || 'Not available')}</div></div>
+        <div class="kpi kpi-warn"><div class="label">Minimum-only interest</div><div class="value">${currency(mo.interestCost || 0)}</div></div>
+      </div>
+      <div class="footer-note">Based on ${currency(totalDebt)} at an assumed ${aprPercent}% APR. Actual rates and minimums vary by account.</div>
+      <h3 style="margin-top:22px">If You Only Ever Paid The Minimum (Reference)</h3>
+      <div class="footer-note">${escapeHtml(MINIMUM_PAYMENT_NOTE)}</div>
+      <div class="compare"><table><tbody>
+        <tr><td>Month 1 starting minimum (estimated)</td><td>${currency(mo.startingMinimumPayment || 0)}</td></tr>
+        <tr><td>Minimum-only payoff time</td><td>${escapeHtml(mo.yearsMonths || 'Not available')}</td></tr>
+        <tr><td>Minimum-only interest paid</td><td>${currency(mo.interestCost || 0)}</td></tr>
+        <tr><td>Minimum-only total paid</td><td>${currency(mo.totalPayback || 0)}</td></tr>
+      </tbody></table></div>
+      <div class="est-banner">Assumes no new purchases, no late payments, no added fees, no penalty APR and no APR changes.</div>
+    </section>` : ''}
+
+    <section class="section disclosures">
+      <h2>Important Disclosures</h2>
+      <ul class="lg-disc">${disclosures.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+      <div class="footer-note">${escapeHtml(ESTIMATE_DISCLOSURE)}</div>
+    </section>
+    ${draft}`;
+    }
+
+    const html0 = `
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -578,6 +696,38 @@ export default async function handler(req, res) {
         font-size: 36px;
       }
     }
+    .draft-banner { margin:22px 0 0; padding:12px 16px; border-radius:12px; background:#fef2f2; border:2px solid #dc2626; color:#b91c1c; font-weight:800; font-size:13px; text-align:center; letter-spacing:.02em; }
+    .draft-banner-top { position:sticky; top:0; z-index:50; margin:0; border-radius:0; }
+    .next-steps { margin-top:18px; padding:18px 22px; border-radius:18px; background:#0f172a; color:#fff; }
+    .next-steps h3 { margin:0 0 6px; color:#fff; }
+    .next-steps p { margin:0; line-height:1.6; }
+    .next-steps a { color:#5eead4; font-weight:700; }
+    .lg-hero { display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; }
+    .lg-hero .big { font-size:34px; line-height:1.2; font-weight:800; color:#0f172a; margin:0 0 10px; }
+    .lg-hero .big b { color:#0d9488; }
+    .lg-bars { background:#f8fafc; border:1px solid #e2e8f0; border-radius:18px; padding:20px 22px; }
+    .lg-bar { margin:0 0 16px; } .lg-bar:last-child { margin:0; }
+    .lg-bar .t { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:#475569; margin-bottom:6px; }
+    .lg-bar .t span:last-child { font-size:18px; color:#0f172a; }
+    .lg-bar .track { height:16px; border-radius:99px; background:#e2e8f0; overflow:hidden; }
+    .lg-bar .fill { height:100%; border-radius:99px; }
+    .lg-bar.now .fill { background:#ef4444; } .lg-bar.prog .fill { background:#0d9488; }
+    .lg-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 0; }
+    .lg-stat { border-radius:14px; padding:14px 16px; background:#fff; border:1px solid #e2e8f0; }
+    .lg-stat .l { font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.04em; }
+    .lg-stat .v { font-size:22px; font-weight:800; margin-top:4px; color:#0f172a; }
+    .lg-stat.g { border-color:#99f6e4; background:#f0fdfa; } .lg-stat.g .v { color:#0d9488; } .lg-stat.r .v { color:#dc2626; }
+    .lg-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0 0; padding:0; list-style:none; counter-reset:s; }
+    .lg-steps li { counter-increment:s; position:relative; background:#fff; border:1px solid #ccfbf1; border-radius:16px; padding:46px 16px 16px; font-size:13.5px; line-height:1.55; }
+    .lg-steps li::before { content:counter(s); position:absolute; top:12px; left:16px; width:28px; height:28px; border-radius:99px; background:#0d9488; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .lg-get { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+    .lg-get li { background:#f0fdfa; border:1px solid #99f6e4; border-radius:99px; padding:9px 16px; font-size:13.5px; }
+    .lg-get li::before { content:'✓ '; color:#0d9488; font-weight:800; }
+    .lg-fees { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+    .lg-fee { border-radius:16px; padding:16px 18px; background:#f0fdfa; border:1px solid #99f6e4; font-size:14px; line-height:1.55; }
+    .lg-h { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:#0f766e; margin:26px 0 0; }
+    .lg-disc { font-size:12px; color:#64748b; }
+    @media (max-width:820px){ .lg-hero,.lg-fees{grid-template-columns:1fr;} .lg-stats,.lg-steps{grid-template-columns:1fr 1fr;} .lg-hero .big{font-size:26px;} }
   </style>
 </head>
 <body>
@@ -588,7 +738,9 @@ export default async function handler(req, res) {
           <span class="eyebrow">Funding Tier Personalized Estimate</span>
           <h1>${h1}</h1>
           <p>
-            This page is designed to help you clearly understand how your current debt path compares to a potential new structured resolution program, including the estimated monthly payment difference and estimated total cost.
+            ${isLegacy
+              ? 'This page is designed to help you clearly understand how your current debt path compares to a potential attorney-led debt resolution program, including your estimated monthly payment and estimated program payments.'
+              : 'This page is designed to help you clearly understand how your current debt path compares to a potential new structured resolution program, including the estimated monthly payment difference and estimated total cost.'}
           </p>
           <div class="cta-wrap">
             <a class="btn btn-primary" href="${PHONE_TEL}">Call Funding Tier ${PHONE_TEXT}</a>
@@ -606,6 +758,7 @@ export default async function handler(req, res) {
 
     <div class="est-banner"><strong>Estimates only.</strong> ${escapeHtml(ESTIMATE_DISCLOSURE)}</div>
 
+    <!--MAIN_START-->
     ${programSection}
     ${letterExamplesSection}
 
@@ -740,12 +893,20 @@ export default async function handler(req, res) {
       </ul>
       <div class="footer-note">${escapeHtml(ESTIMATE_DISCLOSURE)}</div>
     </section>
+    <!--MAIN_END-->
   </div>
 </body>
 </html>
     `;
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    let html = html0;
+    if (isLegacy) {
+      html = html
+        .replace(/<!--MAIN_START-->[\s\S]*<!--MAIN_END-->/, () => legacyMain)
+        .replace('<body>', () => `<body>${ELP_LEGAL_APPROVED ? '' : `<div class="draft-banner draft-banner-top">${escapeHtml(ELP_LEGAL_DRAFT_BANNER)}</div>`}`)
+        .replace(/<div class="est-banner"><strong>Estimates only\.<\/strong>[^\n]*<\/div>/, (m) => m);
+    }
     return res.status(200).send(html);
   } catch (err) {
     console.error('plan.js failed to render plan:', err);

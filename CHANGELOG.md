@@ -9,6 +9,13 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-16
+
+- Debt Resolution Program (ELP) prospect PDF and plan page now follow the legal-reviewed layout from Legacy Capital Services: revised How It Works / What You Get wording, Fees And Costs and Next Steps boxes, letters first on page 2, revised 9-row payments table, ELP-specific disclosures. Numbers and prospect details stay dynamic.
+- Removed from the Debt Resolution version only (not in the reviewed PDF): savings figures, credit-runway section, accounts-reviewed list.
+- Plan page redesigned (headline, payment bars, numbered steps); wording unchanged.
+- Added the "DRAFT FOR LEGAL REVIEW" banner (page and every PDF page). Turn it off by setting `ELP_LEGAL_APPROVED = true` in `agents/prospect-program-content.js` once the ELP compliance attorney signs off.
+
 ## 2026-12-14
 
 ### Legacy Capital Services / ELP — "Negotiations Only" review checkboxes on the Enrollment Summary

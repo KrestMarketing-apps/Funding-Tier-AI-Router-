@@ -21,6 +21,20 @@
 // or where the burden of proof sits. Describe verification as something a
 // collector can be asked to do, and disputes as something that can be raised.
 
+// Debt Resolution litigation defense fees (shown in the copy below).
+const ELP_LITIGATION_FEE_ENROLLED = 675;
+const ELP_LITIGATION_FEE_OTHER = 850;
+
+// The legal team's review banner. It prints on every page of the Debt
+// Resolution PDF and webpage until ELP_LEGAL_APPROVED is set to true, which
+// happens only after the ELP compliance attorney signs off.
+export const ELP_LEGAL_APPROVED = false;
+export const ELP_LEGAL_DRAFT_BANNER =
+  'DRAFT FOR LEGAL REVIEW - NOT FOR CLIENT DISTRIBUTION UNTIL APPROVED';
+
+// Funding Tier phone line shown as the contact in "Next Steps".
+export const FT_PHONE_TEXT = '(833) 716-3863';
+
 export const PROGRAM_CONTENT = {
   'CONSUMER SHIELD': {
     key: 'CONSUMER SHIELD',
@@ -78,24 +92,63 @@ export const PROGRAM_CONTENT = {
     publicName: 'Debt Resolution Program',
     paymentLabel: 'Monthly Program Payment',
     tagline:
-      'An attorney-led debt resolution program where a legal team reviews, disputes and works to resolve your enrolled debts on your behalf.',
+      'An attorney-led legal team reviews, disputes and works to resolve your enrolled debts on your behalf.',
+    // Wording below is the version reviewed by the legal team (Dec 16, 2026).
+    // Change it only with their sign-off.
     howItWorks: [
-      'A legal team reviews each enrolled account for errors, violations and missing documentation.',
-      'Accounts are disputed and challenged, and the legal team works toward resolving each enrolled debt.',
-      'You make one fixed monthly payment for the length of the program.',
-      'If you are sued after enrollment, legal defense is available for an additional fee ($675 if the summons arrives within one year of enrollment; $850 if the account is not enrolled).'
+      'A legal team reviews each enrolled account for possible errors, violations and missing documentation.',
+      'Where appropriate, accounts are disputed and challenged, and creditors and collectors are asked to direct communication to your legal team.',
+      'Your legal team works toward resolving each enrolled debt by auditing the creditor. If mistakes are found, the law firm will dispute the debt.',
+      `If you are sued after enrollment, legal defense services are available for an additional fee of $${ELP_LITIGATION_FEE_ENROLLED} for enrolled debts if the summons is received within the first year of enrollment, or $${ELP_LITIGATION_FEE_OTHER} for non-enrolled debts.`
     ],
+    // Each benefit starts with the phrase that is shown in bold.
     benefits: [
-      'Attorney-led — a legal team works on your behalf',
-      'One fixed monthly payment with no interest',
-      'Program length sized to fit your monthly budget',
-      'Litigation support available if you are sued after enrollment (additional fee: $675 if the summons arrives within one year of enrollment; $850 if the account is not enrolled)',
-      'A clear finish line instead of open-ended minimum payments'
+      'Attorney-led: a legal team works on your behalf',
+      'One fixed monthly payment with no interest charged on program payments',
+      'Payment designed around your budget',
+      'A clear finish line instead of open-ended minimum payments',
+      'Legal defense support if you are sued after enrollment (additional fee applies, see Fees below)'
+    ],
+    benefitBold: [
+      'Attorney-led:',
+      'One fixed monthly payment',
+      'Payment designed around your budget',
+      'A clear finish line',
+      'Legal defense support'
     ],
     debtOutcome:
-      'The program fee covers attorney-led dispute and resolution work. Accounts that are verified as valid may still be owed.',
+      'Accounts that are verified as valid may still be owed. Results are not guaranteed.',
     disclosure:
-      'This is general program education, not legal advice. Legal outcomes, dispute results, creditor and collector responses, credit impact, fees and timelines vary by client situation.'
+      'This is general program education, not legal advice. Legal outcomes, dispute results, creditor and collector responses, credit impact, fees and timelines vary by client situation.',
+    // Debt Resolution only: the "Fees And Costs" box. {mp} and {term} and
+    // {total} are filled in from the prospect's own numbers.
+    fees: [
+      { lead: 'Program payment:', text: '{mp} per month for an estimated {term} months (estimated total {total}).' },
+      {
+        lead: 'Litigation defense (only if you are sued after enrollment):',
+        text: `$${ELP_LITIGATION_FEE_ENROLLED} for enrolled debts if the summons is received within the first year of enrollment; $${ELP_LITIGATION_FEE_OTHER} for non-enrolled debts.`
+      }
+    ],
+    nextSteps:
+      'Review this estimate with your enrollment specialist and ask any questions before you decide. Contact:',
+    // Debt Resolution only: the disclosure list shown at the end of the page
+    // and the PDF (replaces REQUIRED_DISCLOSURES for this program).
+    disclosures: [
+      'All figures are estimates based on the information you provided and the assumptions noted. Fees, timelines and results vary by account and by individual situation, and are not guaranteed.',
+      'Accounts that are verified as valid may still be owed.',
+      'This is not a loan and not a government program.',
+      'Creditors and collectors may continue to contact you, and may pursue collection or sue you, including while you are enrolled.',
+      'Interest, late fees and other charges may continue to accrue on accounts until they are resolved.',
+      'Clients who make payments to both the law firm and their creditors may be able to request an account adjustment to help lower their payments. Adjustments are not guaranteed.',
+      'The sample letters are examples only and do not predict the outcome of any account.',
+      'This is general program education, not legal, tax or financial advice.'
+    ],
+    // Debt Resolution only: "What Happens If Nothing Changes" wording.
+    nothingChanges: {
+      heading: 'What Happens If Nothing Changes',
+      intro:
+        'Credit card and loan interest compounds: you are charged interest on top of interest. Minimum payments keep you paying for years, and much of each payment goes to interest instead of your balance.'
+    }
   }
 };
 
@@ -137,6 +190,16 @@ export const REQUIRED_DISCLOSURES = [
 export const MINIMUM_PAYMENT_NOTE =
   "Most credit cards set the minimum payment at about 1% of the balance plus that month's interest, with a floor of $25 to $40. As the balance drops, the required minimum drops with it, which is why minimum-only payoff takes many years. Installment loans are not calculated this way.";
 
+// Debt Resolution lead sentence. Only says "goes from X to Y" when the program
+// payment really is lower than the current payment.
+export function legacyLeadLine(currentPayment, programPayment, money) {
+  const cur = Number(currentPayment) || 0;
+  const prog = Number(programPayment) || 0;
+  return cur > prog && prog > 0
+    ? `Your estimated monthly payment goes from ${money(cur)} to ${money(prog)}, with a clear finish line.`
+    : `Your estimated monthly program payment is ${money(prog)}, with a clear finish line.`;
+}
+
 export function programContentFor(key) {
   return Object.prototype.hasOwnProperty.call(PROGRAM_CONTENT, key)
     ? PROGRAM_CONTENT[key]
@@ -151,6 +214,10 @@ if (typeof window !== 'undefined') {
     CREDIT_RUNWAY_COPY,
     REQUIRED_DISCLOSURES,
     MINIMUM_PAYMENT_NOTE,
-    programContentFor
+    programContentFor,
+    legacyLeadLine,
+    ELP_LEGAL_APPROVED,
+    ELP_LEGAL_DRAFT_BANNER,
+    FT_PHONE_TEXT
   };
 }
