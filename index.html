@@ -703,22 +703,7 @@ body{top:0!important;}
         <button type="button" onclick="toggleSupportFab(false)" style="border:none;background:rgba(255,255,255,.12);color:#fff;width:28px;height:28px;border-radius:999px;cursor:pointer;font-size:16px;">×</button>
       </div>
       <div id="clockBox"></div>
-   <div style="padding:10px 0 2px;">
-        <a href="/legacy-support.html" target="_blank" rel="noopener"
-           style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#0b1f47;border:1.5px solid #c9a84c;text-decoration:none;cursor:pointer;transition:background .15s;"
-           onmouseover="this.style.background='#0f2a5e'" onmouseout="this.style.background='#0b1f47'">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:34px;height:34px;border-radius:8px;background:rgba(15,157,138,0.08);border:1px solid rgba(15,157,138,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f9d8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <div>
-              <div style="font-size:12px;font-weight:900;color:#fff;letter-spacing:.01em;line-height:1.2;">Elite Legal Practice (ELP)</div>
-              <div style="font-size:10px;color:#0b7d6e;font-weight:900;margin-top:2px;letter-spacing:.04em;text-transform:uppercase;">Affiliate Support &#8599;</div>
-            </div>
-          </div>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0f9d8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
-      </div>
+
     </div>
   </div>
   <button id="supportFabBtn" class="support-fab-btn" type="button" onclick="toggleSupportFab()"><img src="https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69e53a2e50b9a3263a22de91.png" alt="Support"/> Get Support</button>
@@ -1670,6 +1655,7 @@ const SUPP_HOURS=[
       {group:'affiliate',label:'Affiliate Support (Agents)',tel:'725-218-2796',who:'person',
         hoursText:'8AM - 4:30PM PST · lunch 12 - 12:30PM'},
       {group:'affiliate',label:'Affiliate Support Manager (Backup)',tel:'725-347-2897',who:'person',hoursText:'If the main line is unavailable'},
+      {group:'affiliate',label:'ELP Affiliate Support Page',url:'/legacy-support.html',type:'page'},
       {group:'affiliate',label:'Teams Chat',url:'https://teams.microsoft.com/l/channel/19%3ASE93Yw0ZMFs_-Zv1fzl6403VvLuRhi62NmZUQTN6rlE1%40thread.tacv2/Funding%20Tier%20x%20LCS?groupId=32e20068-54b0-47cb-93ee-475fa78602e3&tenantId=407986d0-5c0a-4322-bea0-be5783fe1d6e',type:'teams'}
     ]
   },
@@ -2734,6 +2720,8 @@ function clockStatus(c){
   // Weekend / off day — "Closed Today"
   return{cls:'clk-closed',dot:'🔴',txt:'Closed Today',now:fmtTime(c.tz)};
 }
+window.SUPP_OPEN=window.SUPP_OPEN||{};
+function toggleSupp(k){SUPP_OPEN[k]=!SUPP_OPEN[k];renderClocks();}
 function renderClocks(){
   const ttz=tzLabel();
   const t=new Intl.DateTimeFormat('en-US',{timeZone:dispTZ,weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date());
@@ -2757,7 +2745,7 @@ function renderClocks(){
   const lineHtml=(c,ln)=>{
     const hrs=ln.hoursText||(ln.sched?fmtWindows(ln.sched,ln.tz||c.tz,true):'');
     const num=ln.tel?`<a href="tel:+1${ln.tel.replace(/\D/g,'')}" style="font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">&#128222; ${ln.tel}${ln.ext?' · '+ln.ext:''}</a>`
-      :ln.url?`<a href="${ln.url}" target="_blank" rel="noopener" style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">${ln.type==='slack'?'#':'&#128279;'} Open Chat</a>`:'';
+      :ln.url?`<a href="${ln.url}" target="_blank" rel="noopener" style="font-size:11px;font-weight:700;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:3px 9px;text-decoration:none;white-space:nowrap;">${ln.type==='slack'?'#':'&#128279;'} ${ln.type==='page'?'Open Page':'Open Chat'}</a>`:'';
     return `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.08);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="min-width:0;flex:1 1 200px;"><div style="font-size:11.5px;font-weight:800;color:#fff;">${ln.label}</div>${hrs?`<div class="supp-time" style="color:rgba(255,255,255,.72);white-space:normal;">${hrs}</div>`:''}</div>
@@ -2777,12 +2765,13 @@ function renderClocks(){
     const statusBadge=s.txt==='Closed Today'||s.txt==='Closed'
       ?`<span class="ttp ttp-left"><span class="closed-x">✕</span><span class="ttp-body">Closed. ${scheduleTip}</span></span>`
       :`<span class="pill ${s.cls}" style="font-size:10px;padding:3px 8px;white-space:nowrap;">${s.txt}</span>`;
+    const isOpen=!!SUPP_OPEN[c.key];
     return `<div style="padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.1);background:#0f2a5e;color:#fff;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div role="button" tabindex="0" aria-expanded="${isOpen}" onclick="toggleSupp('${c.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleSupp('${c.key}')}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
         <div class="supp-prov">${logoHtml}<div><div style="font-size:13px;font-weight:900;color:#fff;">${c.label}</div><div class="supp-time" style="color:rgba(255,255,255,.8);white-space:normal;">${c.winLabel||'Support hours'}: ${fmtHoursInDisplayTZ(c)}</div></div></div>
-        ${statusBadge}
+        <div style="display:flex;align-items:center;gap:10px;">${statusBadge}<span style="font-size:14px;color:rgba(255,255,255,.8);transition:transform .2s;display:inline-block;transform:rotate(${isOpen?180:0}deg);">&#9660;</span></div>
       </div>
-      ${GROUPS.map(g=>{const ls=c.lines.filter(ln=>(ln.group||'affiliate')===g.key);return ls.length?`<div class="supp-grp ${g.cls}"><div class="supp-grp-hd">${g.title} <small>${g.sub}</small></div>${ls.map(ln=>lineHtml(c,ln)).join('')}</div>`:'';}).join('')}
+      ${isOpen?GROUPS.map(g=>{const ls=c.lines.filter(ln=>(ln.group||'affiliate')===g.key);return ls.length?`<div class="supp-grp ${g.cls}"><div class="supp-grp-hd">${g.title} <small>${g.sub}</small></div>${ls.map(ln=>lineHtml(c,ln)).join('')}</div>`:'';}).join(''):''}
     </div>`;
   }).join('');
   box.innerHTML=`<div style="background:#0f2a5e;border-radius:0 0 12px 12px;overflow:hidden;">
