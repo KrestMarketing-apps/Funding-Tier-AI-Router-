@@ -3972,7 +3972,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
       doc.addPage();y=20;
       ensure(8+4.4+imgH+capLines.length*3.8+8);
       doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(...NAVY);
-      doc.text('Examples Of Letters Your Legal Team May Send',margin,y+4);y+=8;
+      doc.text('Examples Of Letters Your Legal Team May Send Or Receive',margin,y+4);y+=8;
       doc.setFont(undefined,'normal');doc.setFontSize(8.4);doc.setTextColor(...GRAY);
       const intro=doc.splitTextToSize('Letters of representation, contact violation notices, dispute responses and dismissals are common examples.',contentW);
       doc.text(intro,margin,y);y+=intro.length*3.8+2;

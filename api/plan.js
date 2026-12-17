@@ -165,7 +165,7 @@ export default async function handler(req, res) {
       program && program.key === 'LEGACY'
         ? `
     <section class="section letter-examples">
-      <h2>Examples Of Letters Your Legal Team May Send</h2>
+      <h2>Examples Of Letters Your Legal Team May Send Or Receive</h2>
       <p class="lead">Letters of representation, contact violation notices, dispute responses and dismissals are common examples.</p>
       <figure class="letters-figure">
         <img src="/elp-letter-examples.png" width="1181" height="540" alt="Four sample letters: a letter of representation, a contact violation notice, a legal dispute of debt response and an order of dismissal" loading="lazy">
