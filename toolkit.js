@@ -27,6 +27,18 @@
 (function () {
   "use strict";
 
+  // House rule, on every page this script loads into (framed in the CRM or not):
+  // an adjustable number field always shows its up/down arrows, not only on hover.
+  // !important because one older page switched them off on purpose.
+  if (!document.getElementById("ft-number-arrows")) {
+    var arrows = document.createElement("style");
+    arrows.id = "ft-number-arrows";
+    arrows.textContent =
+      'input[type="number"]{-moz-appearance:number-input!important;appearance:auto!important}' +
+      'input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:inner-spin-button!important;opacity:1!important;cursor:pointer}';
+    (document.head || document.documentElement).appendChild(arrows);
+  }
+
   // Framed inside GoHighLevel — the CRM's own chrome is the navigation there.
   if (window.self !== window.top) return;
   if (document.getElementById("ft-toolkit")) return; // already mounted
