@@ -187,6 +187,37 @@ table.t td.m{font-family:'Inconsolata',monospace;color:var(--g);font-weight:700;
 <p class="note">The agent credited on this line is the owner, so no rep commission is generated; on a rep-credited deal the chain continues from step 6 above. Client names stay off this page; deals are identified by Contact ID.</p>
 </div></div>
 
+<div class="card"><div class="card-hd hd-lg"><div class="card-hd-l"><div><div class="name">Perpetual Deals — The Pay Changes By Payment Number</div><div class="sub">A deal that keeps paying is not one number. What the backend owes us depends on which payment this is, so every deal carries a payment counter</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Backend</th><th>Payments</th><th>What the backend pays Funding Tier</th><th>Accounting watch point</th></tr></thead><tbody>
+<tr><td>Shield Services (perpetual)</td><td>1 to 4</td><td>100% of the client payment less the $40 monthly admin fee</td><td>Highest payments of the deal. Do not treat as the run rate</td></tr>
+<tr><td>Shield Services (perpetual)</td><td>5 and after</td><td>35% of the same amount (Shield keeps 65%)</td><td>Payment 5 drops by about two thirds. This is the contract, not a short pay</td></tr>
+<tr><td>Shield Services (file buyout)</td><td>After payment 1 clears</td><td>One advance: (payment less $40) x 65% x 6, or x 100% x 6 at $20,000 or more of debt. Nothing further on that file</td><td>Elected file by file. A buyout file that also shows monthly lines is an exception</td></tr>
+<tr><td>ELP / Legacy Capital</td><td>1 and 2</td><td>Client payment passes through, less the draft fee. Maintenance fee not yet taken out</td><td>Early payments look larger than later ones</td></tr>
+<tr><td>ELP / Legacy Capital</td><td>3 and after</td><td>Maintenance and draft fees come off; our tier rate (60% on the report line) applies to the service fee that is left</td><td>The report has no payment number column. We count it from the enrolled date and frequency</td></tr>
+<tr><td>Level Debt</td><td>First cleared draft</td><td>8% of enrolled debt, once. Not perpetual</td><td>Clawed back in full if the second payment does not clear</td></tr>
+</tbody></table>
+<p class="note">Rates above are the contract terms already on the Backend Payout Timing page and in the Funding Tier engine. The ELP line in the worked example matches the payment 3 and after formula, which suggests it is payment 3 or later; the report does not say, so that is confirmed from the enrolled date.</p>
+
+<table class="t" style="margin-top:18px"><thead><tr><th>Illustration only: Shield perpetual deal, $300 client payment</th><th>Payment 1 to 4</th><th>Payment 5 and after</th></tr></thead><tbody>
+<tr><td>Client payment</td><td class="m">$300.00</td><td class="m">$300.00</td></tr>
+<tr><td>Less $40 admin fee</td><td class="m">&minus; $40.00</td><td class="m">&minus; $40.00</td></tr>
+<tr><td>Funding Tier share</td><td class="m">100%</td><td class="m">35%</td></tr>
+<tr><td>Expected from Shield each month</td><td class="m">$260.00</td><td class="m">$91.00</td></tr>
+<tr><td>Four payments, then monthly after</td><td class="m">$1,040.00 total</td><td class="m">$91.00 a month</td></tr>
+</tbody></table>
+<p class="note">The $300 is a round number chosen to show the shape. It is not a real deal. Real programs vary by debt size and plan.</p>
+
+<div class="gate" style="margin-top:18px">
+<div><b>1. Every deal has a payment counter</b>Payment number is worked out from the enrolled date, frequency and cleared payments, and shown on each line of the reconciliation.</div>
+<div><b>2. Expected amount follows the counter</b>The expected payout for a line is calculated for that payment number, so the step down at payment 5 or payment 3 is expected, not flagged.</div>
+<div><b>3. Step changes are labeled</b>When a deal crosses a step, the line says so: "payment 5, Shield share drops to 35%." Accounting sees why the amount changed.</div>
+<div><b>4. Real differences still get an owner</b>If the reported amount does not match the expected amount for that payment number, it is an exception with a name on it, whether it is a short pay, a missed step or a wrong election.</div>
+<div><b>5. Forecast uses the step</b>Expected cash by month adds up each deal at its own payment number, so a month does not look strong because many deals are still in payments 1 to 4.</div>
+<div><b>6. Rep pay does not move with the step</b>Rep commission is set by the closer-pay rules and milestones, not by the monthly backend amount. The step changes what we receive, not what a rep is owed on that deal.</div>
+</div>
+</div></div>
+
 <div class="card"><div class="card-hd hd-cs"><div class="card-hd-l"><div><div class="name">Who Sends Reports</div><div class="sub">Sender, contents and timing by backend</div></div></div></div>
 <div class="card-body">
 <table class="t"><thead><tr><th>Backend</th><th>Sender</th><th>What is attached</th><th>Timing</th><th>Status</th></tr></thead><tbody>
@@ -212,6 +243,7 @@ table.t td.m{font-family:'Inconsolata',monospace;color:var(--g);font-weight:700;
 <table class="t"><thead><tr><th>Capability</th><th>Status</th></tr></thead><tbody>
 <tr><td>Match backend reports (CSV) to deals; flag differences</td><td><span class="pill ok">Built</span> (Agent Ops)</td></tr>
 <tr><td>Closer pay gates, pay dates and clawbacks</td><td><span class="pill ok">Built</span> (Agent Ops)</td></tr>
+<tr><td>Payment counter per deal and expected amount by payment number (step changes)</td><td><span class="pill wn">Planned</span></td></tr>
 <tr><td>Read ELP XLSX distribution reports</td><td><span class="pill wn">Planned</span></td></tr>
 <tr><td>Automatic intake of backend report emails</td><td><span class="pill wn">Planned</span></td></tr>
 <tr><td>Bank statement upload and deposit matching</td><td><span class="pill wn">Planned</span></td></tr>
