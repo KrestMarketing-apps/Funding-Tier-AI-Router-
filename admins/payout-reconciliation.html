@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f9b8e" />
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Funding Tier — How We Reconcile And Authorize Payouts (Admin)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&family=Inconsolata:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --g:#14b8a6;--gd:#0d9488;
+  --bl:#3b82f6;--pu:#a78bfa;
+  --am:#fbbf24;--rd:#f87171;
+  --bg:#0a0f1a;--panel:#0f172a;--panel2:#111f36;
+  --br:rgba(255,255,255,.08);--br2:rgba(255,255,255,.14);
+  --tx:#e2e8f0;--tx2:#94a3b8;--tx3:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;}
+.topbar{position:sticky;top:var(--ft-toolkit-height,0);z-index:80;background:linear-gradient(135deg,#050810 0%,#0b1a2e 50%,#0a2e28 100%);border-bottom:1px solid var(--br2);}
+.topbar-inner{max-width:1200px;margin:0 auto;padding:14px 20px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{height:30px;}
+.brand-title{font-size:16px;font-weight:900;color:#fff;}
+.brand-sub{font-size:10px;color:rgba(255,255,255,.4);margin-top:2px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+.admin-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.35);color:#fca5a5;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;}
+
+main{max-width:1600px;margin:0 auto;padding:28px clamp(16px,3vw,56px) 80px;}
+.page-head{margin-bottom:26px;}
+.page-title{font-family:"Poppins",sans-serif;font-size:27px;font-weight:900;letter-spacing:-.5px;color:#fff;}
+.page-lede{font-size:13.5px;color:var(--tx2);font-weight:500;line-height:1.7;margin-top:8px;max-width:800px;}
+
+.card{background:var(--panel);border:1px solid var(--br);border-radius:16px;overflow:hidden;margin-bottom:22px;box-shadow:0 8px 28px rgba(0,0,0,.32);}
+.card-hd{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:nowrap;overflow-x:auto;border-bottom:1px solid var(--br);background:#ffffff;}
+.card-hd .name{font-size:20px;font-weight:900;color:var(--gd);line-height:1.25;white-space:nowrap;}
+.card-hd .sub{font-size:11px;font-weight:600;margin-top:3px;color:#64748b;white-space:nowrap;}
+.card-hd-l{display:flex;align-items:center;gap:12px;min-width:0;flex-shrink:0;}
+.card-logo{width:42px;height:42px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;padding:6px;flex-shrink:0;overflow:hidden;}
+.card-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.card-logo .fallback{font-size:9px;font-weight:900;color:#0f172a;}
+.hd-ld{border-left:4px solid var(--g);} .hd-ld .name{color:var(--gd);}
+.hd-cs{border-left:4px solid var(--g);} .hd-cs .name{color:var(--gd);}
+.hd-lg{border-left:4px solid var(--g);} .hd-lg .name{color:var(--gd);}
+.card-body{padding:22px;}
+
+.bank-badge{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:11px;background:#f0fdfa;border:1px solid #99f6e4;flex-shrink:0;white-space:nowrap;}
+.bank-badge .ico{width:30px;height:30px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.bank-badge .lbl{font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.5px;}
+.bank-badge .val{font-size:13px;font-weight:900;color:var(--gd);margin-top:1px;}
+
+.flow{display:flex;align-items:stretch;gap:14px;overflow-x:auto;padding:4px 0 8px;margin-top:18px;}
+.flow-step{flex:1;min-width:190px;position:relative;padding:16px 18px;background:linear-gradient(160deg,rgba(20,184,166,.10),rgba(13,148,136,.03) 55%,rgba(15,23,42,.5));border:1px solid rgba(20,184,166,.22);border-radius:12px;}
+.flow-step::after{content:'→';position:absolute;right:-21px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:900;color:var(--tx3);}
+.flow-step:last-child::after{content:'';}
+.flow-lbl{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;color:#ffffff;margin-bottom:8px;}
+.flow-val{font-family:'Inconsolata',monospace;font-size:16px;font-weight:700;color:#fff;line-height:1.35;}
+.flow-note{font-size:11px;color:var(--tx2);margin-top:6px;line-height:1.55;}
+.flow-step.receive{border-color:rgba(20,184,166,.5);background:linear-gradient(160deg,rgba(20,184,166,.18),rgba(13,148,136,.08) 55%,rgba(15,23,42,.5));}
+.flow-step.receive .flow-val{color:var(--g);}
+.flow-step.agent{border-color:rgba(20,184,166,.4);background:linear-gradient(160deg,rgba(13,148,136,.22),rgba(20,184,166,.06) 55%,rgba(15,23,42,.5));}
+.flow-step.agent .flow-val{color:var(--g);}
+
+.buffer-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:12.5px;}
+.buffer-table th{padding:10px 14px;background:var(--panel2);color:var(--tx2);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;text-align:left;border-bottom:1px solid var(--br2);}
+.buffer-table td{padding:12px 14px;border-bottom:1px solid var(--br);color:var(--tx);font-family:'Inconsolata',monospace;}
+.buf-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(20,184,166,.14);color:var(--g);border:1px solid rgba(20,184,166,.3);font-family:'DM Sans',sans-serif;}
+
+.acc{margin-top:14px;border:1px solid var(--br2);border-radius:11px;overflow:hidden;background:var(--panel2);}
+.acc summary{list-style:none;cursor:pointer;padding:12px 16px;font-size:12px;font-weight:800;color:var(--tx2);display:flex;align-items:center;justify-content:space-between;gap:12px;user-select:none;}
+.acc summary::-webkit-details-marker{display:none;}
+.acc summary .ic{color:var(--am);}
+.acc summary::after{content:'⌄';font-size:15px;color:var(--tx3);transition:transform .15s;}
+.acc[open] summary::after{transform:rotate(180deg);}
+.acc-body{padding:0 16px 16px;}
+
+.quote{padding:11px 13px;border-radius:9px;background:rgba(255,255,255,.03);border-left:2.5px solid var(--g);font-size:12px;color:var(--tx2);font-style:italic;line-height:1.7;margin-bottom:10px;}
+.quote:last-child{margin-bottom:0;}
+.quote .src{display:block;margin-top:6px;font-size:9.5px;font-style:normal;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;}
+.warn{padding:11px 13px;border-radius:9px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);font-size:12px;color:#fde68a;font-weight:550;line-height:1.65;margin-bottom:10px;}
+.warn:last-child{margin-bottom:0;}
+.warn.risk{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.22);color:#fecaca;}
+
+.disb-scroll{overflow-x:auto;margin-top:6px;border-radius:10px;border:1px solid var(--br2);}
+table.disb{width:100%;border-collapse:collapse;font-size:11.5px;min-width:620px;font-family:'Inconsolata',monospace;}
+table.disb th{padding:9px 12px;background:var(--panel);color:var(--tx3);font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;text-align:left;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+table.disb td{padding:9px 12px;border-bottom:1px solid var(--br);white-space:nowrap;color:var(--tx2);}
+table.disb tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+table.disb .holiday{color:var(--rd);font-weight:800;}
+table.disb .double td{background:rgba(20,184,166,.06)!important;}
+
+.source-note{margin-top:24px;padding:16px 18px;background:var(--panel2);border:1px solid var(--br2);border-radius:12px;color:var(--tx2);font-size:11px;line-height:1.8;}
+.source-note strong{color:#fff;}
+
+.example-box{margin-top:18px;padding:16px 18px;border-radius:13px;background:linear-gradient(135deg,rgba(20,184,166,.09),rgba(13,148,136,.02) 60%,rgba(15,23,42,.4));border:1px solid rgba(20,184,166,.24);}
+.example-title{font-size:11.5px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.example-sub{font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:14px;line-height:1.5;}
+.example-flow{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:2px 0 4px;}
+.ex-step{flex:0 0 auto;min-width:128px;padding:11px 14px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid var(--br2);text-align:center;}
+.ex-step.highlight{border-color:rgba(20,184,166,.5);background:rgba(20,184,166,.12);}
+.ex-step.agent{border-color:rgba(20,184,166,.6);background:rgba(20,184,166,.18);}
+.ex-date{font-family:'Inconsolata',monospace;font-size:15px;font-weight:700;color:var(--g);}
+.ex-lbl{font-size:10px;color:var(--tx2);font-weight:700;margin-top:4px;line-height:1.4;}
+.ex-arrow{flex:0 0 auto;font-size:16px;font-weight:900;color:var(--tx3);}
+.example-scenario-label{font-size:10px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.4px;margin:14px 0 8px;}
+.example-scenario-label:first-child{margin-top:0;}
+
+.chain{display:flex;flex-wrap:wrap;gap:10px;padding:2px 0 6px;align-items:stretch;}
+.link{flex:1 1 130px;min-width:130px;padding:13px 14px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid var(--br2);}
+.link.key{border-color:rgba(20,184,166,.6);background:rgba(20,184,166,.14);}
+.link .n{font-family:'Inconsolata',monospace;font-size:12px;color:var(--g);font-weight:700;}
+.link .t{font-size:13px;font-weight:900;color:#fff;margin:4px 0;line-height:1.3;}
+.link .d{font-size:11px;color:var(--tx2);font-weight:600;line-height:1.5;}
+.arr{display:none;align-self:center;color:var(--tx3);font-weight:900;}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.t th{text-align:left;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--tx3);padding:8px 10px;border-bottom:1px solid var(--br2);}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--br);color:var(--tx);font-weight:600;vertical-align:top;line-height:1.5;}
+table.t td.m{font-family:'Inconsolata',monospace;color:var(--g);font-weight:700;white-space:nowrap;}
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;}
+.gate div{padding:12px 14px;border-radius:11px;background:rgba(15,23,42,.55);border:1px solid var(--br2);font-size:12.5px;line-height:1.55;color:var(--tx2);font-weight:600;}
+.gate b{color:#fff;display:block;margin-bottom:3px;font-size:13px;}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:900;margin-right:4px;}
+.ok{background:rgba(20,184,166,.18);color:#5eead4;} .wn{background:rgba(251,191,36,.16);color:#fcd34d;} .bd{background:rgba(248,113,113,.16);color:#fca5a5;}
+.note{font-size:11.5px;color:var(--tx3);font-weight:600;line-height:1.6;margin-top:10px;}
+</style>
+<script>
+  window.FT_TOOL = {
+    eyebrow: "ADMIN \u00B7 ACCOUNTING REFERENCE",
+    title: "How We Reconcile And Authorize Payouts",
+    subtitle: "From a won deal to a paid rep: what each backend reports, what the bank shows, and the gates a contractor payout must pass. Worked example uses a real ELP distribution line with the client name removed.",
+    badge: { text: "ADMIN ONLY" }
+  };
+</script>
+</head>
+<body>
+<main>
+
+<div class="card"><div class="card-hd hd-ld"><div class="card-hd-l"><div><div class="name">The Payout Chain</div><div class="sub">Seven steps from a won deal to a booked, paid rep</div></div></div></div>
+<div class="card-body">
+<div class="chain">
+ <div class="link"><div class="n">1</div><div class="t">Deal won</div><div class="d">Rep records the enrollment in app.krestmarketing.com. This is a claim, not money.</div></div><div class="arr">&rarr;</div>
+ <div class="link"><div class="n">2</div><div class="t">First payment clears</div><div class="d">Client's first program payment clears at the backend.</div></div><div class="arr">&rarr;</div>
+ <div class="link"><div class="n">3</div><div class="t">Backend report</div><div class="d">Backend emails its distribution or payout report listing the deals and amounts due.</div></div><div class="arr">&rarr;</div>
+ <div class="link"><div class="n">4</div><div class="t">Bank deposit</div><div class="d">Backend pays Funding Tier by ACH or wire. Lands days after the report.</div></div><div class="arr">&rarr;</div>
+ <div class="link key"><div class="n">5</div><div class="t">Reconcile</div><div class="d">Expected vs. reported vs. deposited, deal by deal. Differences get a name and an owner.</div></div><div class="arr">&rarr;</div>
+ <div class="link key"><div class="n">6</div><div class="t">Authorize rep pay</div><div class="d">Rep is owed only when every gate below passes. Every row shows a one-line reason.</div></div><div class="arr">&rarr;</div>
+ <div class="link"><div class="n">7</div><div class="t">Pay and book</div><div class="d">Payment recorded against the deals it covers; accounting books revenue and contractor cost.</div></div>
+</div></div></div>
+
+<div class="card"><div class="card-hd hd-cs"><div class="card-hd-l"><div><div class="name">The Three-Way Match</div><div class="sub">What accounting checks on every deal</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Source</th><th>Question it answers</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td>Expected</td><td>What should the backend pay on this deal?</td><td>Backend contract rules and the deal's payment (Level 8% of enrolled debt; Shield payment less $40, then the split; ELP residual formula)</td></tr>
+<tr><td>Reported</td><td>What does the backend say it paid?</td><td>Backend distribution or payout report, matched to the deal by file or contact ID</td></tr>
+<tr><td>Deposited</td><td>What actually reached our bank, and when?</td><td>Bank statement deposit, tied to the report that explains it</td></tr>
+<tr><td>Owed to rep</td><td>What does the contractor earn, and is it authorized?</td><td>Closer-pay rules (gates below), only after the backend has paid us</td></tr>
+</tbody></table>
+<p class="note">A deal is clean when all four agree. Anything else is an exception with a name on it.</p>
+</div></div>
+
+<div class="card"><div class="card-hd hd-lg"><div class="card-hd-l"><div><div class="name">Authorization Gates For Contractor Pay</div><div class="sub">A rep payout is released only when all of these hold</div></div></div></div>
+<div class="card-body"><div class="gate">
+<div><b>1. Client paid and backend paid us</b>The client's first program payment has cleared AND the backend has paid Funding Tier on that file. Until then the deal shows a projected pay date, never a promise.</div>
+<div><b>2. Split-pay files are held</b>On a split or bi-weekly plan, one program payment is two drafts and counts only when both clear. If the plan type can't be established, the deal is held, not guessed.</div>
+<div><b>3. Buffer after we are paid</b>Rep pay dates follow the backend timing page. If the backend pays us late, the rep is paid on the next pay day at least 5 days after the money landed, never before we have it.</div>
+<div><b>4. Chargeback exposure</b>Level Debt: clawed back in full if the second payment doesn't clear. Shield and ELP: free of chargeback once the first program payment clears.</div>
+<div><b>5. Disputes override everything</b>If a client formally disputes or charges back any payment, commission already paid on that file is clawed back and nothing more is owed.</div>
+<div><b>6. Departing contractors</b>For cause: nothing unpaid at separation is paid. Performance: still paid the first payout on each deal closed; later installments are not.</div>
+</div></div></div>
+
+<div class="card"><div class="card-hd hd-lg"><div class="card-hd-l"><div><div class="name">Worked Example — ELP Distribution Report</div><div class="sub">One real line, client name removed. Report dated Nov 16, 2026, covering payments cleared Nov 2 to Nov 6</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Step</th><th>What the record shows</th><th>Result</th></tr></thead><tbody>
+<tr><td>Client payment</td><td>Total payment on the line</td><td class="m">$556.45</td></tr>
+<tr><td>Less fees</td><td>$80 and $4 taken before the service fee</td><td class="m">&minus; $84.00</td></tr>
+<tr><td>Service fee (reported)</td><td>Amount the 60% applies to</td><td class="m">$472.45</td></tr>
+<tr><td>Expected payout</td><td>60% of $472.45</td><td class="m">$283.47</td></tr>
+<tr><td>Amount due (reported)</td><td>Matches expected, so the line reconciles</td><td class="m"><span class="pill ok">Matched</span> $283.47</td></tr>
+<tr><td>Cleared / report dates</td><td>Cleared Nov 4; report and statement date Nov 16</td><td class="m">12 days</td></tr>
+<tr><td>Bank deposit</td><td>ACH expected about 2 days after the statement date (about Nov 18) on the schedule; confirm against the bank statement</td><td class="m"><span class="pill wn">Confirm</span></td></tr>
+<tr><td>Rep authorization</td><td>Paid the 20th of the following month, after backend payment is confirmed (Dec 20 for this line)</td><td class="m"><span class="pill ok">Gated</span></td></tr>
+</tbody></table>
+<p class="note">The agent credited on this line is the owner, so no rep commission is generated; on a rep-credited deal the chain continues from step 6 above. Client names stay off this page; deals are identified by Contact ID.</p>
+</div></div>
+
+<div class="card"><div class="card-hd hd-cs"><div class="card-hd-l"><div><div class="name">Who Sends Reports</div><div class="sub">Sender, contents and timing by backend</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Backend</th><th>Sender</th><th>What is attached</th><th>Timing</th><th>Status</th></tr></thead><tbody>
+<tr><td>ELP / Legacy Capital Services</td><td>distro@legacycapitalservices.com, to success@fundingtier.com and others</td><td>Distribution report as PDF and XLSX: contact ID, cleared date, amount due, service fee, frequency, program length</td><td>Weekly cleared window; statement about 10 days later; ACH about 2 days after</td><td><span class="pill ok">Confirmed</span></td></tr>
+<tr><td>Shield Services</td><td>To confirm with Shield accounting</td><td>Payout breakdown per lump sum, if available</td><td>One ACH by the 15th of the following month</td><td><span class="pill wn">To confirm</span></td></tr>
+<tr><td>Level Debt</td><td>To confirm with Level Debt</td><td>To confirm</td><td>About the 25th, or the 10th of the following month</td><td><span class="pill wn">To confirm</span></td></tr>
+</tbody></table>
+</div></div>
+
+<div class="card"><div class="card-hd hd-ld"><div class="card-hd-l"><div><div class="name">Exceptions Accounting Works</div><div class="sub">Each has an owner and a reason shown on the row</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Exception</th><th>Meaning</th><th>Effect on rep pay</th></tr></thead><tbody>
+<tr><td><span class="pill wn">Amount differs</span></td><td>Matched deal, but enrolled debt or payout differs from expected</td><td>Held until explained</td></tr>
+<tr><td><span class="pill wn">Status differs</span></td><td>Backend cancelled or refunded a file still showing as won</td><td>Held; clawback if already paid</td></tr>
+<tr><td><span class="pill bd">Not at backend</span></td><td>A rep is credited with a deal the backend has no record of</td><td>Not payable</td></tr>
+<tr><td><span class="pill bd">Nobody credited</span></td><td>Backend paid on a file no rep is credited with</td><td>Review who closed it</td></tr>
+<tr><td><span class="pill wn">Late deposit</span></td><td>Backend report says paid but no matching bank deposit yet</td><td>Held until the money lands</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="card"><div class="card-hd hd-lg"><div class="card-hd-l"><div><div class="name">What Runs Today And What Is Planned</div><div class="sub">So the claims on this page stay accurate</div></div></div></div>
+<div class="card-body">
+<table class="t"><thead><tr><th>Capability</th><th>Status</th></tr></thead><tbody>
+<tr><td>Match backend reports (CSV) to deals; flag differences</td><td><span class="pill ok">Built</span> (Agent Ops)</td></tr>
+<tr><td>Closer pay gates, pay dates and clawbacks</td><td><span class="pill ok">Built</span> (Agent Ops)</td></tr>
+<tr><td>Read ELP XLSX distribution reports</td><td><span class="pill wn">Planned</span></td></tr>
+<tr><td>Automatic intake of backend report emails</td><td><span class="pill wn">Planned</span></td></tr>
+<tr><td>Bank statement upload and deposit matching</td><td><span class="pill wn">Planned</span></td></tr>
+</tbody></table>
+</div></div>
+
+</main>
+<script src="https://ai.fundingtier.com/toolkit.js" defer></script>
+</body>
+</html>
