@@ -194,10 +194,10 @@ table.t td.m{font-family:'Inconsolata',monospace;color:var(--g);font-weight:700;
 <tr><td>Shield Services (perpetual)</td><td>5 and after</td><td>35% of the same amount (Shield keeps 65%)</td><td>Payment 5 drops by about two thirds. This is the contract, not a short pay</td></tr>
 <tr><td>Shield Services (file buyout)</td><td>After payment 1 clears</td><td>One advance: (payment less $40) x 65% x 6, or x 100% x 6 at $20,000 or more of debt. Nothing further on that file</td><td>Elected file by file. A buyout file that also shows monthly lines is an exception</td></tr>
 <tr><td>ELP / Legacy Capital</td><td>1 and 2</td><td>Client payment passes through, less the draft fee. Maintenance fee not yet taken out</td><td>Early payments look larger than later ones</td></tr>
-<tr><td>ELP / Legacy Capital</td><td>3 and after</td><td>Maintenance and draft fees come off; our tier rate (60% on the report line) applies to the service fee that is left</td><td>The report has no payment number column. We count it from the enrolled date and frequency</td></tr>
+<tr><td>ELP / Legacy Capital</td><td>3 and after</td><td>Maintenance and draft fees come off; our tier rate (60% on the report line) applies to the service fee that is left</td><td>The report has no payment number column. We count cleared payments from the first payment date, not the enrollment date</td></tr>
 <tr><td>Level Debt</td><td>First cleared draft</td><td>8% of enrolled debt, once. Not perpetual</td><td>Clawed back in full if the second payment does not clear</td></tr>
 </tbody></table>
-<p class="note">Rates above are the contract terms already on the Backend Payout Timing page and in the Funding Tier engine. The ELP line in the worked example matches the payment 3 and after formula, which suggests it is payment 3 or later; the report does not say, so that is confirmed from the enrolled date.</p>
+<p class="note">Rates above are the contract terms already on the Backend Payout Timing page and in the Funding Tier engine. The ELP line in the worked example matches the payment 3 and after formula, which suggests it is payment 3 or later; the report does not say, so that is confirmed by counting cleared payments from the first payment date.</p>
 
 <table class="t" style="margin-top:18px"><thead><tr><th>Illustration only: Shield perpetual deal, $300 client payment</th><th>Payment 1 to 4</th><th>Payment 5 and after</th></tr></thead><tbody>
 <tr><td>Client payment</td><td class="m">$300.00</td><td class="m">$300.00</td></tr>
@@ -209,7 +209,8 @@ table.t td.m{font-family:'Inconsolata',monospace;color:var(--g);font-weight:700;
 <p class="note">The $300 is a round number chosen to show the shape. It is not a real deal. Real programs vary by debt size and plan.</p>
 
 <div class="gate" style="margin-top:18px">
-<div><b>1. Every deal has a payment counter</b>Payment number is worked out from the enrolled date, frequency and cleared payments, and shown on each line of the reconciliation.</div>
+<div><b>1. Every deal has a payment counter</b>Each deal records its first payment date: the day the client's first program payment actually cleared. Enrollment date is not used, because clients do not always pay on the date they enroll. Payment number is counted from that first cleared payment, then by each cleared payment after it, and shown on each line of the reconciliation.</div>
+<div><b>First payment date drives the dates too</b>The first payment date also sets the Level Debt payout window (1st to 15th or 16th to month end), the ELP cleared cohort, and the rep pay date. A client who enrolls on the 10th and first pays on the 20th is in the later window.</div>
 <div><b>2. Expected amount follows the counter</b>The expected payout for a line is calculated for that payment number, so the step down at payment 5 or payment 3 is expected, not flagged.</div>
 <div><b>3. Step changes are labeled</b>When a deal crosses a step, the line says so: "payment 5, Shield share drops to 35%." Accounting sees why the amount changed.</div>
 <div><b>4. Real differences still get an owner</b>If the reported amount does not match the expected amount for that payment number, it is an exception with a name on it, whether it is a short pay, a missed step or a wrong election.</div>
