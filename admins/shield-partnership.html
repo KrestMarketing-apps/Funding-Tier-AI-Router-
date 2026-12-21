@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f9b8e" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Funding Tier — Shield Partnership (Admin)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inconsolata:wght@600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --g:#14b8a6;--gd:#0d9488;--gl:#5eead4;
+  --bl:#3b82f6;--pu:#a78bfa;--am:#fbbf24;--rd:#f87171;--gn:#4ade80;
+  --bg:#0a0f1a;--panel:#0f172a;--panel2:#111f36;
+  --br:rgba(255,255,255,.08);--br2:rgba(255,255,255,.14);
+  --tx:#e2e8f0;--tx2:#94a3b8;--tx3:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.55;}
+a{color:var(--gl)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Sub navigation */
+.subnav{position:sticky;top:var(--ft-toolkit-height,0);z-index:70;background:rgba(10,15,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--br2)}
+.subnav-in{max-width:1280px;margin:0 auto;padding:10px clamp(16px,3vw,40px);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.tab{appearance:none;border:1px solid transparent;background:transparent;color:var(--tx2);font:700 13px "DM Sans",sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background .15s,color .15s}
+.tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.tab[aria-current="page"]{background:linear-gradient(135deg,var(--gd),var(--g));color:#04201c}
+.tab.int{color:#fcd34d}
+.tab.int[aria-current="page"]{background:linear-gradient(135deg,#b45309,var(--am));color:#1c1100}
+.sep{width:1px;height:22px;background:var(--br2);margin:0 6px}
+body.share .int,body.share .sep.int-sep{display:none!important}
+.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font:700 12px "DM Sans",sans-serif;color:var(--tx2);padding:6px 12px;border:1px solid var(--br2);border-radius:999px;background:rgba(255,255,255,.03)}
+.switch input{position:absolute;opacity:0;pointer-events:none}
+.switch .trk{width:34px;height:19px;border-radius:99px;background:#334155;position:relative;transition:background .2s}
+.switch .trk::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked + .trk{background:var(--g)}
+.switch input:checked + .trk::after{transform:translateX(15px)}
+.switch input:focus-visible + .trk{outline:2px solid var(--gl);outline-offset:2px}
+
+main{max-width:1280px;margin:0 auto;padding:26px clamp(16px,3vw,40px) 90px}
+.view{display:none;animation:rise .35s ease both}.view.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.banner{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:12px;font-size:13px;margin-bottom:22px;border:1px solid}
+.banner.draft{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.3);color:#fde68a}
+.banner.priv{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.35);color:#fecaca}
+.banner b{color:#fff}
+h2.pt{font-family:"Poppins",sans-serif;font-size:27px;font-weight:800;letter-spacing:-.5px;color:#fff;line-height:1.2}
+.lede{font-size:14.5px;color:var(--tx2);max-width:760px;margin:8px 0 22px;line-height:1.7}
+h3.st{font-family:"Poppins",sans-serif;font-size:17px;font-weight:700;color:#fff;margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+h3.st::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--g)}
+.int-v h3.st::before{background:var(--am)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:6px 0 8px}
+.tile{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(20,184,166,.12),rgba(15,23,42,.6) 60%);border:1px solid var(--br2);border-radius:16px;padding:18px 20px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(94,234,212,.22),transparent)}
+.int-v .tile{background:linear-gradient(160deg,rgba(251,191,36,.10),rgba(15,23,42,.6) 60%)}
+.tile .n{font:800 30px "Poppins",sans-serif;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12.5px;color:var(--tx2);margin-top:4px}
+.tile .e{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--gl);margin-bottom:6px}
+.int-v .tile .e{color:#fcd34d}
+
+.card{background:var(--panel);border:1px solid var(--br);border-radius:16px;padding:20px 22px;box-shadow:0 8px 28px rgba(0,0,0,.28);min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.card h4{font:700 15px "Poppins",sans-serif;color:#fff;margin-bottom:8px}
+.card p{font-size:13.5px;color:var(--tx2);margin-bottom:8px}
+.card ul{padding-left:18px;font-size:13.5px;color:var(--tx2)}.card li{margin:5px 0}
+.card.hot{border-color:rgba(20,184,166,.45);background:linear-gradient(160deg,rgba(20,184,166,.10),var(--panel) 55%)}
+a.card{text-decoration:none;display:block;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:rgba(20,184,166,.5)}
+
+.tag{display:inline-block;font:800 10px "DM Sans",sans-serif;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:1px;background:rgba(251,191,36,.14);color:#fcd34d;border:1px solid rgba(251,191,36,.35)}
+.tag.ok{background:rgba(74,222,128,.12);color:#86efac;border-color:rgba(74,222,128,.35)}
+
+/* flow */
+.path{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;position:relative;margin:14px 0 6px}
+.path::before{content:"";position:absolute;left:4%;right:4%;top:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--g),var(--bl),var(--pu),var(--g));background-size:300% 100%;animation:flow 6s linear infinite;opacity:.8}
+@keyframes flow{to{background-position:300% 0}}
+.step{position:relative;background:var(--panel);border:1px solid var(--br2);border-radius:14px;padding:14px 14px 16px}
+.step .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px "Poppins",sans-serif;color:#04201c;background:linear-gradient(135deg,var(--gl),var(--g));margin:-2px 0 10px;box-shadow:0 0 0 5px var(--bg)}
+.step b{display:block;color:#fff;font-size:13.5px;margin-bottom:4px}
+.step span.d{font-size:12.5px;color:var(--tx2);display:block}
+@media (max-width:1000px){.path{grid-template-columns:1fr 1fr}.path::before{display:none}}
+@media (max-width:560px){.path{grid-template-columns:1fr}}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--br);border-radius:14px;background:var(--panel);margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--br);white-space:nowrap}
+td.wrap,th.wrap{white-space:normal;min-width:200px}
+th{font:800 10.5px "DM Sans",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--tx3);background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+tr.tot td{font-weight:800;color:#fff;background:rgba(20,184,166,.10)}
+.pos{color:var(--gn);font-weight:800}.neg{color:var(--rd);font-weight:800}
+
+/* calculators */
+.calc{background:linear-gradient(160deg,rgba(20,184,166,.10),var(--panel) 50%);border:1px solid rgba(20,184,166,.35);border-radius:18px;padding:22px;margin:14px 0}
+.int-v .calc{background:linear-gradient(160deg,rgba(251,191,36,.08),var(--panel) 50%);border-color:rgba(251,191,36,.35)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+label.f{display:block;font:700 11px "DM Sans",sans-serif;letter-spacing:.4px;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
+input[type=number],textarea{width:100%;font:600 15px "DM Sans",sans-serif;color:#fff;background:#0a1322;border:1px solid var(--br2);border-radius:9px;padding:9px 11px}
+input[type=number]{appearance:auto;-moz-appearance:number-input}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{opacity:1;height:auto;margin-left:4px}
+textarea{min-height:92px;resize:vertical;font-weight:500}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.out>div{background:rgba(255,255,255,.04);border:1px solid var(--br);border-radius:12px;padding:12px 14px}
+.out .v{font:800 22px "Poppins",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.out .k{font-size:11.5px;color:var(--tx3);margin-top:2px}
+.sub{font-size:12px;color:var(--tx3);margin-top:12px}
+svg text{font-family:"DM Sans",sans-serif}
+.chart{width:100%;height:auto;display:block}
+.cwrap{background:var(--panel);border:1px solid var(--br);border-radius:16px;padding:14px 14px 8px;margin:10px 0 16px}
+.cap{font-size:12px;color:var(--tx3);padding:0 6px 8px}
+.track{position:relative;height:14px;border-radius:99px;background:#16233b;margin:26px 4px 8px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .3s,background .3s}
+.track .tick{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff}
+.track .tick em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:700 10px "DM Sans";color:#fff;white-space:nowrap;font-style:normal}
+
+/* checklist */
+.chk{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--br);align-items:start}
+.chk:last-child{border-bottom:0}
+.chk input{appearance:none;width:20px;height:20px;border-radius:6px;border:2px solid #475569;background:transparent;margin-top:2px;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+.chk input:checked{background:var(--g);border-color:var(--g)}
+.chk input:checked::after{content:"";width:5px;height:10px;border:solid #04201c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk label{font-size:14px;color:var(--tx2);cursor:pointer}.chk label b{color:#fff}
+.chk input:checked + label{opacity:.55}
+
+.qcard{background:var(--panel);border:1px solid var(--br);border-radius:16px;padding:6px 20px 16px;margin:12px 0;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.qcard .chk{border-bottom:0;padding-bottom:6px}
+.qcard .chk label{font:700 15.5px "Poppins",sans-serif;color:#fff}
+.lab{display:block;font:800 10px "DM Sans",sans-serif;letter-spacing:.7px;text-transform:uppercase;color:var(--gl);margin-bottom:4px}
+.ask{margin:4px 0 12px 38px;padding:12px 16px;border-left:4px solid var(--g);background:rgba(20,184,166,.09);border-radius:0 12px 12px 0;color:#f1f5f9;font-size:14.5px;line-height:1.65}
+.bg{margin:0 0 10px 38px;font-size:13.5px;color:var(--tx2)}
+.why{margin:6px 0 0 38px;padding:12px 16px;border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.07);border-radius:12px}
+.why p{font-size:13.5px;color:#e5dcc3;margin:0 0 8px}.why .lab{color:#fcd34d}
+.gf{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.gf p{margin:0;padding:9px 12px;border-radius:9px;font-size:13px}
+.gf .good{background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.3);color:#d1fae5}.gf .good .lab{color:#86efac}
+.gf .flag{background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.3);color:#fee2e2}.gf .flag .lab{color:#fca5a5}
+@media (max-width:560px){.ask,.bg,.why{margin-left:0}}
+.prog{height:8px;border-radius:99px;background:#16233b;overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gd),var(--gl));transition:width .3s}
+.pri{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#b45309,var(--am));color:#1c1100;font:800 13px "Poppins";margin-right:10px;flex:none}
+.prow{display:flex;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--br);font-size:14px;color:var(--tx2)}
+.prow:last-child{border-bottom:0}.prow b{color:#fff}
+footer{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 50px;color:var(--tx3);font-size:12px}
+@media print{.subnav{display:none}.view{display:block!important}}
+</style>
+<script>
+  /* Hero band rendered by toolkit.js — mode comes from the /api/me role. */
+  window.FT_TOOL = {
+    eyebrow: "ADMIN \u00B7 SHIELD SERVICES",
+    title: "Shield Partnership",
+    subtitle: "How the Shield Services operation runs, the proposed partnership, pricing and buyout payouts. Share View hides the internal tabs for use on calls.",
+    badge: { text: "ADMIN ONLY" }
+  };
+</script>
+</head>
+<body class="share">
+
+<div class="subnav"><div class="subnav-in">
+  <nav class="tabs" id="tabs" aria-label="Shield partnership pages">
+    <a class="tab" href="#overview">Overview</a>
+    <a class="tab" href="#operation">Operation</a>
+    <a class="tab" href="#partnership">Partnership</a>
+    <a class="tab" href="#pricing">Pricing</a>
+    <a class="tab" href="#payouts">Payouts</a>
+    <a class="tab" href="#confirm">Confirm</a>
+    <span class="sep int-sep int"></span>
+    <a class="tab int" href="#costs">&#128274; Costs</a>
+    <a class="tab int" href="#perfile">&#128274; Per File</a>
+    <a class="tab int" href="#scenarios">&#128274; Scenarios</a>
+    <a class="tab int" href="#calc">&#128274; Calculator</a>
+    <a class="tab int" href="#asks">&#128274; Flags And Asks</a>
+  </nav>
+  <label class="switch" title="Hides the internal tabs so the page can be shown to Shield">
+    <input type="checkbox" id="share-toggle" checked>
+    <span class="trk"></span><span id="share-lbl">Share View On</span>
+  </label>
+</div></div>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view" id="v-overview">
+  <div class="banner draft"><span>&#9888;</span><span><b>Draft for discussion.</b> These pages reflect our understanding of Shield's verbal terms from the Dec 17 call with Adam Robles. Nothing here is an agreement, and every figure marked Confirm needs Shield's written answer.</span></div>
+  <h2 class="pt">Partnership Overview</h2>
+  <p class="lede">Four Funding Tier reps work inside Shield Services selling the Consumer Shield program. Shield supplies the seats, the training, the management and the calls. Funding Tier pays a weekly fee per rep and receives a one-time buyout on each file whose first payment clears.</p>
+  <div class="tiles">
+    <div class="tile"><div class="e">Weekly Fee</div><div class="n" data-count="1000" data-pre="$">$1,000</div><div class="l">Per rep, per completed 40-hour week</div></div>
+    <div class="tile"><div class="e">Seats</div><div class="n" data-count="4" data-suf=" reps">4 reps</div><div class="l">$4,000 a week, calls and CRM included</div></div>
+    <div class="tile"><div class="e">Services</div><div class="n" data-count="1500" data-pre="$">$1,500</div><div class="l">A month, credit reports and documents</div></div>
+    <div class="tile"><div class="e">Programs</div><div class="n" data-count="9" data-suf=" bands">9 bands</div><div class="l">A to I, buyout $702 to $3,480</div></div>
+    <div class="tile"><div class="e">Time To Cash</div><div class="n">30 to 45</div><div class="l">Days from signup to payout</div></div>
+  </div>
+  <h3 class="st">What These Pages Cover</h3>
+  <div class="grid2">
+    <a class="card" href="#operation"><h4>How The Operation Runs &rarr;</h4><p>The path of a call from first ring to payout, how Shield trains reps, and the live coaching tool.</p></a>
+    <a class="card" href="#partnership"><h4>Who Does What &rarr;</h4><p>What Shield provides, what Funding Tier provides, and how money moves between us.</p></a>
+    <a class="card" href="#pricing"><h4>Pricing And What Is Included &rarr;</h4><p>The weekly fee, billing cycle options, the services charge and the credits we are asking for.</p></a>
+    <a class="card" href="#payouts"><h4>Buyout Payouts By Band &rarr;</h4><p>The one-time payout for each program, with the $20,000 step and a lookup by enrolled debt.</p></a>
+  </div>
+  <h3 class="st">Three Things We Want To Leave The Call With</h3>
+  <div class="card hot"><ul>
+    <li>The billing basis in writing: weekly, flat four-week month, or by calendar day, and which credits apply.</li>
+    <li>The buyout schedule, and the page of Shield's program documents that sets it.</li>
+    <li>The call mix our reps will receive, and the 90-day band data behind the average file size.</li>
+  </ul></div>
+</section>
+
+<!-- ============ OPERATION ============ -->
+<section class="view" id="v-operation">
+  <div class="banner draft"><span>&#9888;</span><span><b>Our understanding.</b> Drawn from the Dec 17 call. Tags mark where we need Shield to confirm.</span></div>
+  <h2 class="pt">How The Operation Runs</h2>
+  <p class="lede">The path of a file through the Shield Services floor, from the first inbound call to the one-time buyout.</p>
+  <h3 class="st">The Path Of A File</h3>
+  <div class="path">
+    <div class="step"><div class="num">1</div><b>Inbound Call</b><span class="d">Calls come from Shield's marketing and from overflow when Shield's agents are busy. Shield absorbs phone minutes and cost.</span><span class="tag">Confirm routing</span></div>
+    <div class="step"><div class="num">2</div><b>Qualify And Pull</b><span class="d">The rep builds the file in the CRM, pulls credit, and asks about debt not on the report, such as medical bills and collections.</span></div>
+    <div class="step"><div class="num">3</div><b>Close</b><span class="d">Adam described new reps as qualifiers who hand a pitchable call to a team lead. Our price assumes reps close their own files.</span><span class="tag">Confirm who closes</span></div>
+    <div class="step"><div class="num">4</div><b>Documents And QC</b><span class="d">The client signs documents and completes the 17-question enrollment call so the file is clean before submission.</span></div>
+    <div class="step"><div class="num">5</div><b>First Payment</b><span class="d">Clears about 18 days after signup on average. A file with no cleared first payment pays nothing.</span></div>
+    <div class="step"><div class="num">6</div><b>Buyout Paid</b><span class="d">One lump on Shield's 10th or 24th payout date after the first payment clears.</span><span class="tag">Confirm date</span></div>
+  </div>
+  <h3 class="st">How Shield Trains A New Rep</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Stage</th><th class="wrap">What Happens</th></tr></thead>
+    <tbody>
+      <tr><td>Week 1, days 1 to 3</td><td class="wrap">No phones. Product knowledge and CRM training.</td></tr>
+      <tr><td>Week 1, day 4</td><td class="wrap">The rep builds a mock file in the CRM and is scored on it.</td></tr>
+      <tr><td>Week 1, day 5</td><td class="wrap">Three mock calls: team lead, sales manager and Adam. The rep must pass all three to start the next Monday.</td></tr>
+      <tr><td>Week 2, Monday to Wednesday</td><td class="wrap">The rep puts five pitchable, qualified calls with credit already pulled in front of the team lead.</td></tr>
+    </tbody></table></div>
+  <p class="sub" style="margin-top:-6px">Week 1 has no phones. We are asking that the weekly fee be reduced or waived for it.</p>
+  <div class="grid2">
+    <div class="card hot"><h4>Live AI Call Coaching</h4>
+      <p>Every Shield call is tapped into an AI loaded with company data, including service notes on clients who enrolled and how likely they were to pay. During a call it prompts the rep on what to say and what to avoid, and shows the odds of payment under each approach.</p>
+      <p>Adam's figures are a move from about 3 to about 8 deals a week per rep, and first-payment rates of 60% to 80% depending on approach. <span class="tag">Demo requested</span><span class="tag">In the fee?</span></p></div>
+    <div class="card"><h4>Hours And Schedule</h4>
+      <p>We understand reps work 9:00 AM to 5:00 PM Eastern, which is 6:00 AM to 2:00 PM Pacific. Shield sets the hours and manages scheduling.</p>
+      <p><span class="tag">Confirm in writing</span></p></div>
+  </div>
+</section>
+
+<!-- ============ PARTNERSHIP ============ -->
+<section class="view" id="v-partnership">
+  <div class="banner draft"><span>&#9888;</span><span><b>Proposed split.</b> Nothing here is agreed until it is in writing.</span></div>
+  <h2 class="pt">Who Does What</h2>
+  <p class="lede">The proposed split of responsibilities and the order money moves.</p>
+  <div class="grid2">
+    <div class="card hot"><h4>Shield Services Provides</h4><ul>
+      <li>Four seats inside Shield, with reps hired, trained, managed and replaced by Shield</li>
+      <li>Inbound calls and overflow, plus phone minutes and phone cost</li>
+      <li>CRM, dialer and call recording</li>
+      <li>Live AI call coaching <span class="tag">In fee?</span></li>
+      <li>Weekly report by rep and an invoice that reconciles to it <span class="tag">Requested</span></li>
+      <li>The one-time buyout on every file whose first payment clears</li></ul></div>
+    <div class="card"><h4>Funding Tier Provides</h4><ul>
+      <li>The weekly fee, $1,000 per rep per completed week</li>
+      <li>Credit reports and documents, about $1,500 a month</li>
+      <li>Rep commission, paid only after a first payment clears</li>
+      <li>Quality control on recordings and files, and its own reporting</li></ul></div>
+  </div>
+  <h3 class="st">How Money Moves</h3>
+  <div class="path" style="grid-template-columns:repeat(4,1fr)">
+    <div class="step"><div class="num">1</div><b>Weekly Fee</b><span class="d">$1,000 per rep per completed 40-hour week. We propose billing on logged production hours, up to 40 a week.</span></div>
+    <div class="step"><div class="num">2</div><b>Services</b><span class="d">About $1,500 a month for credit reports and documents with four reps.</span></div>
+    <div class="step"><div class="num">3</div><b>First Payment</b><span class="d">The client's payment amount is set by the program band their enrolled debt falls in.</span></div>
+    <div class="step"><div class="num">4</div><b>Buyout</b><span class="d">One lump: (payment minus $40) × 6 × the buyout rate. No revenue share unless we elect it.</span><span class="tag">Confirm election</span></div>
+  </div>
+  <h3 class="st">Structure Questions</h3>
+  <div class="card"><ul>
+    <li>Do these terms modify our previous agreements, or does a new agreement replace them all?</li>
+    <li>Minimum term, notice and exit, including files already enrolled.</li>
+    <li>Ownership of client files and data if the arrangement ends.</li>
+    <li>Exclusivity, non-circumvention and confidentiality, in both directions.</li>
+    <li>Capacity: how many seats beyond four, and how fast they can be added.</li></ul></div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="view" id="v-pricing">
+  <div class="banner draft"><span>&#9888;</span><span><b>Verbal terms.</b> The billing cycle and credits are not agreed.</span></div>
+  <h2 class="pt">Pricing And What Is Included</h2>
+  <p class="lede">The weekly fee is a fixed price per seat. The billing cycle and the credits decide what the year actually costs, so those are the numbers to settle.</p>
+  <div class="calc">
+    <h4 style="font:700 16px Poppins;color:#fff;margin-bottom:14px">Fee Calculator</h4>
+    <div class="fields">
+      <div><label class="f" for="reps">Reps</label><input type="number" id="reps" value="4" min="1" max="50" step="1"></div>
+      <div><label class="f" for="rate">Fee Per Rep Per Week ($)</label><input type="number" id="rate" value="1000" min="0" step="50"></div>
+      <div><label class="f" for="wk">Weeks Billed A Year</label><input type="number" id="wk" value="52" min="1" max="52" step="1"></div>
+      <div><label class="f" for="svc">Services Per Month ($)</label><input type="number" id="svc" value="1500" min="0" step="100"></div>
+    </div>
+    <div class="out">
+      <div><div class="v" id="o-week">$4,000</div><div class="k">Fee per week</div></div>
+      <div><div class="v" id="o-month">$17,333</div><div class="k">Fee per month</div></div>
+      <div><div class="v" id="o-total">$18,833</div><div class="k">Fee plus services, per month</div></div>
+      <div><div class="v" id="o-year">$208,000</div><div class="k">Fee per year</div></div>
+      <div><div class="v" id="o-save">$0</div><div class="k">Saved per year vs 52 weeks</div></div>
+    </div>
+    <p class="sub">Monthly fee = reps × rate × weeks billed ÷ 12.</p>
+  </div>
+  <div class="cwrap"><div class="cap">Fee per month at four reps by weeks billed. The marker follows the calculator.</div><svg id="ch-fee" class="chart" viewBox="0 0 760 230" role="img" aria-label="Monthly fee by weeks billed"></svg></div>
+  <h3 class="st">Billing Cycle To Confirm</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Basis</th><th class="r">Four Reps, Per Month</th><th class="wrap">Note</th></tr></thead>
+    <tbody>
+      <tr><td>Calendar days, about 4.33 weeks</td><td class="r">$17,333</td><td class="wrap">Fee for a full 52-week year</td></tr>
+      <tr class="tot"><td>Flat four-week month</td><td class="r">$16,000</td><td class="wrap">Saves $1,333 a month, $16,000 a year</td></tr>
+      <tr><td>Weekly invoice, completed weeks only</td><td class="r">$4,000 × weeks</td><td class="wrap">Matches the proposed production-hours basis</td></tr>
+    </tbody></table></div>
+  <h3 class="st">Credits We Are Asking For</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Credit</th><th class="wrap">Request</th></tr></thead>
+    <tbody>
+      <tr><td>Holidays and closures</td><td class="wrap">No fee for days Shield is closed or reps are not scheduled</td></tr>
+      <tr><td>Outages</td><td class="wrap">Hourly credit for phone, dialer, CRM, call-delivery or credit-pull downtime</td></tr>
+      <tr><td>Training week</td><td class="wrap">No fee or a reduced fee before reps are on phones</td></tr>
+      <tr><td>Call delivery shortfall</td><td class="wrap">Proportional credit if calls per rep fall below an agreed weekly minimum</td></tr>
+      <tr><td>Vacant seats</td><td class="wrap">No fee from the day a rep leaves until a replacement is on phones</td></tr>
+    </tbody></table></div>
+  <h3 class="st">Included Or Billed Separately</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Status</th><th class="wrap">Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Rep seat, hiring, training, management</td><td><span class="tag ok" style="margin:0">Included</span></td><td class="wrap">Shield hires, trains, manages and replaces</td></tr>
+      <tr><td>Inbound calls</td><td><span class="tag ok" style="margin:0">Included</span></td><td class="wrap">No per-call fee. Delivery minimum to be agreed</td></tr>
+      <tr><td>Phone minutes and phone cost</td><td><span class="tag ok" style="margin:0">Included</span></td><td class="wrap">Shield absorbs. We want this written into the agreement</td></tr>
+      <tr><td>CRM and dialer</td><td><span class="tag ok" style="margin:0">Included</span></td><td class="wrap">Real-time update and API pull access requested</td></tr>
+      <tr><td>Live AI call coaching</td><td><span class="tag" style="margin:0">Confirm</span></td><td class="wrap">Demo requested; is it in the fee?</td></tr>
+      <tr><td>Credit reports and documents</td><td><span class="tag" style="margin:0">Billed</span></td><td class="wrap">About $1,500 a month for four reps. Confirm the monthly amount</td></tr>
+      <tr><td>Substitute reps for absences</td><td><span class="tag" style="margin:0">Confirm</span></td><td class="wrap">Are trained alternates covered by the fee?</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ PAYOUTS ============ -->
+<section class="view" id="v-payouts">
+  <div class="banner draft"><span>&#9888;</span><span><b>Derived schedule.</b> We built this from the signup documents. We are asking Shield to confirm it in writing.</span></div>
+  <h2 class="pt">Buyout Payouts By Band</h2>
+  <p class="lede">One lump sum after the first payment clears: (monthly payment minus the $40 servicing deduction) × 6 × the buyout rate. The rate is 65% under $20,000 of enrolled debt and 100% from $20,000.</p>
+  <div class="cwrap"><div class="cap">One-time payout by program. The step at $20,000 is the biggest driver of value.</div><svg id="ch-pay" class="chart" viewBox="0 0 760 300" role="img" aria-label="Buyout payout by program"></svg></div>
+  <div class="calc">
+    <h4 style="font:700 16px Poppins;color:#fff;margin-bottom:14px">Payout Lookup</h4>
+    <div class="fields"><div><label class="f" for="debt">Enrolled Debt ($)</label><input type="number" id="debt" value="17500" min="0" step="500"></div></div>
+    <div class="out">
+      <div><div class="v" id="p-prog">E</div><div class="k">Program</div></div>
+      <div><div class="v" id="p-pay">$320</div><div class="k">Client monthly payment</div></div>
+      <div><div class="v" id="p-rate">65%</div><div class="k">Buyout rate</div></div>
+      <div><div class="v" id="p-buy">$1,092</div><div class="k">One-time payout</div></div>
+      <div><div class="v" id="p-pct">6.2%</div><div class="k">Payout as share of debt</div></div>
+    </div>
+    <p class="sub" id="p-note"></p>
+  </div>
+  <h3 class="st">Schedule</h3>
+  <div class="tw"><table id="bands"><thead><tr><th>Program</th><th>Enrolled Debt</th><th class="r">Payment</th><th class="r">Payments</th><th class="r">Less $40</th><th class="r">Rate</th><th class="r">Payout</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid2">
+    <div class="card"><h4>The $20,000 Step</h4><p>A file at $19,999 pays $1,092 and a file at $20,000 pays $1,980. The mix of file sizes matters more than the average, so we are asking for the 90-day mix by band.</p></div>
+    <div class="card"><h4>Files Of $50,000 And Up</h4><p>Program I pays a flat $3,480. We are asking whether a program exists above $50,000, and whether we may elect revenue share on those files only, file by file, for the first six months.</p></div>
+    <div class="card"><h4>Timing</h4><p>First payment lands about 18 days after signup. Shield pays on the 10th and 24th, so plan on 30 to 45 days from signup to cash. <span class="tag">Confirm date</span></p><p>We also need to know of any clawback, minimum or reserve after the lump is paid.</p></div>
+  </div>
+</section>
+
+<!-- ============ CONFIRM ============ -->
+<section class="view" id="v-confirm">
+  <div class="banner draft"><span>&#9888;</span><span><b>Call checklist.</b> Ticks and notes stay in this browser only.</span></div>
+  <h2 class="pt">Numbers And Terms To Confirm</h2>
+  <p class="lede">Each item has the exact question to ask. Tick it as Shield answers.<span class="int"> Internal View also shows why each item matters to us and what a good or bad answer looks like.</span></p>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <p class="sub" id="prog-t" style="margin:-10px 0 14px"></p>
+  <div id="chk-root"></div>
+  <h3 class="st">Notes From The Call</h3>
+  <div class="card"><label class="f" for="notes">Notes</label><textarea id="notes" placeholder="Answers, dates and follow-ups"></textarea></div>
+</section>
+
+<!-- ============ INTERNAL: SUMMARY ============ -->
+<section class="view int-v" id="v-costs">
+  <div class="banner priv"><span>&#128274;</span><span><b>Internal. Turn on Share View before screen-sharing.</b> This tab holds Funding Tier costs, margins and rep pay. All figures are estimates built on verbal terms, with no guarantee of enrollments.</span></div>
+  <h2 class="pt">Pricing Summary And Costs</h2>
+  <p class="lede">Four Shield-supplied reps at $1,000 each per week is the base case. The fee is fixed, so the arrangement only pays once paid files cover about $22,900 a month of cost.</p>
+  <div class="tiles">
+    <div class="tile"><div class="e">Steady State</div><div class="n" data-count="22925" data-pre="$">$22,925</div><div class="l">Monthly cost, all in</div></div>
+    <div class="tile"><div class="e">Shield Fee</div><div class="n" data-count="17333" data-pre="$">$17,333</div><div class="l">52 weeks billed</div></div>
+    <div class="tile"><div class="e">Break-Even</div><div class="n">~27 files</div><div class="l">A month on the average mix</div></div>
+    <div class="tile"><div class="e">Worst Case</div><div class="n">~51 files</div><div class="l">A month on the smallest files</div></div>
+    <div class="tile"><div class="e">Credit Upside</div><div class="n">$8k to $24k</div><div class="l">A year in credits we seek</div></div>
+  </div>
+  <h3 class="st">What To Settle On The Call, In Order</h3>
+  <div class="card">
+    <div class="prow"><span class="pri">1</span><span><b>Credits and billing cycle.</b> A flat four-week month saves $16,000 a year. Credits for 46 to 50 billed weeks are worth $8,000 to $24,000 a year. Shield can move this line today without new data.</span></div>
+    <div class="prow"><span class="pri">2</span><span><b>Band mix.</b> The payout jumps $888 at $20,000 of debt. Profit depends on the share of files at or above $20,000, not the $19K average.</span></div>
+    <div class="prow"><span class="pri">3</span><span><b>Call mix.</b> Get routing and a weekly debt-band report in writing, since an even mix is the margin.</span></div>
+    <div class="prow"><span class="pri">4</span><span><b>First-payment rate and who closes.</b> Our measured rate is about 60%. Shield claims 80%, and Adam called 50% "on the nose".</span></div>
+    <div class="prow"><span class="pri">5</span><span><b>Written source for the buyout rule,</b> including the no-clawback point.</span></div>
+  </div>
+  <h3 class="st">Monthly Cost Stack</h3>
+  <p class="sub" style="margin:-4px 0 8px">Steady state, four reps, Dec 20 rebuild. Items marked placeholder are not quoted.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Line</th><th class="r">Per Month</th><th class="wrap">Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Shield fee</td><td class="r">$17,333</td><td class="wrap">$4,000 a week × 52 ÷ 12. $16,000 on a flat four-week month</td></tr>
+      <tr><td>Credit pulls and documents</td><td class="r">$1,500</td><td class="wrap">Confirmed Dec 17</td></tr>
+      <tr><td>System and AI usage</td><td class="r">$552</td><td class="wrap">$125 SMS, email, phone + $97 AI plan + $330 ai.fundingtier.com budget. Sub-account itself not billed</td></tr>
+      <tr><td>E&amp;O insurance</td><td class="r">$40</td><td class="wrap">Policy in place</td></tr>
+      <tr><td>Array minimum</td><td class="r">$0 to $1,000</td><td class="wrap">Stepped usage minimum from the signed order. Carried at $1,000 at steady state</td></tr>
+      <tr><td>Bookkeeping</td><td class="r">$500</td><td class="wrap">Placeholder, not quoted</td></tr>
+      <tr><td>Back office</td><td class="r">$2,000</td><td class="wrap">From month 7 only</td></tr>
+      <tr class="tot"><td>Total at steady state</td><td class="r">$22,925</td><td class="wrap">Before rep commission, draw, tax and distributions</td></tr>
+    </tbody></table></div>
+  <p class="sub">One-time legal and set-up of $5,000 is also a placeholder. Shield absorbs phone minutes, and that must be written into the agreement.</p>
+  <h3 class="st">What Credits And Cycle Are Worth</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Weeks Billed</th><th class="r">Fee A Month</th><th class="r">Saved A Year</th></tr></thead>
+    <tbody>
+      <tr><td>52</td><td class="r">$17,333</td><td class="r">$0</td></tr>
+      <tr><td>50</td><td class="r">$16,667</td><td class="r">$8,000</td></tr>
+      <tr><td>48</td><td class="r">$16,000</td><td class="r">$16,000</td></tr>
+      <tr><td>46</td><td class="r">$15,333</td><td class="r">$24,000</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ INTERNAL: PER FILE ============ -->
+<section class="view int-v" id="v-perfile">
+  <div class="banner priv"><span>&#128274;</span><span><b>Internal.</b> Rep pay and what we keep. Never show this to Shield.</span></div>
+  <h2 class="pt">What We Keep Per Paid File</h2>
+  <p class="lede">Rep pay is volume based and flat per file, so the keep rises with debt size. Agents are not told what Funding Tier keeps.</p>
+  <div class="cwrap"><div class="cap">Each bar is the Shield buyout. Amber is rep pay in the first volume band, teal is what we keep.</div><svg id="ch-keep" class="chart" viewBox="0 0 760 330" role="img" aria-label="Rep pay and keep per paid file"></svg></div>
+  <div class="tw"><table id="keep"><thead><tr><th>Program</th><th class="r">Shield Pays Us</th><th class="r">Rep Pay (First Band)</th><th class="r">We Keep</th><th class="r">Keep %</th><th class="r">If Payment Lowered $50</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid2">
+    <div class="card"><h4>Rep Pay Plan</h4><ul>
+      <li>Paid files per rep per month: 1 to 20 at $250, 21 to 35 at $300, 36 and up at $350. Each rate applies only inside its band.</li>
+      <li>Counted on cleared first payments only. No bonuses. The intake checklist is a pass-fail QC gate before commission releases.</li>
+      <li>At about 61 paid files a month in the first band, commission is about $15,250.</li></ul></div>
+    <div class="card"><h4>The $50 Payment Drop</h4><p>Funding Tier may lower a payment by $50. That cuts the buyout by $195 under $20,000 and by $300 at $20,000 and up. The last column shows the effect. This is not raised with Shield.</p></div>
+    <div class="card"><h4>Files Of $50,000 And Up</h4><p>Buyout is the default. Revenue share beats the $3,480 buyout only if monthly cancellations stay under about 9.1%. The model assumes 15% a month, which gives an expected perpetual of about $2,551, below the buyout. We have no measured cancellation rate, so ask Shield for it by band before electing.</p></div>
+  </div>
+</section>
+
+<!-- ============ INTERNAL: SCENARIOS ============ -->
+<section class="view int-v" id="v-scenarios">
+  <div class="banner priv"><span>&#128274;</span><span><b>Internal.</b> Investor-grade figures. No guarantee of enrollments in months 1 or 2.</span></div>
+  <h2 class="pt">Scenario Results</h2>
+  <p class="lede">Dec 20 month-by-month model, starting bank $100,000, before draw, tax and distributions. Ramp 60%, 85%, 100%. Revenue arrives one month after enrollment.</p>
+  <div class="cwrap"><div class="cap">Steady-state net per month by case.</div><svg id="ch-scn" class="chart" viewBox="0 0 760 240" role="img" aria-label="Steady net per month by scenario"></svg></div>
+  <div class="tw"><table>
+    <thead><tr><th>Case</th><th class="r">Steady Net A Month</th><th class="wrap">Other Results</th></tr></thead>
+    <tbody>
+      <tr><td>Exceptional</td><td class="r pos">$51,375</td><td class="wrap">Year 1 $507,083</td></tr>
+      <tr><td>Average</td><td class="r pos">$24,234</td><td class="wrap">Year 1 $227,458. Reserve of $137,552 met in month 5</td></tr>
+      <tr><td>Shield low estimate</td><td class="r neg">−$2,359</td><td class="wrap">Below break-even</td></tr>
+      <tr><td>Losing</td><td class="r neg">−$7,256</td><td class="wrap">Capital used up in month 13</td></tr>
+      <tr><td>Two zero months, then average</td><td class="r">n/a</td><td class="wrap">Bank falls to $35,224 in month 3</td></tr>
+      <tr><td>No enrollments at all</td><td class="r neg">n/a</td><td class="wrap">Capital used up in month 5</td></tr>
+    </tbody></table></div>
+  <p class="sub">Each case uses its own first-payment rate (50%, 50%, 55%, 65%). The earlier Dec 18 figures forced 60% everywhere and omitted bookkeeping and back office, so do not quote them. Tranches 2 and 3 are paid on fixed dates and are not a test of results.</p>
+  <h3 class="st">Shield's Claims Against Our Numbers</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Shield</th><th>Our Model</th></tr></thead>
+    <tbody>
+      <tr><td>First-payment rate</td><td>80%</td><td>50% to 65%, base 60%</td></tr>
+      <tr><td>Enrollments a week, four reps</td><td>22 to 25</td><td>Gross; 20 to 23.5 used</td></tr>
+      <tr><td>Average enrolled debt</td><td>$15K to $19K</td><td>Mix by band, unmeasured</td></tr>
+      <tr><td>Time to profit</td><td>About two months</td><td>Month 1 is all fee, no revenue</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ============ INTERNAL: CALCULATOR ============ -->
+<section class="view int-v" id="v-calc">
+  <div class="banner priv"><span>&#128274;</span><span><b>Internal.</b> Profit model with our rep pay.</span></div>
+  <h2 class="pt">Profit Calculator</h2>
+  <p class="lede">A steady-state month. It ignores ramp, the one-month revenue lag and the draw. Every field is editable.</p>
+  <div class="calc">
+    <div class="fields">
+      <div><label class="f" for="gw">Gross Enrollments A Week</label><input type="number" id="gw" value="23.5" min="0" step="0.5"></div>
+      <div><label class="f" for="fp">First-Payment Rate (%)</label><input type="number" id="fp" value="60" min="0" max="100" step="5"></div>
+      <div><label class="f" for="rp">Reps</label><input type="number" id="rp" value="4" min="1" step="1"></div>
+      <div><label class="f" for="pay">Average Payout Per Paid File ($)</label><input type="number" id="pay" value="1092" min="0" step="100"></div>
+      <div><label class="f" for="fee">Shield Fee A Month ($)</label><input type="number" id="fee" value="17333" min="0" step="500"></div>
+      <div><label class="f" for="oth">Other Fixed Costs A Month ($)</label><input type="number" id="oth" value="5592" min="0" step="100"></div>
+    </div>
+    <div class="out">
+      <div><div class="v" id="r-paid">61</div><div class="k">Paid files a month</div></div>
+      <div><div class="v" id="r-comm">$15,250</div><div class="k">Rep commission</div></div>
+      <div><div class="v" id="r-rev">$66,612</div><div class="k">Buyout revenue</div></div>
+      <div><div class="v" id="r-net">$28,437</div><div class="k">Net before draw and tax</div></div>
+      <div><div class="v" id="r-be">27</div><div class="k">Break-even paid files a month</div></div>
+    </div>
+    <div class="track" id="trk"><div class="fill" id="trk-fill"></div><div class="tick" id="trk-be"><em id="trk-be-l">Break-even</em></div></div>
+    <p class="sub" id="trk-cap"></p>
+    <p class="sub">Other fixed costs default to $5,592: $1,500 services, $552 systems, $40 E&amp;O, $1,000 Array, $500 bookkeeping, $2,000 back office. Commission uses the tiered rep plan spread evenly across reps. Paid files a month = gross a week × 52 ÷ 12 × first-payment rate.</p>
+  </div>
+  <p class="lede">Try $1,980 as the average payout to see the $20,000 step at work, and 50% first pay to see how thin the base case is.</p>
+</section>
+
+<!-- ============ INTERNAL: ASKS ============ -->
+<section class="view int-v" id="v-asks">
+  <div class="banner priv"><span>&#128274;</span><span><b>Internal.</b> Keep off the Shield call.</span></div>
+  <h2 class="pt">Flags And Asks</h2>
+  <h3 class="st">Numbers That Disagree Across Documents</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th class="wrap">Conflict</th><th class="wrap">Action</th></tr></thead>
+    <tbody>
+      <tr><td>Fee cycle</td><td class="wrap">$16,000 in the Dec 10 and Dec 14 runs, $17,333 in the Dec 20 model</td><td class="wrap">Use $17,333 until Shield agrees otherwise</td></tr>
+      <tr><td>Plan letters</td><td class="wrap">Project docs call Shield-supplied reps Plan D. The Dec 20 instruction says Plan A = Shield, B = Egypt</td><td class="wrap">Relabel the package so Paul sees one scheme</td></tr>
+      <tr><td>Who closes</td><td class="wrap">Adam calls new reps qualifiers who hand off to a team lead, yet quotes 22 to 25 enrollments on four reps</td><td class="wrap">Settle before relying on volume</td></tr>
+      <tr><td>Buyout rule source</td><td class="wrap">Derived from the signup documents. The original page is not in project files</td><td class="wrap">Ask for the page in writing</td></tr>
+      <tr><td>Placeholders</td><td class="wrap">$5,000 legal and set-up and $500 bookkeeping are not quotes</td><td class="wrap">Replace with quotes</td></tr>
+      <tr><td>Business plan targets</td><td class="wrap">Section 1 says $84,408 and section 13 says $83,411, with different reserve months</td><td class="wrap">Reconcile before Paul sees both</td></tr>
+    </tbody></table></div>
+  <h3 class="st">Keep Off The Shield Call</h3>
+  <div class="card"><ul>
+    <li>Rep pay, what we keep per file, break-even and the profit model</li>
+    <li>Paul, the raise, the waterfall, his $90,000 and the draw order</li>
+    <li>Level Debt may cancel us, and any other partner concentration talk</li>
+    <li>The $50 payment drop and the entity structure</li>
+    <li>The public Shield simulator shows only what Shield pays us and what we pay Shield</li></ul></div>
+  <h3 class="st">Protect Before Paul And Adam Talk</h3>
+  <div class="card"><ul>
+    <li>Get an NDA signed before Paul and Adam speak directly.</li>
+    <li>Keep staffing and payout in separate agreements with no set-off, contracted through Entity B.</li>
+    <li>Write that Shield absorbs phone minutes into the agreement.</li>
+    <li>Ask for any clawback of the lump after it is paid, in writing.</li></ul></div>
+  <p class="sub">Source documents: Shield Proposed Terms and Open Questions (Dec 17, updated Dec 20), Consumer Shield Buyout Payout Schedule (Dec 17), Plan D rebuild (Dec 20), Paul briefing (Dec 17).</p>
+</section>
+</main>
+<footer>Prepared for discussion between Funding Tier and Shield Services. Not legal advice and not an agreement.</footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var usd=function(n){return (n<0?"\u2212$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US")};
+var NS="http://www.w3.org/2000/svg";
+var INTERNAL=["costs","perfile","scenarios","calc","asks"];
+
+var BANDS=[
+ {p:"A",lo:4000,hi:4999,pay:220,n:18},{p:"B",lo:5000,hi:8799,pay:220,n:24},{p:"C",lo:8800,hi:9999,pay:220,n:36},
+ {p:"D",lo:10000,hi:14999,pay:270,n:36},{p:"E",lo:15000,hi:19999,pay:320,n:36},{p:"F",lo:20000,hi:24999,pay:370,n:36},
+ {p:"G",lo:25000,hi:29999,pay:420,n:36},{p:"H",lo:30000,hi:49999,pay:520,n:36},{p:"I",lo:50000,hi:null,pay:620,n:36}];
+function rateOf(b){return b.lo>=20000?1:0.65}
+function buy(b){return (b.pay-40)*6*rateOf(b)}
+
+/* ---------- svg helpers ---------- */
+function s(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function defs(svg,id,c1,c2){var d=s("defs",{},svg),g=s("linearGradient",{id:id,x1:0,y1:0,x2:0,y2:1},d);s("stop",{offset:"0%","stop-color":c1},g);s("stop",{offset:"100%","stop-color":c2},g)}
+
+/* ---------- payout chart ---------- */
+function chartPay(){
+ var svg=$("ch-pay");svg.innerHTML="";defs(svg,"gA","#5eead4","#0d9488");defs(svg,"gB","#2f6f78","#1b3d4a");
+ var W=760,H=300,L=56,R=16,T=26,B=40,max=3600,bw=(W-L-R)/BANDS.length;
+ [0,900,1800,2700,3600].forEach(function(v){var y=T+(H-T-B)*(1-v/max);s("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"rgba(255,255,255,.07)"},svg);s("text",{x:L-8,y:y+4,"text-anchor":"end","font-size":11,fill:"#64748b"},svg,"$"+v.toLocaleString())});
+ BANDS.forEach(function(b,i){var v=buy(b),h=(H-T-B)*v/max,x=L+i*bw+bw*.16,w=bw*.68,y=H-B-h;
+  s("rect",{x:x,y:y,width:w,height:h,rx:6,fill:b.lo>=20000?"url(#gA)":"url(#gB)"},svg);
+  s("text",{x:x+w/2,y:y-7,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#e2e8f0"},svg,usd(v));
+  s("text",{x:x+w/2,y:H-B+18,"text-anchor":"middle","font-size":13,"font-weight":700,fill:"#94a3b8"},svg,b.p);
+  s("text",{x:x+w/2,y:H-B+32,"text-anchor":"middle","font-size":10,fill:"#64748b"},svg,b.lo>=1000?"$"+(b.lo/1000)+"K+":"")});
+ var cx=L+5*bw;s("line",{x1:cx,x2:cx,y1:T-6,y2:H-B,stroke:"#fbbf24","stroke-dasharray":"4 4"},svg);
+ s("text",{x:cx-6,y:T+4,"text-anchor":"end","font-size":11,"font-weight":700,fill:"#fcd34d"},svg,"65% rate");
+ s("text",{x:cx+6,y:T+4,"font-size":11,"font-weight":700,fill:"#fcd34d"},svg,"100% rate from $20,000 (+$888)");
+}
+
+/* ---------- keep chart ---------- */
+var KEEP=[{p:"A, B, C",pay:220,r:.65},{p:"D",pay:270,r:.65},{p:"E",pay:320,r:.65},{p:"F",pay:370,r:1},{p:"G",pay:420,r:1},{p:"H",pay:520,r:1},{p:"I",pay:620,r:1}];
+var REP=250;
+function chartKeep(){
+ var svg=$("ch-keep");svg.innerHTML="";
+ var W=760,H=330,L=70,R=70,T=14,rh=(H-T-10)/KEEP.length,max=3600;
+ KEEP.forEach(function(k,i){var b=(k.pay-40)*6*k.r,y=T+i*rh+8,h=rh-16,wTot=(W-L-R)*b/max,wRep=(W-L-R)*REP/max;
+  s("text",{x:L-10,y:y+h/2+4,"text-anchor":"end","font-size":13,"font-weight":700,fill:"#94a3b8"},svg,k.p);
+  s("rect",{x:L,y:y,width:wRep,height:h,rx:5,fill:"#f59e0b"},svg);
+  s("rect",{x:L+wRep,y:y,width:wTot-wRep,height:h,rx:5,fill:"#14b8a6"},svg);
+  s("text",{x:L+wRep+8,y:y+h/2+4,"font-size":12,"font-weight":700,fill:"#04201c"},svg,"Keep "+usd(b-REP));
+  s("text",{x:L+wTot+8,y:y+h/2+4,"font-size":12,"font-weight":700,fill:"#e2e8f0"},svg,usd(b))});
+}
+function tableKeep(){
+ $("keep").querySelector("tbody").innerHTML=KEEP.map(function(k){var b=(k.pay-40)*6*k.r,low=(k.pay-50-40)*6*k.r,keep=b-REP;
+  return "<tr><td>"+k.p+"</td><td class=\"r\">"+usd(b)+"</td><td class=\"r\">"+usd(REP)+"</td><td class=\"r\"><b>"+usd(keep)+"</b></td><td class=\"r\">"+Math.round(keep/b*100)+"%</td><td class=\"r\">"+usd(low)+" (\u2212"+usd(b-low)+")</td></tr>"}).join("")
+}
+
+/* ---------- scenario chart ---------- */
+function chartScn(){
+ var svg=$("ch-scn");svg.innerHTML="";
+ var data=[["Exceptional",51375],["Average",24234],["Shield low estimate",-2359],["Losing",-7256]];
+ var W=760,H=240,L=170,R=90,T=12,rh=(H-T-14)/data.length,min=-10000,max=55000,sx=function(v){return L+(W-L-R)*(v-min)/(max-min)},z=sx(0);
+ s("line",{x1:z,x2:z,y1:T,y2:H-8,stroke:"rgba(255,255,255,.35)"},svg);
+ data.forEach(function(d,i){var y=T+i*rh+8,h=rh-16,pos=d[1]>=0,x=pos?z:sx(d[1]),w=Math.abs(sx(d[1])-z);
+  s("text",{x:L-12,y:y+h/2+4,"text-anchor":"end","font-size":13,"font-weight":700,fill:"#94a3b8"},svg,d[0]);
+  s("rect",{x:x,y:y,width:Math.max(w,2),height:h,rx:6,fill:pos?"#14b8a6":"#f87171"},svg);
+  s("text",{x:pos?x+w+8:x-8,y:y+h/2+4,"text-anchor":pos?"start":"end","font-size":13,"font-weight":800,fill:pos?"#86efac":"#fca5a5"},svg,usd(d[1]))});
+}
+
+/* ---------- fee chart ---------- */
+function chartFee(){
+ var svg=$("ch-fee");svg.innerHTML="";defs(svg,"gF","#5eead4","#0d9488");
+ var reps=+$("reps").value||0,rt=+$("rate").value||0,cur=Math.min(52,+$("wk").value||0);
+ var W=760,H=230,L=60,R=16,T=24,B=40,weeks=[52,50,48,46],max=reps*rt*52/12||1,bw=(W-L-R)/weeks.length;
+ [0,.5,1].forEach(function(f){var y=T+(H-T-B)*(1-f);s("line",{x1:L,x2:W-R,y1:y,y2:y,stroke:"rgba(255,255,255,.07)"},svg);s("text",{x:L-8,y:y+4,"text-anchor":"end","font-size":11,fill:"#64748b"},svg,usd(max*f))});
+ weeks.forEach(function(w,i){var v=reps*rt*w/12,h=(H-T-B)*v/max,x=L+i*bw+bw*.2,ww=bw*.6,y=H-B-h;
+  s("rect",{x:x,y:y,width:ww,height:h,rx:7,fill:"url(#gF)",opacity:w===cur?1:.55,stroke:w===cur?"#fff":"none","stroke-width":2},svg);
+  s("text",{x:x+ww/2,y:y-7,"text-anchor":"middle","font-size":13,"font-weight":800,fill:"#e2e8f0"},svg,usd(v));
+  s("text",{x:x+ww/2,y:H-B+18,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#94a3b8"},svg,w+" weeks");
+  s("text",{x:x+ww/2,y:H-B+32,"text-anchor":"middle","font-size":10,fill:"#64748b"},svg,w===52?"No credits":"Saves "+usd(reps*rt*(52-w))+" a year")});
+}
+
+/* ---------- fee + payout calculators ---------- */
+function calcFee(){
+ var r=+$("reps").value||0,rt=+$("rate").value||0,w=Math.min(52,+$("wk").value||0),sv=+$("svc").value||0,wf=r*rt,mo=wf*w/12;
+ $("o-week").textContent=usd(wf);$("o-month").textContent=usd(mo);$("o-total").textContent=usd(mo+sv);$("o-year").textContent=usd(wf*w);$("o-save").textContent=usd(wf*(52-w));chartFee();
+}
+function calcPay(){
+ var d=+$("debt").value||0,b=null;BANDS.forEach(function(x){if(d>=x.lo)b=x});
+ if(!b){["p-prog","p-pay","p-rate","p-buy","p-pct"].forEach(function(i){$(i).textContent="n/a"});$("p-note").textContent="Below the $4,000 Program A minimum.";return}
+ $("p-prog").textContent=b.p;$("p-pay").textContent=usd(b.pay);$("p-rate").textContent=Math.round(rateOf(b)*100)+"%";$("p-buy").textContent=usd(buy(b));$("p-pct").textContent=(buy(b)/d*100).toFixed(1)+"%";
+ var i=BANDS.indexOf(b);$("p-note").textContent=b.p==="I"?"Program I pays a flat amount. The share of debt falls as debt rises.":"Next band starts at "+usd(BANDS[i+1].lo)+".";
+}
+function tableBands(){
+ $("bands").querySelector("tbody").innerHTML=BANDS.map(function(b){return "<tr"+(b.lo===20000?" class=\"tot\"":"")+"><td>"+b.p+"</td><td>"+usd(b.lo)+(b.hi?" to "+usd(b.hi)+".99":" and up")+"</td><td class=\"r\">"+usd(b.pay)+"</td><td class=\"r\">"+b.n+"</td><td class=\"r\">"+usd(b.pay-40)+"</td><td class=\"r\">"+Math.round(rateOf(b)*100)+"%</td><td class=\"r\"><b>"+usd(buy(b))+"</b></td></tr>"}).join("")
+}
+
+/* ---------- internal profit calculator ---------- */
+function commission(per){var t=[[20,250],[15,300],[Infinity,350]],left=per,sum=0;for(var i=0;i<t.length;i++){var u=Math.min(left,t[i][0]);sum+=u*t[i][1];left-=u;if(left<=0)break}return sum}
+function calcProfit(){
+ var g=+$("gw").value||0,fp=(+$("fp").value||0)/100,rp=Math.max(1,+$("rp").value||1),pay=+$("pay").value||0,fee=+$("fee").value||0,oth=+$("oth").value||0;
+ var paid=g*52/12*fp,comm=commission(paid/rp)*rp,rev=paid*pay,net=rev-comm-fee-oth;
+ $("r-paid").textContent=paid.toFixed(0);$("r-comm").textContent=usd(comm);$("r-rev").textContent=usd(rev);
+ var n=$("r-net");n.textContent=usd(net);n.style.color=net<0?"#f87171":"#4ade80";
+ var fixed=fee+oth,be=pay>REP?Math.ceil(fixed/(pay-REP)):NaN;$("r-be").textContent=isFinite(be)?be:"n/a";
+ var scale=Math.max(100,isFinite(be)?be*2:100,paid*1.25),fill=$("trk-fill"),tick=$("trk-be");
+ fill.style.width=Math.min(100,paid/scale*100)+"%";fill.style.background=net<0?"linear-gradient(90deg,#b91c1c,#f87171)":"linear-gradient(90deg,#0d9488,#4ade80)";
+ if(isFinite(be)){tick.style.display="block";tick.style.left=Math.min(100,be/scale*100)+"%";$("trk-be-l").textContent="Break-even "+be}else tick.style.display="none";
+ $("trk-cap").textContent=isFinite(be)?(paid>=be?"Paid files are "+(paid-be).toFixed(0)+" above break-even.":"Paid files are "+(be-paid).toFixed(0)+" below break-even."):"Payout per file is below rep pay, so there is no break-even.";
+}
+
+/* ---------- checklist ---------- */
+/* Each item: [title, ask, background (Shield-safe), why it matters to us (internal), good answer (internal), red flag (internal)] */
+var CHK=[
+["Billing And Production",[
+ ["Billing cycle",
+  `Is the $1,000 per rep fee invoiced weekly, as a flat four-week month ($16,000 for four reps), or by calendar days through the month at about 4.33 weeks ($17,333)? Please confirm which one applies in writing.`,
+  `Four reps at $1,000 is $4,000 a week. A calendar month is not four weeks, so the basis changes the monthly invoice.`,
+  `A flat four-week month saves $1,333 a month, $16,000 a year. Our model carries $17,333, so any improvement is upside.`,
+  `Weekly invoices for completed weeks only, or a flat four-week month.`,
+  `A flat 4.33 weeks with no credits, billed whether or not reps worked.`],
+ ["Fee basis",
+  `Is the fee for logged production hours, up to 40 a week, prorated when a week is not completed? What counts as production time, and does the weekly fee include the calls delivered to the rep?`,
+  `We propose paying for production: $1,000 per completed 40-hour week, which is $25 per rep hour.`,
+  `We should not pay for idle seats, absences or weeks a rep never reached the phones.`,
+  `Hourly proration from Shield's logged hours, with a weekly report that reconciles to the invoice.`,
+  `A full week charged regardless of hours, or no report to check it against.`],
+ ["Credits",
+  `Will you credit the fee for Shield holidays and closures, for phone, dialer, CRM or credit-pull outages by the hour, for the training week before reps are on phones, for a call-delivery shortfall below an agreed weekly minimum, and for any vacant seat until a replacement is on phones?`,
+  `These are the five situations where a seat is paid for but not producing.`,
+  `Billing 50, 48 or 46 weeks a year instead of 52 is worth $8,000, $16,000 or $24,000 a year. This is the one line Shield can move without new data.`,
+  `Credits for at least holidays, outages, vacant seats and the training week.`,
+  `No credits at all, or credits only at Shield's discretion.`],
+ ["Attendance and coverage",
+  `Will we receive attendance by rep by day: scheduled, logged in and hours on phones? Do trained substitutes cover an absent rep, and are they in the fee? When a rep leaves, how fast is the seat refilled, and is the fee credited until then?`,
+  `Shield hires, manages and replaces the reps, so we depend on Shield to keep four seats filled.`,
+  `Production, not headcount, is what pays us. A seat that is empty for two weeks costs about $2,000 in fee for nothing.`,
+  `Daily attendance report, named substitutes, replacement within a set number of days with fee credit meanwhile.`,
+  `No attendance data, or no commitment on refilling a seat.`],
+ ["Services charge",
+  `Please confirm the credit report and document charge: is it $1,500 a month for four reps, is it flat or per pull, and how does it change at six, eight and twelve reps?`,
+  `We understand about $1,500 a month comes off the top for credit reports and documents with four reps.`,
+  `It is a fixed cost on top of the fee. If it is per pull, careless pulling raises our cost.`,
+  `A flat $1,500, or a clear per-pull rate we can budget.`,
+  `An open-ended per-pull charge with no cap.`]]],
+["Payout Rules",[
+ ["Buyout formula",
+  `Please point us to the page of the affiliate program and payout documents that sets the buyout: (monthly payment minus $40) × 6 × 65% under $20,000 of enrolled debt, and × 100% from $20,000, paid as one lump after the first payment clears.`,
+  `Our schedule is derived from the signup documents, and we want to cite the source page in our records.`,
+  `The original page is not in our files. Every revenue figure in the model rests on this formula.`,
+  `A written confirmation naming the page, matching the formula exactly.`,
+  `Any difference in the $40, the six months, or the 65% and 100% rates.`],
+ ["Bands and payments",
+  `Please confirm programs A to I: the enrolled-debt range, the client monthly payment and the number of payments for each. We have A at $220 for 18 payments, B at $220 for 24, C at $220 for 36, then $270, $320, $370, $420, $520 and $620 for 36 payments.`,
+  `The payments table on the Payouts tab lists what we have.`,
+  `A, B and C pay the same $702 buyout whatever the length, so small files carry the lowest value.`,
+  `An exact match to the Payouts tab.`,
+  `Different amounts or bands, which would change every payout figure.`],
+ ["Above $50,000",
+  `Is there a program above $50,000 of enrolled debt, or is $620 the top payment for any larger file? Can we elect revenue share on files of $50,000 and up only, deciding each file on the spot, for the first six months?`,
+  `Program I pays a flat $3,480, so the payout falls as a share of debt as the file gets larger.`,
+  `Revenue share beats the buyout only if monthly cancellations stay under about 9.1%. At the 15% we assume it is worth less, so we want data before electing.`,
+  `Yes to a file-by-file election on these files, with cancellation data to support it.`,
+  `Revenue share forced on all files, or no option at all.`],
+ ["Election",
+  `Is the buyout-versus-revenue-share election made file by file at enrollment, and can it change afterward?`,
+  `Adam said mixing in revenue share is easy to manage, about 80% buyout and 20% revenue share.`,
+  `We want buyouts for cash speed early and revenue share only on files we judge lower risk once a reserve is built.`,
+  `File-by-file choice at enrollment.`,
+  `One election for the whole book, locked.`],
+ ["Payout timing",
+  `Please confirm the payout dates for the lump, the 10th and 24th, which date applies after a first payment clears, and whether there is any clawback, minimum or reserve if a client cancels or is refunded after the lump is paid.`,
+  `The first payment lands about 18 days after signup. With the 10th and 24th payout dates that is 30 to 45 days from signup to cash.`,
+  `A clawback would turn a one-time buyout into a contingent one and change how much reserve we hold.`,
+  `No clawback after the first payment clears, and a named payout date.`,
+  `Open-ended reversal rights.`],
+ ["Reporting",
+  `Is each buyout reported and paid on its own, or are buyouts batched into one lump-sum transfer with a corresponding report?`,
+  `This is an accounting question: we reconcile each deposit to the files behind it.`,
+  `We tie deposits to files and to rep payroll. Batched transfers need a file-level report to reconcile. Do not raise the $50 payment adjustment on this call.`,
+  `File-level report with every transfer.`,
+  `A lump with no breakdown.`]]],
+["Data, Last 90 Days",[
+ ["Band mix",
+  `For the last 90 days, what percent of enrollments and of paid files fell in each of the nine bands, including the share at $20,000 and up and under $10,000? Percentages are enough; we do not need totals or what Shield earns.`,
+  `The payout steps up by band and jumps at $20,000, so two books with the same average can pay very differently.`,
+  `This is the most valuable data. A book of files near $17.5K earns about $31,000 a month in our model, while the same average spread across the $20,000 line earns about $44,000.`,
+  `Percentages by band from real files like ours.`,
+  `Only a blended average, or a refusal to share the mix.`],
+ ["First-payment rate",
+  `What is the first-payment success rate overall and by band?`,
+  `The buyout is paid only on files whose first payment clears.`,
+  `We measure about 60%. Shield claims 80%, and Adam called 50% right on the nose. Every point is worth the same as a point of volume.`,
+  `A measured rate by band, close to 60%.`,
+  `A claimed 80% with no data behind it.`],
+ ["The $19K average",
+  `How is the $19K average measured: per signed or per paid file, mean or median, and does it include debt not on the credit report such as medical bills and collections?`,
+  `An average can hide the shape of the book.`,
+  `A per-signed mean that includes off-report debt would overstate what paid files look like.`,
+  `Per paid file, median shown beside the mean.`,
+  `Per signed file, mean only.`],
+ ["22 to 25 enrollments a week",
+  `Is 22 to 25 enrollments a week for four reps before or after first-payment failures? What does that look like per rep per week?`,
+  `Adam said he pretty much guarantees this range on four reps, and that his top rep does 50 to 60 a month.`,
+  `We model it as gross, then apply our own first-payment rate once. If it is already net, results improve.`,
+  `Clear gross figure with the rate shown separately.`,
+  `A figure that mixes both.`],
+ ["Cancellation rates by band",
+  `Can we get cancellation rates by band for files like ours, month by month through the first ten payments?`,
+  `A revenue-share file at $20,000 and up needs 10 payments to match the buyout, and under $20,000 needs 4.`,
+  `We have no measured rate. This decides every revenue-share election, including files of $50,000 and up.`,
+  `Cancellation by band and month.`,
+  `No data, or only a blended figure.`]]],
+["Operations",[
+ ["Who closes",
+  `Are the four reps closers, or do they qualify calls and hand them to a team lead who closes? If a team lead closes, is that person included in the $1,000 per rep, and who earns the commission?`,
+  `Adam described new reps as qualifiers who put pitchable calls in front of the team lead.`,
+  `The price and the 22 to 25 estimate read as if reps close their own files. If a team lead closes, the volume claim and our commission plan both change.`,
+  `Reps close their own files from the start, or the team lead is in the fee at no commission cost to us.`,
+  `Reps hand off and we also pay commission on files they did not close.`],
+ ["Schedule",
+  `Please confirm in writing the weekly schedule for our reps: days, start and end times, and breaks. We understand 9:00 AM to 5:00 PM Eastern, which is 6:00 AM to 2:00 PM Pacific.`,
+  `Shield sets the hours and manages scheduling under this arrangement.`,
+  `Our own hours and manager add-on rules do not apply to these reps, so the schedule must be in the agreement.`,
+  `A written Monday to Friday schedule.`,
+  `Hours that can change at Shield's discretion.`],
+ ["Coaching tool",
+  `Can you demo the live AI call coaching, is it included in the fee, and what data does it use?`,
+  `Adam says every call is tapped into an AI loaded with company data and that it lifts reps from about 3 to about 8 deals a week.`,
+  `Treat the 60% to 80% first-pay and 3-to-8 claims as claims until the demo and real data back them. Paul likes AI and will want to see it.`,
+  `Live demo, included in the fee, with results data.`,
+  `An extra charge, or no demo.`],
+ ["Access",
+  `Will we have access to call recordings, files and reporting for our own quality control? Does the CRM update in real time, is daily reporting comprehensive, and can we have API pull access to our files and reports?`,
+  `We review enrollments before commission releases.`,
+  `We pay commission only after a recording passes our intake checklist, so we need the recordings and an API feed.`,
+  `Recordings, real-time CRM and API access.`,
+  `Reports only, with a delay.`],
+ ["Capacity",
+  `How many seats beyond four can you add, how fast, and how large a team could we run in your facility in seats, phone lines, team leads and calls per rep? Does call volume per rep hold at six, eight and twelve reps?`,
+  `We want to know the ceiling before we plan growth.`,
+  `Growth only works if calls per rep hold as seats are added. The profit model scales with paid files, not with seats.`,
+  `A named capacity and a ramp time.`,
+  `Volume per rep that falls as seats are added.`],
+ ["Credit pulls and off-report debt",
+  `How many credit reports are pulled per rep per week on average? Are reps trained to be conservative, and not to pull on people who state low or no debt? How much emphasis are reps trained to place on asking about debt not on the report, such as tribal loans, medical debt and certain collections?`,
+  `We pay for credit reports and documents, and larger enrolled debt raises the program band.`,
+  `Pulls on callers with no debt waste money. Asking about off-report debt is how files reach the $10,000 and $20,000 lines, and it is part of the job, not a bonus.`,
+  `A conservative pull policy and a standard off-report debt question set.`,
+  `Pulls on every caller, or no off-report questions.`]]],
+["Call Flow And Fair Mix",[
+ ["Routing",
+  `How are inbound calls and overflow routed to our reps: round robin, longest idle, skills-based or by the caller's stated debt? Is any call pre-screened or tiered by debt before routing?`,
+  `We understand Shield cannot control call volume, and that overflow is only received when Shield's own agents are occupied. We do not believe Shield would skew calls deliberately.`,
+  `The call mix is the margin. Files under $10,000 pay $702, so a steady stream of small files can sink the month.`,
+  `Round robin or longest idle, with no pre-screening by debt.`,
+  `Routing by stated debt, or tiers that put lower-debt callers on our seats.`],
+ ["Same mix as Shield's agents",
+  `Will our reps receive the same call mix as your own agents, including calls from your own marketing? Can you confirm they are not routed a lower-debt share? What share of their calls is overflow versus direct, and does either skew lower debt? Are higher-debt calls ever held for your own agents or team leads?`,
+  `We want a representative mix, not a stream of callers below a given debt level.`,
+  `If our reps only get overflow, the mix may be worse than the book Shield quotes us.`,
+  `A written statement that our reps get the same mix.`,
+  `Higher-debt calls held back for Shield's own agents.`],
+ ["Weekly mix report",
+  `Can we receive a weekly report by rep of calls received, gross enrollments and the debt-band mix of those enrollments in percentages, so we can compare it with Shield's overall mix?`,
+  `Percentages are enough. We do not need totals or what Shield earns.`,
+  `This lets us catch a skew in weeks, not quarters.`,
+  `A standing weekly report.`,
+  `Quarterly or on request only.`],
+ ["Remedy",
+  `If our reps' debt mix falls materially below an agreed benchmark, for example below Shield's overall mix for four consecutive weeks, what is the remedy: rebalanced routing, a fee credit, or the right to exit?`,
+  `A benchmark with a remedy keeps both sides honest without accusing anyone.`,
+  `Without a remedy the report is only information.`,
+  `Rebalanced routing first, then a credit or an exit right.`,
+  `No remedy.`]]],
+["Commercial",[
+ ["Term and exit",
+  `What are the minimum term, notice and exit terms, including how files already enrolled are treated? Is any fee charged during onboarding? What does Shield pay or credit if a rep leaves during the training week?`,
+  `Adam said the investor should expect about two months before it makes money, so the term should allow for that.`,
+  `Month 1 is all fee and no revenue. A long minimum term with no onboarding credit is the largest exposure.`,
+  `Short minimum, notice of 30 days or less, and no cliff on enrolled files.`,
+  `A long lock-in with a fee from day one.`],
+ ["Agreements",
+  `Does this change or modify any terms of our previous agreements, or will a new agreement supersede all others?`,
+  `We want one clear set of terms.`,
+  `Keep staffing and payout in separate agreements with no set-off, contracted through Entity B. Shield would be payout partner, call supplier and staffing vendor at once.`,
+  `A separate staffing agreement and an unchanged payout agreement.`,
+  `A single agreement that lets Shield set off one against the other.`],
+ ["Data ownership and other terms",
+  `Who owns client files and data if the arrangement ends? Is there any exclusivity, non-circumvention or confidentiality term, in both directions?`,
+  `We want the same protection for both sides.`,
+  `Get an NDA signed before Paul and Adam speak directly. All revenue would come from one program, so exit rights matter.`,
+  `We keep client files and data, with mutual confidentiality.`,
+  `Exclusivity on our side only.`]]]
+];
+function esc(t){return t}
+function buildChecklist(){
+ var n=0,html="";
+ html+="<div class=\"card hot\"><h4>How To Run The Call</h4><p><b style=\"color:#fff\">Open:</b> \"We would like to leave this call with three things in writing: the billing basis, the buyout schedule and the call mix. We will go through the rest in order.\"</p><p><b style=\"color:#fff\">Close:</b> \"Can you send these answers in writing by a date we agree on today, so we can finalize the agreement?\"</p></div>";
+ CHK.forEach(function(g){html+="<h3 class=\"st\">"+g[0]+"</h3>";
+  g[1].forEach(function(it){n++;
+   html+="<div class=\"qcard\"><div class=\"chk\"><input type=\"checkbox\" id=\"c"+n+"\"><label for=\"c"+n+"\"><b>"+n+". "+it[0]+"</b></label></div>"
+    +"<div class=\"ask\"><span class=\"lab\">Ask Shield</span>"+it[1]+"</div>"
+    +"<p class=\"bg\"><span class=\"lab\">Background</span>"+it[2]+"</p>"
+    +"<div class=\"why int\"><p><span class=\"lab\">Why It Matters To Us</span>"+it[3]+"</p>"
+    +"<div class=\"gf\"><p class=\"good\"><span class=\"lab\">Good Answer</span>"+it[4]+"</p><p class=\"flag\"><span class=\"lab\">Red Flag</span>"+it[5]+"</p></div></div></div>"});
+ });
+ $("chk-root").innerHTML=html;return n;
+}
+var TOTAL=buildChecklist();
+function updProg(){var d=0;for(var i=1;i<=TOTAL;i++)if($("c"+i).checked)d++;$("prog").style.width=(d/TOTAL*100)+"%";$("prog-t").textContent=d+" of "+TOTAL+" confirmed"}
+
+/* ---------- count-up tiles ---------- */
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(root){
+ if(reduce)return;
+ root.querySelectorAll("[data-count]").forEach(function(el){
+  var to=+el.dataset.count,pre=el.dataset.pre||"",suf=el.dataset.suf||"",t0=null;
+  function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e).toLocaleString("en-US")+suf;if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f)})
+}
+
+/* ---------- share mode + routing ---------- */
+function isShare(){return document.body.classList.contains("share")}
+function route(){
+ var h=(location.hash||"#overview").slice(1);
+ if(!$("v-"+h))h="overview";
+ if(isShare()&&INTERNAL.indexOf(h)>-1){h="overview";if(location.hash!=="#overview")history.replaceState(null,"","#overview")}
+ document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
+ document.querySelectorAll("#tabs a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0);countUp($("v-"+h));
+}
+function setShare(on){
+ document.body.classList.toggle("share",on);$("share-lbl").textContent=on?"Share View On":"Internal View";
+ try{sessionStorage.setItem("ft.shield.share",on?"1":"0")}catch(e){}
+ route();
+}
+$("share-toggle").addEventListener("change",function(){setShare(this.checked)});
+try{var sv=sessionStorage.getItem("ft.shield.share");if(sv==="0"){$("share-toggle").checked=false;document.body.classList.remove("share");$("share-lbl").textContent="Internal View"}}catch(e){}
+
+/* ---------- notes + ticks persist per browser ---------- */
+var STORE="ft.shield.confirm";
+function save(){try{var o={n:$("notes").value,c:[]};for(var i=1;i<=TOTAL;i++)if($("c"+i).checked)o.c.push(i);localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(STORE)||"null");if(!o)return;$("notes").value=o.n||"";(o.c||[]).forEach(function(i){var c=$("c"+i);if(c)c.checked=true})}catch(e){}}
+
+tableBands();tableKeep();chartPay();chartKeep();chartScn();calcFee();calcPay();calcProfit();load();updProg();route();
+addEventListener("hashchange",route);
+["reps","rate","wk","svc"].forEach(function(i){$(i).addEventListener("input",calcFee)});
+$("debt").addEventListener("input",calcPay);
+["gw","fp","rp","pay","fee","oth"].forEach(function(i){$(i).addEventListener("input",calcProfit)});
+$("chk-root").addEventListener("change",function(){updProg();save()});
+$("notes").addEventListener("input",save);
+})();
+</script>
+<script src="https://ai.fundingtier.com/toolkit.js" defer></script>
+</body>
+</html>
