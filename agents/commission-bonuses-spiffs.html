@@ -300,13 +300,13 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
       <div class="panel-hd">
         <div class="titles">
           <div class="panel-title">Debt Validation — Consumer Shield</div>
-          <div class="panel-subtitle">Flat commission by program, paid in full after the first program payment</div>
+          <div class="panel-subtitle">$450 per first paid file on every program, paid in full after the first program payment. Applies to files enrolled from December 21, 2026; earlier files keep the schedule in force when enrolled.</div>
         </div>
         <span class="panel-badge" style="background:rgba(26,110,216,.1);color:var(--blue);border:1px solid rgba(26,110,216,.25);">$4,000 min</span>
       </div>
       <div class="panel-body">
         <div class="callout route" style="margin-bottom:16px;">
-          <strong>Deal routing:</strong> Consumer Shield accepts <strong>$4,000+</strong>. Deals <strong>$4,000–$5,999</strong> → Consumer Shield only. Deals <strong>$6,000–$6,999</strong> → Consumer Shield or Debt Resolution (both pay the same $150). Deals <strong>$7,000+</strong> → any product.
+          <strong>Deal routing:</strong> Consumer Shield accepts <strong>$4,000+</strong>. Deals <strong>$4,000–$5,999</strong> → Consumer Shield only. Deals <strong>$6,000–$6,999</strong> → Consumer Shield or Debt Resolution (Consumer Shield pays $450; Debt Resolution pays $150). Deals <strong>$7,000+</strong> → any product.
         </div>
 
         <label class="field-label">Total Enrolled Debt ($)</label>
@@ -361,7 +361,7 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
       </div>
       <div class="panel-body">
         <div class="callout route" style="margin-bottom:16px;">
-          <strong>Deal routing:</strong> Debt Resolution accepts <strong>$6,000+</strong>. Deals <strong>$6,000–$9,999</strong> → Debt Resolution or Debt Validation (both pay $150). Deals <strong>$7,000+</strong> → any product.
+          <strong>Deal routing:</strong> Debt Resolution accepts <strong>$6,000+</strong>. Deals <strong>$6,000–$9,999</strong> → Debt Resolution or Debt Validation (Debt Resolution pays $150; Debt Validation pays $450). Deals <strong>$7,000+</strong> → any product.
           <strong>Blocked in ID, ND, GA</strong> — route those states to Debt Validation instead.
         </div>
 
@@ -581,15 +581,15 @@ function ldTierFor(vol){ return LD_TIERS.find(t=>vol>=t.min && vol<=t.max) || LD
 
 // ── Debt Validation (Consumer Shield): flat $ by program ──
 const CS_PROGS = [
-  {code:'A', range:'$4,000 – $4,999',   min:4000,  max:4999,     total:150, p2:150, p4:0},
-  {code:'B', range:'$5,000 – $8,799',   min:5000,  max:8799,     total:150, p2:150, p4:0},
-  {code:'C', range:'$8,800 – $9,999',   min:8800,  max:9999,     total:150, p2:150, p4:0},
-  {code:'D', range:'$10,000 – $14,999', min:10000, max:14999,    total:225, p2:175, p4:50},
-  {code:'E', range:'$15,000 – $19,999', min:15000, max:19999,    total:275, p2:200, p4:75},
-  {code:'F', range:'$20,000 – $24,999', min:20000, max:24999,    total:350, p2:250, p4:100},
-  {code:'G', range:'$25,000 – $29,999', min:25000, max:29999,    total:400, p2:300, p4:100},
-  {code:'H', range:'$30,000 – $49,999', min:30000, max:49999,    total:500, p2:375, p4:125},
-  {code:'I', range:'$50,000+',          min:50000, max:Infinity, total:600, p2:450, p4:150},
+  {code:'A', range:'$4,000 – $4,999',   min:4000,  max:4999,     total:450, p2:450, p4:0},
+  {code:'B', range:'$5,000 – $8,799',   min:5000,  max:8799,     total:450, p2:450, p4:0},
+  {code:'C', range:'$8,800 – $9,999',   min:8800,  max:9999,     total:450, p2:450, p4:0},
+  {code:'D', range:'$10,000 – $14,999', min:10000, max:14999,    total:450, p2:450, p4:0},
+  {code:'E', range:'$15,000 – $19,999', min:15000, max:19999,    total:450, p2:450, p4:0},
+  {code:'F', range:'$20,000 – $24,999', min:20000, max:24999,    total:450, p2:450, p4:0},
+  {code:'G', range:'$25,000 – $29,999', min:25000, max:29999,    total:450, p2:450, p4:0},
+  {code:'H', range:'$30,000 – $49,999', min:30000, max:49999,    total:450, p2:450, p4:0},
+  {code:'I', range:'$50,000+',          min:50000, max:Infinity, total:450, p2:450, p4:0},
 ];
 function csProgFor(debt){ return CS_PROGS.find(p=>debt>=p.min && debt<=p.max) || null; }
 

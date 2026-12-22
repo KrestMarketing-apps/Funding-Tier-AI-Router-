@@ -9,6 +9,13 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-21
+
+### Shield Services — second payment on $20,000+ files, and $450 rep commission
+- **Source:** Adam Robles (Shield Services) call, Dec 21, 2026 (verbal, not yet in writing); Nathan (Dec 21) confirmed both.
+- **Change:** A Shield file buyout on $20,000+ of debt now needs two cleared client payments (was: after payment 1). Debt Validation commission is $450 per first paid file on every program (was $150 to $600 by program), for files enrolled from Dec 21, 2026; earlier files keep the old schedule.
+- **Updated:** `admins/payout-reconciliation.html`, `agents/commission-bonuses-spiffs.html`, assistant knowledge (rebuilt)
+
 ## 2026-12-17
 
 ### Get Support panel — scroll fix and Affiliate Support vs Customer Service split
