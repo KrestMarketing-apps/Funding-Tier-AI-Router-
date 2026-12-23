@@ -221,6 +221,53 @@ export default async function handler(req, res) {
       : `<div class="label">Estimated Savings vs Current Path</div>
           <div class="value">${currency(savings)}</div>`;
 
+    // Hero "math" card (all programs except the legal-reviewed Debt Resolution
+    // layout): debt, plus interest, crossed-out total, then the program total.
+    // Falls back to the single hero figure when the numbers are not there.
+    const debtNow = Math.round(Number(totalDebt) || 0);
+    const newTotal = Math.round(Number(recommended.totalCost) || 0);
+    const interestAdded = neverPaysOff
+      ? Math.round(interestAt36 || 0)
+      : Math.round((Number(doNothing.totalPayback) || 0) - debtNow);
+    let mathCard = '';
+    if (!isLegacy && debtNow > 0 && newTotal > 0 && interestAdded > 0) {
+      const oldTotal = debtNow + interestAdded;
+      const lower = newTotal < oldTotal;
+      const curPay = Math.round(Number(doNothing.monthlyPayment) || 0);
+      const newPay = Math.round(Number(recommended.monthlyPayment) || 0);
+      const curMonths = Math.round(Number(doNothing.monthsToPayoff) || 0);
+      const newMonths = Math.round(Number(recommended.term) || 0);
+      const hasSecured = (rows || []).some((r) => r && r.isSecured);
+      const perMonth = (pay, months) =>
+        pay > 0 ? `About <strong>${currency(pay)} a month</strong>${months > 0 ? ` for ${months} months` : ''}` : '';
+      // Older links carry no paymentIsEntered flag and used minimum payments,
+      // which shrink over time.
+      const curPayLine = neverPaysOff
+        ? `${curPay > 0 ? `At ${currency(curPay)} a month, you` : 'You'} would still owe about <strong>${currency(balanceAt36 || 0)}</strong> after 3 years`
+        : doNothing.paymentIsEntered === undefined
+          ? (curMonths > 0 ? `Making minimum payments for ${curMonths} months` : '')
+          : perMonth(curPay, curMonths);
+
+      mathCard = `
+          <div class="mc-block mc-now">
+            <div class="mc-title">If You Keep Paying As You Do Now</div>
+            <div class="mc-row"><span>${hasSecured ? 'Your Debt Today' : 'Your Unsecured Debt Today'}</span><span>${currency(debtNow)}</span></div>
+            <div class="mc-row mc-red"><span>+ Interest Your Creditors Charge${neverPaysOff ? ' (Next 3 Years)' : ''}</span><span>+ ${currency(interestAdded)}</span></div>
+            <div class="mc-row mc-sum"><span>${neverPaysOff ? 'Adds Up To, And Still Not Paid Off' : 'Total You Would Pay'}</span><span class="${lower ? 'mc-strike' : ''}">${currency(oldTotal)}</span></div>
+            ${curPayLine ? `<div class="mc-sub">${curPayLine}</div>` : ''}
+          </div>
+          <div class="mc-arrow" aria-hidden="true">&#8595;</div>
+          <div class="mc-block mc-new">
+            <div class="mc-title">With The ${escapeHtml(programName === 'Recommended Program' ? 'New Program' : programName)}</div>
+            <div class="mc-row mc-total"><span>${lower ? 'Your New Estimated Total' : 'Your Estimated Total'}</span><span>${currency(newTotal)}</span></div>
+            ${newPay > 0 ? `<div class="mc-sub">${perMonth(newPay, newMonths)}</div>` : ''}
+          </div>
+          ${lower && !neverPaysOff ? `<div class="mc-diff">That is about <strong>${currency(oldTotal - newTotal)} less</strong></div>` : ''}
+          ${program && program.key === 'CONSUMER SHIELD'
+            ? `<div class="mc-please"><strong>Please note:</strong> this total is the program fee. It does not pay off your debts. ${escapeHtml(debtOutcome.replace('The program fee covers the review and dispute work. ', ''))} Estimates only, not guaranteed.</div>`
+            : `<div class="mc-note">Estimates only, not guaranteed.${debtOutcome ? ` ${escapeHtml(debtOutcome)}` : ''}</div>`}`;
+    }
+
     const currentPathSavingsCell = neverPaysOff
       ? `<div class="label">Balance After 36 Months At Your Current Payment</div><div class="value">${balanceAt36 !== null ? currency(balanceAt36) : 'Not available'}</div><div class="sub">at ${currency(doNothing.monthlyPayment || 0)}/mo the balance keeps growing (estimate)</div>`
       : `<div class="label">Estimated Savings vs Your Current Payment</div><div class="value">${currency(savings)}</div><div class="sub">vs paying ${currency(doNothing.monthlyPayment || 0)}/mo until paid off (${currency(doNothing.totalPayback || 0)} total)</div>`;
@@ -247,10 +294,10 @@ export default async function handler(req, res) {
     const next36Section = interestAt36 === null ? '' : `
     <section class="section do-nothing">
       <h2>Over The Next 36 Months <span class="est-tag">Estimated</span></h2>
-      <p class="lead">A like-for-like look at the same 36-month window on your current path and in the program.</p>
+      <p class="lead">The same 3 years, side by side: keeping your payments as they are now, or using the program.</p>
       <div class="kpi-grid kpi-3">
-        <div class="kpi kpi-warn"><div class="label">Interest You Would Pay On The Current Path</div><div class="value">${currency(interestAt36)}</div><div class="sub">over 36 months (estimate)</div></div>
-        <div class="kpi kpi-warn"><div class="label">Balance Still Owed After 36 Months</div><div class="value">${balanceAt36 !== null ? currency(balanceAt36) : 'Not available'}</div><div class="sub">on the current path (estimate)</div></div>
+        <div class="kpi kpi-warn"><div class="label">Interest You Would Pay If Nothing Changes</div><div class="value">${currency(interestAt36)}</div><div class="sub">over 36 months (estimate)</div></div>
+        <div class="kpi kpi-warn"><div class="label">Balance Still Owed After 36 Months</div><div class="value">${balanceAt36 !== null ? currency(balanceAt36) : 'Not available'}</div><div class="sub">if nothing changes (estimate)</div></div>
         <div class="kpi kpi-green"><div class="label">Program Cost Over The Same Period</div><div class="value">${currency(recommended.totalCost || 0)}</div><div class="sub">estimated total program cost</div></div>
       </div>
       <div class="footer-note">${escapeHtml(DO_NOTHING_COPY.disclosure)}</div>
@@ -411,7 +458,7 @@ export default async function handler(req, res) {
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1fr 1fr;
       gap: 24px;
       align-items: center;
     }
@@ -464,6 +511,24 @@ export default async function handler(req, res) {
       line-height: 1.7;
       color: rgba(255,255,255,0.95);
     }
+    .math-card { background:#fff; color:#0f172a; border-radius:24px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.14); }
+    .mc-block { border-radius:16px; padding:16px 18px; }
+    .mc-now { background:#fdf6f6; border:1px solid #f5dada; }
+    .mc-new { background:#ecfdf5; border:1px solid #99f6e4; }
+    .mc-title { font-size:15px; font-weight:800; margin-bottom:10px; color:#334155; }
+    .mc-new .mc-title { color:#0f766e; }
+    .mc-row { display:flex; justify-content:space-between; align-items:baseline; gap:14px; font-size:15px; padding:5px 0; }
+    .mc-row span:last-child { font-weight:800; font-size:19px; white-space:nowrap; }
+    .mc-red { color:#c0262d; }
+    .mc-sum { border-top:2px solid #e9c9c9; margin-top:6px; padding-top:10px; font-weight:700; }
+    .mc-strike { color:#64748b; text-decoration:line-through; text-decoration-color:#dc2626; text-decoration-thickness:3px; }
+    .mc-total { font-weight:700; }
+    .mc-total span:last-child { font-size:38px; font-weight:900; color:#0f766e; line-height:1; }
+    .mc-sub { margin-top:6px; font-size:13px; color:#64748b; }
+    .mc-arrow { text-align:center; font-size:20px; line-height:1; padding:7px 0; color:#0d9488; font-weight:900; }
+    .mc-diff { margin-top:12px; text-align:center; font-size:17px; padding:11px; border-radius:14px; background:#0f766e; color:#fff; }
+    .mc-note { margin-top:10px; font-size:11.5px; line-height:1.55; color:#64748b; }
+    .mc-please { margin-top:10px; font-size:13px; line-height:1.55; padding:10px 13px; border-radius:12px; background:#fffbeb; border:1px solid #fcd34d; color:#78350f; }
     .section {
       margin-top: 28px;
       border-radius: 24px;
@@ -500,7 +565,7 @@ export default async function handler(req, res) {
       box-shadow: 0 10px 25px rgba(220,38,38,0.35);
     }
     .kpi-red::after {
-      content: "Current Path";
+      content: "If Nothing Changes";
       display: block;
       margin-top: 10px;
       font-size: 11px;
@@ -687,8 +752,11 @@ export default async function handler(req, res) {
     @media (max-width: 900px) {
       .kpi-grid.kpi-3, .two-col, .savings-strip { grid-template-columns: 1fr; }
       .hero-grid, .kpi-grid, .debt-item {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
+      .hero { padding: 28px 18px; }
+      .math-card { padding: 12px; }
+      .mc-total span:last-child { font-size: 32px; }
       h1 {
         font-size: 34px;
       }
@@ -740,19 +808,22 @@ export default async function handler(req, res) {
           <p>
             ${isLegacy
               ? 'This page is designed to help you clearly understand how your current debt path compares to a potential attorney-led debt resolution program, including your estimated monthly payment and estimated program payments.'
-              : 'This page is designed to help you clearly understand how your current debt path compares to a potential new structured resolution program, including the estimated monthly payment difference and estimated total cost.'}
+              : 'Here is the simple math: what your debt is estimated to cost if you keep paying as you do now, next to what it is estimated to cost with a new program.'}
           </p>
           <div class="cta-wrap">
             <a class="btn btn-primary" href="${PHONE_TEL}">Call Funding Tier ${PHONE_TEXT}</a>
           </div>
         </div>
-        <div class="hero-card">
+        ${mathCard
+          ? `<div class="math-card">${mathCard}
+        </div>`
+          : `<div class="hero-card">
           ${heroFigure}
           <div class="subcopy">
             State: <strong>${safeState}</strong><br/>
             Total debt reviewed: <strong>${currency(totalDebt)}</strong>
           </div>
-        </div>
+        </div>`}
       </div>
     </section>
 
@@ -765,7 +836,7 @@ export default async function handler(req, res) {
     <section class="section">
       <h2>Your Estimated Snapshot</h2>
       <p class="lead">
-        Below is a simple estimate showing how your current path compares to a potential new structured program option.
+        Below is a simple estimate showing how paying as you do now compares to a potential new program.
       </p>
 
       <div class="kpi-grid">
@@ -794,7 +865,7 @@ export default async function handler(req, res) {
           <thead>
             <tr>
               <th>Detail</th>
-              <th>Current Path</th>
+              <th>Keep Paying As You Do Now</th>
               <th class="best-col">${escapeHtml(programName)}</th>
             </tr>
           </thead>
@@ -836,7 +907,7 @@ export default async function handler(req, res) {
       <div class="explain-box">
         <div class="check-icon">✓</div>
         <div>
-          <strong>Why this matters:</strong> continuing to make minimum payments can stretch debt out for a long time and materially increase the total you pay. A structured program may provide a more controlled path with a lower estimated total cost compared with your current path.
+          <strong>Why this matters:</strong> continuing to make minimum payments can stretch debt out for a long time and materially increase the total you pay. A structured program may provide a more controlled path with a lower estimated total cost than paying as you do now.
         </div>
       </div>
     </section>
