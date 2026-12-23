@@ -655,7 +655,7 @@
     <div class="card" style="margin-top:26px;">
       <h3>How to use the other tabs</h3>
       <ul style="color:var(--ink-soft);font-size:14.5px;line-height:1.8;padding-left:18px;margin:0;">
-        <li><strong>Enrollment Process</strong> &mdash; the 5-step Keystone Consumer Services CRM walkthrough (create customer, pull credit, budget, quote &amp; ACH, documents) with talk tracks, annotated screenshots and a training clip for each step. Step 1 is usually skipped because the <code>push to consumer shield</code> tag creates the customer for you.</li>
+        <li><strong>Enrollment Process</strong> &mdash; the 5-step Keystone Consumer Services CRM walkthrough (create customer, pull credit, budget, quote &amp; ACH, documents) with talk tracks, annotated screenshots and a training clip for each step. Step 1 is usually skipped because the <code>push to keystone</code> tag creates the customer for you.</li>
         <li><strong>Compliance &amp; Objections</strong> &mdash; required disclosure language and how to answer common pushback.</li>
       </ul>
     </div>
@@ -718,7 +718,7 @@
 
       <div class="callout">
         <strong>You will normally skip this step</strong>
-        Funding Tier already creates the customer for you. When you apply the <code>push to consumer shield</code> tag to the contact in app.krestmarketing.com, the name, phone, email, address, DOB and SSN you captured on the inbound call are pushed into Keystone Consumer Services by webhook. Open the file in Keystone Consumer Services, check that each field came through correctly, fix anything missing or wrong, and go straight to Step 2.
+        Funding Tier already creates the customer for you. When you apply the <code>push to keystone</code> tag to the contact in app.krestmarketing.com, the name, phone, email, address, DOB and SSN you captured on the inbound call are pushed into Keystone Consumer Services by webhook. Open the file in Keystone Consumer Services, check that each field came through correctly, fix anything missing or wrong, and go straight to Step 2. <b>If the file is not there, do not tag again: create the customer by hand with Step 1 and tell your manager.</b>
         <br><br>How the tagging works: <a href="https://www.loom.com/share/83246b6cd5b7464fbc5c43bc4212241b" target="_blank" rel="noopener">How to Enter Contact Information in Our CRM + Push to Back Ends (Loom)</a> &middot; <a href="/agents/answering-inbound-calls">Inbound Call Handling SOP &rarr; push tags</a>
       </div>
 
@@ -1288,12 +1288,12 @@
           <a class="gs-btn" id="gs-open" href="/genie-prep" target="_blank" rel="noopener">Open prep sheet</a>
         </div>
         <div class="gs-status" id="gs-status" role="status" aria-live="polite"></div>
-        <p class="gs-fine"><b>Send to client</b> finds the contact in app.krestmarketing.com and adds the matching tag, which fires one of four workflows in the <b>Shield Services-Consumer Shield</b> folder. The workflow texts and emails the client the 17 questions with the expected answers and a link to their prep sheet, then removes the tag so it can be sent again.</p>
+        <p class="gs-fine"><b>Send to client</b> finds the contact in app.krestmarketing.com and adds the matching tag, which fires the matching Keystone workflow (folder <b>Shield Services-Consumer Shield</b>). The automation texts and emails the client the 17 questions with the expected answers and a link to their prep sheet, then removes the tag so it can be sent again.</p>
         <p class="gs-fine">You can also send it straight from the contact in app.krestmarketing.com by adding the tag yourself:<br>
-          <code>Shield Services-Consumer Shield-Genie Prep-ACH-English</code><br>
-          <code>Shield Services-Consumer Shield-Genie Prep-ACH-Spanish</code><br>
-          <code>Shield Services-Consumer Shield-Genie Prep-Debit-English</code><br>
-          <code>Shield Services-Consumer Shield-Genie Prep-Debit-Spanish</code></p>
+          <code>keystone-genie prep-ach-english</code><br>
+          <code>keystone-genie prep-ach-spanish</code><br>
+          <code>keystone-genie prep-debit-english</code><br>
+          <code>keystone-genie prep-debit-spanish</code></p>
       </div>
 
       <div class="talk">

@@ -1,15 +1,16 @@
 // Step 6 of the Keystone Consumer Services SOP: "Send to client".
 //
-// Adds the matching Genie prep tag to the contact in app.krestmarketing.com
-// (Funding Tier sub-account). The tag triggers one of four workflows in the
-// "Shield Services-Consumer Shield" folder, which text and email the client
-// the 17 Genie questions with the expected answers, then remove the tag so
-// it can be sent again later:
+// Adds the matching Keystone Genie prep tag to the contact in
+// app.krestmarketing.com (Funding Tier sub-account). A "Keystone - Genie Prep
+// ... (forwards)" workflow adds the matching legacy tag and removes the new one.
+// The legacy tag triggers the workflow that texts and emails the client the 17
+// Genie questions with the expected answers. All of these workflows sit in the
+// "Shield Services-Consumer Shield" folder:
 //
-//   Shield Services-Consumer Shield-Genie Prep-ACH-English
-//   Shield Services-Consumer Shield-Genie Prep-ACH-Spanish
-//   Shield Services-Consumer Shield-Genie Prep-Debit-English
-//   Shield Services-Consumer Shield-Genie Prep-Debit-Spanish
+//   keystone-genie prep-ach-english    -> ...Genie Prep-ACH-English
+//   keystone-genie prep-ach-spanish    -> ...Genie Prep-ACH-Spanish
+//   keystone-genie prep-debit-english  -> ...Genie Prep-Debit-English
+//   keystone-genie prep-debit-spanish  -> ...Genie Prep-Debit-Spanish
 //
 // The message copy lives in those workflows, not here, so it can be edited
 // in app.krestmarketing.com without a deploy.
@@ -19,10 +20,10 @@
 const GHL = 'https://services.leadconnectorhq.com';
 
 const TAGS = {
-  'ach|en': 'Shield Services-Consumer Shield-Genie Prep-ACH-English',
-  'ach|es': 'Shield Services-Consumer Shield-Genie Prep-ACH-Spanish',
-  'debit|en': 'Shield Services-Consumer Shield-Genie Prep-Debit-English',
-  'debit|es': 'Shield Services-Consumer Shield-Genie Prep-Debit-Spanish',
+  'ach|en': 'keystone-genie prep-ach-english',
+  'ach|es': 'keystone-genie prep-ach-spanish',
+  'debit|en': 'keystone-genie prep-debit-english',
+  'debit|es': 'keystone-genie prep-debit-spanish',
 };
 
 function headers() {

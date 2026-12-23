@@ -11,6 +11,12 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ## 2026-12-23
 
+### Keystone push and prep tags
+- **Source:** Nathan, Dec 23, 2026.
+- **What moved:** `push to consumer shield` → `push to keystone`; `Shield Services-Consumer Shield-Genie Prep-*` → `keystone-genie prep-*`. Old tags still work.
+- **Where:** five published "Keystone - ... (forwards)" workflows in app.krestmarketing.com add the old tag, so the existing automations are unchanged. `api/agents/genie-prep-send.js`, Inbound Call Handling SOP, Enrollment SOP and call scripts now use the new tags. Tag `enrolled-keystone` created; no automation uses it.
+- **Open:** the push automation still posts to the previous CRM webhook (useclientconnect.com). Needs the Keystone CRM webhook URL and key.
+
 ### Shield Services / Consumer Shield is now Keystone Consumer Services
 - **Source:** Nathan, Dec 23, 2026.
 - **Change:** Company name is now Keystone Consumer Services (same program and process, new CRM). Client customer service is 866-488-0132 and support@keystoneconsumer.com. The 888 number and Shield website are retired. No Keystone website yet; company lookup is National Litigation Law Group (NLLG) and the BBB link in its footer. Internal program key `CONSUMER SHIELD`, file paths, CRM tag names and signed document names are unchanged. Entries below keep the names used at the time.
