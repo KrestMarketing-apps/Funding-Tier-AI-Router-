@@ -230,8 +230,10 @@ export default async function handler(req, res) {
       ? Math.round(interestAt36 || 0)
       : Math.round((Number(doNothing.totalPayback) || 0) - debtNow);
     let mathCard = '';
-    if (!isLegacy && debtNow > 0 && newTotal > 0 && interestAdded > 0) {
+    if (debtNow > 0 && newTotal > 0 && interestAdded > 0) {
       const oldTotal = debtNow + interestAdded;
+      // Debt Resolution: program payments are not the whole cost, so the total
+      // is labelled as payments and no "less" figure is claimed.
       const lower = newTotal < oldTotal;
       const curPay = Math.round(Number(doNothing.monthlyPayment) || 0);
       const newPay = Math.round(Number(recommended.monthlyPayment) || 0);
@@ -259,11 +261,13 @@ export default async function handler(req, res) {
           <div class="mc-arrow" aria-hidden="true">&#8595;</div>
           <div class="mc-block mc-new">
             <div class="mc-title">With The ${escapeHtml(programName === 'Recommended Program' ? 'New Program' : programName)}</div>
-            <div class="mc-row mc-total"><span>${lower ? 'Your New Estimated Total' : 'Your Estimated Total'}</span><span>${currency(newTotal)}</span></div>
+            <div class="mc-row mc-total"><span>${isLegacy ? 'Your Estimated Program Payments' : lower ? 'Your New Estimated Total' : 'Your Estimated Total'}</span><span>${currency(newTotal)}</span></div>
             ${newPay > 0 ? `<div class="mc-sub">${perMonth(newPay, newMonths)}</div>` : ''}
           </div>
-          ${lower && !neverPaysOff ? `<div class="mc-diff">That is about <strong>${currency(oldTotal - newTotal)} less</strong></div>` : ''}
-          ${program && program.key === 'CONSUMER SHIELD'
+          ${lower && !neverPaysOff && !isLegacy ? `<div class="mc-diff">That is about <strong>${currency(oldTotal - newTotal)} less</strong></div>` : ''}
+          ${isLegacy
+            ? `<div class="mc-please"><strong>Please note:</strong> this total is your program payments, plus any amount still owed on accounts verified as valid. Results are not guaranteed.</div>`
+            : program && program.key === 'CONSUMER SHIELD'
             ? `<div class="mc-please"><strong>Please note:</strong> this total is the program fee. It does not pay off your debts. ${escapeHtml(debtOutcome.replace('The program fee covers the review and dispute work. ', ''))} Estimates only, not guaranteed.</div>`
             : `<div class="mc-note">Estimates only, not guaranteed.${debtOutcome ? ` ${escapeHtml(debtOutcome)}` : ''}</div>`}`;
     }

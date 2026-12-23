@@ -3872,31 +3872,85 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   doc.text(`State: ${app.sel}   |   Program: ${progType}`,margin,y+6);
   y+=16;
 
-  // ── Highlight metric cards ──
-  const cardW=(pageW-margin*2-9)/4, cardH=24, cardY=y;
-  const cards=[
-    {label:'Total Debt Reviewed',val:fmt(c.total),accent:NAVY},
-    {label:c.dn.paymentIsEntered?'Your Current Payment':'Est. Current Payment',val:fmt(fixedMp),accent:RED},
-    {label:est?'Est. Program Payment':'Payment',val:est?fmt(est.mp):'--',accent:TEAL},
-    {label:est?'Est. Program Length':'Length',val:est?`${est.term} mo`:'--',accent:TEAL}
-  ];
-  cards.forEach((card,i)=>{
-    const cx=margin+i*(cardW+3);
-    doc.setDrawColor(...card.accent);doc.setLineWidth(0.6);
-    doc.roundedRect(cx,cardY,cardW,cardH,2,2,'S');
-    doc.setFont(undefined,'bold');doc.setFontSize(7);doc.setTextColor(...GRAY);
-    doc.text(card.label,cx+3,cardY+7,{maxWidth:cardW-6});
-    doc.setFont(undefined,'bold');doc.setFontSize(14);doc.setTextColor(...card.accent);
-    doc.text(card.val,cx+3,cardY+18);
-  });
-  y=cardY+cardH+12;
-
-  // ── Program summary strip ──
+  // ── Step-by-step math: debt, plus interest, crossed-out total, program total ──
+  // Same order and wording as the plan webpage (api/plan.js).
   const pc=deliveryProgramContent(selRoute);
   const isLegacyPdf=!!(pc&&pc.key==='LEGACY');
   const contentW=pageW-margin*2;
+  {
+    const debtNow=Math.round(c.total||0);
+    const newTotal=est?Math.round(est.tc):0;
+    const interestAdded=never?Math.round(c.dn.interestAt36||0):Math.round((c.dn.fixedTotal||0)-debtNow);
+    if(debtNow>0&&newTotal>0&&interestAdded>0){
+      const oldTotal=debtNow+interestAdded;
+      const lower=newTotal<oldTotal;
+      const right=pageW-margin-5, left=margin+5;
+      const money=(label,val,yy,color,size)=>{
+        doc.setTextColor(...color);
+        doc.setFontSize(10);doc.text(label,left,yy);
+        doc.setFontSize(size);doc.text(val,right,yy,{align:'right'});
+      };
+      const hasSecured=app.rows.some(r=>r.secured&&num(r.amount)>0);
+
+      doc.setFillColor(253,246,246);doc.setDrawColor(241,208,208);doc.setLineWidth(0.3);
+      doc.roundedRect(margin,y,contentW,39,2,2,'FD');
+      doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(51,65,85);
+      doc.text('If You Keep Paying As You Do Now',left,y+7);
+      doc.setFont(undefined,'normal');
+      money(hasSecured?'Your Debt Today':'Your Unsecured Debt Today',fmt(debtNow),y+15,NAVY,12);
+      money(`+ Interest Your Creditors Charge${never?' (Next 3 Years)':''}`,`+ ${fmt(interestAdded)}`,y+21.5,[192,38,45],12);
+      doc.setDrawColor(233,201,201);doc.line(left,y+25,right,y+25);
+      doc.setFont(undefined,'bold');
+      const oldTxt=fmt(oldTotal);
+      money(never?'Adds Up To, And Still Not Paid Off':'Total You Would Pay',oldTxt,y+31,lower?GRAY:NAVY,13);
+      if(lower){
+        const w=doc.getTextWidth(oldTxt);
+        doc.setDrawColor(220,38,38);doc.setLineWidth(0.6);doc.line(right-w-1,y+29.4,right+1,y+29.4);
+      }
+      doc.setFont(undefined,'normal');doc.setFontSize(8.4);doc.setTextColor(...GRAY);
+      doc.text(never
+        ?`At ${fmt(fixedMp)} a month, you would still owe about ${fmt(c.dn.balanceAt36||0)} after 3 years`
+        :`About ${fmt(fixedMp)} a month for ${Math.round(c.dn.fixedMonths||0)} months`,left,y+36);
+      y+=42;
+
+      doc.setFillColor(236,253,245);doc.setDrawColor(153,246,228);doc.setLineWidth(0.3);
+      doc.roundedRect(margin,y,contentW,26,2,2,'FD');
+      doc.setFont(undefined,'bold');doc.setFontSize(10.5);doc.setTextColor(...TEAL_DK);
+      doc.text(`With The ${pc?pc.publicName:'New Program'}`,left,y+7);
+      doc.setTextColor(...NAVY);doc.setFontSize(10);
+      doc.text(isLegacyPdf?'Your Estimated Program Payments':lower?'Your New Estimated Total':'Your Estimated Total',left,y+15);
+      doc.setFontSize(21);doc.setTextColor(...TEAL_DK);doc.text(fmt(newTotal),right,y+16,{align:'right'});
+      doc.setFont(undefined,'normal');doc.setFontSize(8.4);doc.setTextColor(...GRAY);
+      doc.text(`About ${fmt(est.mp)} a month for ${est.term} months`,left,y+22);
+      y+=29;
+
+      if(lower&&!never&&!isLegacyPdf){
+        doc.setFillColor(15,118,110);doc.roundedRect(margin,y,contentW,10,2,2,'F');
+        doc.setFont(undefined,'bold');doc.setFontSize(11);doc.setTextColor(255,255,255);
+        doc.text(`That is about ${fmt(oldTotal-newTotal)} less`,pageW/2,y+6.5,{align:'center'});
+        y+=13;
+      }
+
+      const outcome=(pc&&pc.debtOutcome)||'';
+      const please=isLegacyPdf
+        ?'Please note: this total is your program payments, plus any amount still owed on accounts verified as valid. Results are not guaranteed.'
+        :pc&&pc.key==='CONSUMER SHIELD'
+          ?`Please note: this total is the program fee. It does not pay off your debts. ${outcome.replace('The program fee covers the review and dispute work. ','')} Estimates only, not guaranteed.`
+          :`Estimates only, not guaranteed. ${outcome}`;
+      doc.setFont(undefined,'normal');doc.setFontSize(8.4);
+      const pl=doc.splitTextToSize(please,contentW-8);
+      const pH=pl.length*3.8+5;
+      doc.setFillColor(255,251,235);doc.setDrawColor(252,211,77);doc.setLineWidth(0.3);
+      doc.roundedRect(margin,y,contentW,pH,2,2,'FD');
+      doc.setTextColor(120,53,15);doc.text(pl,margin+4,y+5.2);
+      y+=pH+8;
+    }
+  }
+
+  // ── Program summary strip ──
   const ensure=(h)=>{if(y+h>pageH-24){doc.addPage();y=20;}};
   if(est){
+    ensure(26);
     doc.setFillColor(...TEAL);doc.roundedRect(margin,y,contentW,16,2,2,'F');
     doc.setFont(undefined,'bold');doc.setFontSize(11);doc.setTextColor(255,255,255);
     doc.text(pc?pc.publicName:`${progType} Program`,margin+5,y+6.5);
@@ -3909,7 +3963,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
       doc.setFont(undefined,'bold');doc.setFontSize(9.4);doc.setTextColor(...NAVY);
       const ll=doc.splitTextToSize(lead,contentW);ensure(ll.length*4.3+4);doc.text(ll,margin,y);y+=ll.length*4.3+3;
     }
-    if(pc&&pc.debtOutcome){
+    if(isLegacyPdf&&pc.debtOutcome){
       doc.setFont(undefined,'normal');doc.setFontSize(8.2);doc.setTextColor(...NAVY);
       const ol=doc.splitTextToSize(pc.debtOutcome,contentW);ensure(ol.length*3.9+4);doc.text(ol,margin,y);y+=ol.length*3.9+4;
     }
@@ -3918,8 +3972,8 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   // ── How the program works + key benefits ──
   if(est&&pc){
     if(!isLegacyPdf){
-    const tag=doc.splitTextToSize(pc.tagline,contentW);
     doc.setFont(undefined,'italic');doc.setFontSize(9.5);doc.setTextColor(...NAVY);
+    const tag=doc.splitTextToSize(pc.tagline,contentW);
     ensure(tag.length*4.4+4);doc.text(tag,margin,y);y+=tag.length*4.4+4;
     }
 
@@ -4024,7 +4078,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   }
   doc.autoTable({
     startY:y,
-    head:[isLegacyPdf?['Detail','If You Keep Paying As You Do Now',pc.publicName]:['Detail','Current Situation',pc?pc.publicName:'Recommended']],
+    head:[isLegacyPdf?['Detail','If You Keep Paying As You Do Now',pc.publicName]:['Detail','Keep Paying As You Do Now',pc?pc.publicName:'Recommended']],
     body:tableRows,
     margin:{left:margin,right:margin,bottom:24},
     styles:{fontSize:8.5,cellPadding:isLegacyPdf?2.2:3,textColor:[15,23,42],lineColor:[226,232,240],lineWidth:0.2},
@@ -4043,7 +4097,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
   if(isLegacyPdf){
     doc.setFont(undefined,'italic');doc.setFontSize(7.4);doc.setTextColor(...GRAY);
     if(y>pageH-36){doc.addPage();y=20;}
-    const cmp=doc.splitTextToSize(`This comparison shows payments only. It assumes a ${aprPct}% APR and a fixed ${fmt(fixedMp)} payment for the current-path column. Program results depend on each account and are not guaranteed.`,contentW);
+    const cmp=doc.splitTextToSize(`This comparison shows payments only. It assumes a ${aprPct}% APR and a fixed ${fmt(fixedMp)} payment for the keep-paying column. Program results depend on each account and are not guaranteed.`,contentW);
     doc.text(cmp,margin,y+2);y+=cmp.length*3.5+8;
   }
 
@@ -4082,7 +4136,7 @@ function pdfGradientBand(doc,x,y,w,h,fromRGB,toRGB){
     } else if(est){
       doc.setFont(undefined,'bold');doc.setFontSize(8.6);doc.setTextColor(...TEAL_DK);
       doc.text(never
-        ?`At ${fmt(fixedMp)}/mo the current path does not pay off. Estimated balance after 36 months: ${fmt(c.dn.balanceAt36||0)}, with about ${fmt(c.dn.interestAt36||0)} paid in interest. Estimated program cost over the same 36 months: ${prog36}.`
+        ?`At ${fmt(fixedMp)}/mo your debt does not pay off. Estimated balance after 36 months: ${fmt(c.dn.balanceAt36||0)}, with about ${fmt(c.dn.interestAt36||0)} paid in interest. Estimated program cost over the same 36 months: ${prog36}.`
         :`Estimated savings with the ${pc?pc.publicName:progType}: ${fmt(saveFixed)} vs paying your current ${fmt(fixedMp)}/mo · ${fmt(saveMin)} vs minimum payments only`,margin+4,my+16,{maxWidth:contentW-8});
     }
     y+=boxH+8;
