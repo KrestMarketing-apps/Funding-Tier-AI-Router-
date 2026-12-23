@@ -35,17 +35,17 @@ export const crmActions = {
       ...lead,
       status: "CONDITIONAL_REVIEW",
       reviewReason: reason,
-      tasks: [...(lead?.tasks || []), "Review Consumer Shield conditional"]
+      tasks: [...(lead?.tasks || []), "Review Keystone Consumer Services conditional"]
     };
   },
 
-  markRejected(lead, reason = "Not eligible for Consumer Shield") {
+  markRejected(lead, reason = "Not eligible for Keystone Consumer Services") {
     return {
       ...lead,
       status: "REJECTED",
       routingStatus: "NO_MATCH",
       rejectReason: reason,
-      tasks: [...(lead?.tasks || []), "Consumer Shield rejection review"]
+      tasks: [...(lead?.tasks || []), "Keystone Consumer Services rejection review"]
     };
   }
 };

@@ -1,6 +1,6 @@
 const CONSUMER_SHIELD_SUPPORT = {
   id: "consumer_shield",
-  name: "Consumer Shield",
+  name: "Keystone Consumer Services",
   serviceType: "Debt Resolution",
 
   modelType: {
@@ -10,10 +10,18 @@ const CONSUMER_SHIELD_SUPPORT = {
 
   timezone: "America/New_York",
 
+  customerService: {
+    answeredAs: "Keystone Consumer Services",
+    phone: "866-488-0132",
+    email: "support@keystoneconsumer.com",
+    website: null,
+    companyLookup: "No Keystone website yet. Clients can look up the law firm National Litigation Law Group (NLLG) and use the BBB link in that website's footer. The BBB rating is NLLG's, not Keystone's."
+  },
+
   serviceability: {
     excludedStates: ["NC", "PA", "CO", "WA", "CT", "NJ", "OR", "TX"],
     notes: [
-      "Consumer Shield is serviceable in all other U.S. states outside the excluded list.",
+      "Keystone Consumer Services is serviceable in all other U.S. states outside the excluded list.",
       "Good fallback backend for lower-balance deals and overflow scenarios.",
       "Files can still be submitted after hours, but same-day QC may not happen."
     ]
@@ -54,7 +62,7 @@ const CONSUMER_SHIELD_SUPPORT = {
 
     nextDayRecoveryRules: [
       "If submitted after cutoff, save the file and work it next day.",
-      "Consumer Shield is more forgiving than Level Debt on delayed QC timing.",
+      "Keystone Consumer Services is more forgiving than Level Debt on delayed QC timing.",
       "Do not promise immediate same-day QC after cutoff.",
       "Set expectation that follow-up may come later."
     ],
@@ -145,9 +153,9 @@ const CONSUMER_SHIELD_SUPPORT = {
   },
 
   routerNotes: [
-    "Use Consumer Shield for lower balance deals and overflow scenarios.",
+    "Use Keystone Consumer Services for lower balance deals and overflow scenarios.",
     "Files can still be submitted after hours, but immediate QC may not happen.",
-    "Consumer Shield is generally more forgiving on delayed follow-up than Level Debt.",
+    "Keystone Consumer Services is generally more forgiving on delayed follow-up than Level Debt.",
     "Still avoid overpromising same-day contact after cutoff."
   ],
 

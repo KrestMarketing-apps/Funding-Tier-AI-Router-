@@ -50,13 +50,13 @@ html,body{margin:0;background:#fff;font-family:-apple-system,BlinkMacSystemFont,
     <div class="state-cov-head">
       <div>
         <div class="state-cov-title">State Coverage Map</div>
-        <div class="state-cov-sub">Geographic U.S. map showing backend state rules for Level Debt, Elite Legal Practice, and Shield Services.</div>
+        <div class="state-cov-sub">Geographic U.S. map showing backend state rules for Level Debt, Elite Legal Practice, and Keystone Consumer Services.</div>
       </div>
     </div>
     <div class="state-cov-tabs">
       <button type="button" class="state-cov-tab active" data-cov-view="level" onclick="renderStateCoverageMap('level')">Level Debt Rules</button>
       <button type="button" class="state-cov-tab" data-cov-view="legacy" onclick="renderStateCoverageMap('legacy')">Elite Legal Practice Rules</button>
-      <button type="button" class="state-cov-tab" data-cov-view="cs" onclick="renderStateCoverageMap('cs')">Shield Services Rules</button>
+      <button type="button" class="state-cov-tab" data-cov-view="cs" onclick="renderStateCoverageMap('cs')">Keystone Consumer Services Rules</button>
       <button type="button" class="state-cov-tab" data-cov-view="all" onclick="renderStateCoverageMap('all')">All Backend Coverage</button>
     </div>
     <div class="state-cov-body">
@@ -108,8 +108,8 @@ function stateCoverageStatus(code, view){
     return{z:2,label:'ELP Serviceable',cls:'green',note:'Elite Legal Practice is serviceable in this state under current state rules.'};
   }
   if(view==='cs'){
-    if(cs.status==='BLACKOUT')return{z:0,label:'Shield Services Blackout',cls:'gray',note:'Shield Services does not service this state under the current state rules.'};
-    return{z:2,label:'Shield Services Serviceable',cls:'blue',note:'Shield Services is serviceable in this state under current state rules.'};
+    if(cs.status==='BLACKOUT')return{z:0,label:'Keystone Consumer Services Blackout',cls:'gray',note:'Keystone Consumer Services does not service this state under the current state rules.'};
+    return{z:2,label:'Keystone Consumer Services Serviceable',cls:'blue',note:'Keystone Consumer Services is serviceable in this state under current state rules.'};
   }
   const count=(ld.status!=='BLACKOUT'?1:0)+(lg.status!=='BLACKOUT'?1:0)+(cs.status!=='BLACKOUT'?1:0);
   return{z:count,label:count===3?'All 3 Backends':count===2?'2 Backends':count===1?'1 Backend':'No Backend',cls:count===3?'green':count===2?'blue':count===1?'red':'gray',note:`${count} backend${count===1?'':'s'} currently serviceable by state rule.`};
@@ -124,7 +124,7 @@ function stateCoverageColorscale(view){
 function stateCoverageLegendHtml(view){
   if(view==='level')return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>Green / Standard</span><span><i class="state-cov-dot" style="background:repeating-linear-gradient(45deg,#0f9d8a 0 3px,#dc2626 3px 5px);outline:1.5px solid #dc2626;"></i>Red Stripes / Attorney Model</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Blackout</span>';
   if(view==='legacy')return '<span><i class="state-cov-dot" style="background:#0b1f47"></i>ELP Serviceable — dark blue</span><span><i class="state-cov-dot" style="background:#facc15"></i>Yellow state labels</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>ELP Blackout</span>';
-  if(view==='cs')return '<span><i class="state-cov-dot" style="background:#1a6ed8"></i>Shield Services Serviceable</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Shield Services Blackout</span>';
+  if(view==='cs')return '<span><i class="state-cov-dot" style="background:#1a6ed8"></i>Keystone Consumer Services Serviceable</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>Keystone Consumer Services Blackout</span>';
   return '<span><i class="state-cov-dot" style="background:#0f9d8a"></i>All 3</span><span><i class="state-cov-dot" style="background:#1a6ed8"></i>2 Backends</span><span><i class="state-cov-dot" style="background:#ef4444"></i>1 Backend</span><span><i class="state-cov-dot" style="background:#cbd5e1"></i>No Backend</span>';
 }
 function renderStateCoverageDetail(code){
@@ -140,7 +140,7 @@ function renderStateCoverageDetail(code){
     <div style="display:grid;gap:8px;">
       <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Level Debt</div>${pill(ld.status==='RED'?'Red / Attorney Model':ld.status==='BLACKOUT'?'Blackout':'Green / Standard',ldCls)}</div>
       <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Elite Legal Practice</div>${pill(lg.status==='BLACKOUT'?'Blackout':'Serviceable',lgCls)}</div>
-      <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Shield Services</div>${pill(cs.status==='BLACKOUT'?'Blackout':'Serviceable',csCls)}</div>
+      <div><div style="font-size:10px;font-weight:950;color:#64748b;text-transform:uppercase;letter-spacing:.45px;margin-bottom:4px;">Keystone Consumer Services</div>${pill(cs.status==='BLACKOUT'?'Blackout':'Serviceable',csCls)}</div>
     </div>
     <button type="button" class="state-cov-use" onclick="useCoverageState('${c}')">Use ${c} in Router</button>
     <div class="state-cov-note">State coverage is a routing guide only. Final program fit may still depend on enrolled debt amount, creditor type, hardship, account status, documentation, and backend acceptance.</div>`;

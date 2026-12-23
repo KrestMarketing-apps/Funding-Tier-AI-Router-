@@ -1,4 +1,4 @@
-// Step 6 of the Consumer Shield SOP: "Send to client".
+// Step 6 of the Keystone Consumer Services SOP: "Send to client".
 //
 // Adds the matching Genie prep tag to the contact in app.krestmarketing.com
 // (Funding Tier sub-account). The tag triggers one of four workflows in the

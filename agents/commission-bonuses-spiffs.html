@@ -292,21 +292,21 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
     </div>
   </div>
 
-  <!-- ============ DEBT VALIDATION (Consumer Shield) TAB ============ -->
+  <!-- ============ DEBT VALIDATION (Keystone Consumer Services) TAB ============ -->
   <div class="tabpanel" id="tab-cs">
     <div class="tabpanel-inner">
     <div class="panel" style="--accent:var(--blue)">
       <div class="panel-accent"></div>
       <div class="panel-hd">
         <div class="titles">
-          <div class="panel-title">Debt Validation — Consumer Shield</div>
+          <div class="panel-title">Debt Validation — Keystone Consumer Services</div>
           <div class="panel-subtitle">$450 per first paid file on every program, paid in full after the first program payment. Applies to files enrolled from December 21, 2026; earlier files keep the schedule in force when enrolled.</div>
         </div>
         <span class="panel-badge" style="background:rgba(26,110,216,.1);color:var(--blue);border:1px solid rgba(26,110,216,.25);">$4,000 min</span>
       </div>
       <div class="panel-body">
         <div class="callout route" style="margin-bottom:16px;">
-          <strong>Deal routing:</strong> Consumer Shield accepts <strong>$4,000+</strong>. Deals <strong>$4,000–$5,999</strong> → Consumer Shield only. Deals <strong>$6,000–$6,999</strong> → Consumer Shield or Debt Resolution (Consumer Shield pays $450; Debt Resolution pays $150). Deals <strong>$7,000+</strong> → any product.
+          <strong>Deal routing:</strong> Keystone Consumer Services accepts <strong>$4,000+</strong>. Deals <strong>$4,000–$5,999</strong> → Keystone Consumer Services only. Deals <strong>$6,000–$6,999</strong> → Keystone Consumer Services or Debt Resolution (Keystone Consumer Services pays $450; Debt Resolution pays $150). Deals <strong>$7,000+</strong> → any product.
         </div>
 
         <label class="field-label">Total Enrolled Debt ($)</label>
@@ -332,9 +332,9 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
         </div>
         <div class="accordion-body">
           <div class="policy-h">What is debt validation?</div>
-          <p class="policy-p">Consumer Shield is Funding Tier's debt validation partner. Debt validation is a legal process where a client's debts are formally challenged and creditors must prove the debt is valid — distinct from debt settlement, which focuses on negotiating a payoff.</p>
+          <p class="policy-p">Keystone Consumer Services is Funding Tier's debt validation partner. Debt validation is a legal process where a client's debts are formally challenged and creditors must prove the debt is valid — distinct from debt settlement, which focuses on negotiating a payoff.</p>
           <div class="policy-h">When you get paid</div>
-          <p class="policy-p">The full commission is paid on the <strong>20th of the month after the client's first program payment clears</strong>, once Consumer Shield has paid Funding Tier (by the 15th). On a twice-a-month plan, both drafts for the first month must clear. Track every deal on <a href="/agent-tools/my-pay">My Deals &amp; Pay</a>.</p>
+          <p class="policy-p">The full commission is paid on the <strong>20th of the month after the client's first program payment clears</strong>, once Keystone Consumer Services has paid Funding Tier (by the 15th). On a twice-a-month plan, both drafts for the first month must clear. Track every deal on <a href="/agent-tools/my-pay">My Deals &amp; Pay</a>.</p>
           <div class="policy-h">Chargebacks and clawbacks</div>
           <p class="policy-p">Once the first program payment has cleared and you have been paid, an ordinary cancellation does not take the commission back. <strong>Disputes:</strong> if a client formally disputes or charges back any payment, at any point in the program, all commission and any bonus already paid on that file is clawed back.</p>
           <div class="policy-h">Bonuses that apply</div>
@@ -419,7 +419,7 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
     <div class="tabpanel-inner">
 
     <div class="callout warn">
-      Shield Services (Debt Validation) and Elite Legal Practice (Debt Resolution) deals <strong>pool together</strong> for every bonus below — Level Debt is tracked separately. All bonus payouts are provisional until the related files clear the clawback and chargeback windows.
+      Keystone Consumer Services (Debt Validation) and Elite Legal Practice (Debt Resolution) deals <strong>pool together</strong> for every bonus below — Level Debt is tracked separately. All bonus payouts are provisional until the related files clear the clawback and chargeback windows.
     </div>
 
     <div class="panel" style="--accent:var(--amber)">
@@ -579,7 +579,7 @@ const LD_TIERS = [
 ];
 function ldTierFor(vol){ return LD_TIERS.find(t=>vol>=t.min && vol<=t.max) || LD_TIERS[0]; }
 
-// ── Debt Validation (Consumer Shield): flat $ by program ──
+// ── Debt Validation (Keystone Consumer Services): flat $ by program ──
 const CS_PROGS = [
   {code:'A', range:'$4,000 – $4,999',   min:4000,  max:4999,     total:450, p2:450, p4:0},
   {code:'B', range:'$5,000 – $8,799',   min:5000,  max:8799,     total:450, p2:450, p4:0},

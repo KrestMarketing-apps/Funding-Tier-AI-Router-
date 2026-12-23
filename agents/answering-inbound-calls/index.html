@@ -677,7 +677,7 @@
         <li><strong>Qualifying Efficiently</strong> &mdash; working the call inside your buffer time, and reading deal quality on lower-debt files.</li>
         <li><strong>Contact Info Capture</strong> &mdash; the required fields, in order, and the State field fix.</li>
         <li><strong>SSN Collection</strong> &mdash; how to ask, and what to do when someone won't say it out loud.</li>
-        <li><strong>Pushing to Backends</strong> &mdash; the tag system that sends the file to Level Debt, ELP, or Shield Services (formerly Consumer Shield) and starts the credit pull, applied right after identity capture.</li>
+        <li><strong>Pushing to Backends</strong> &mdash; the tag system that sends the file to Level Debt, ELP, or Keystone Consumer Services and starts the credit pull, applied right after identity capture.</li>
         <li><strong>Qualification Questions</strong> &mdash; the program-eligibility questions, asked after the push while the credit pull runs.</li>
         <li><strong>Soft Credit Pull &amp; Verification</strong> &mdash; what a soft pull is, and how Spinwheel or KBA confirms identity.</li>
       </ul>
@@ -816,7 +816,7 @@
     <h3 style="margin:30px 0 14px;font-size:17px;">Reading Deal Quality on Lower-Debt Files</h3>
     <div class="callout warn">
       <strong>$4,000 is a floor, not a target</strong>
-      Technically, a prospect can be enrolled with as little as $4,000 in eligible debt (Shield Services' minimum). That doesn't mean every file at that level is a good deal. Watch for this pattern: someone whose accounts are <strong>fully utilized</strong> (maxed out) at a low dollar amount often has a <strong>low credit limit</strong>, which correlates with <strong>lower income</strong> &mdash; and lower income is exactly what puts ability to pay for the program itself at risk.
+      Technically, a prospect can be enrolled with as little as $4,000 in eligible debt (Keystone Consumer Services' minimum). That doesn't mean every file at that level is a good deal. Watch for this pattern: someone whose accounts are <strong>fully utilized</strong> (maxed out) at a low dollar amount often has a <strong>low credit limit</strong>, which correlates with <strong>lower income</strong> &mdash; and lower income is exactly what puts ability to pay for the program itself at risk.
     </div>
     <div class="card">
       <h3>What to Weigh, Not Just the Debt Total</h3>
@@ -1003,7 +1003,7 @@
 
     <div class="callout">
       <strong>Why we need it</strong>
-      The SSN is what lets the backend (Level Debt, ELP, or Shield Services) pull the prospect's credit report and verify their identity in the Soft Credit Pull &amp; Verification step. Without it, the file can't move past qualification &mdash; there's no way to confirm the debts the prospect described or run identity verification.
+      The SSN is what lets the backend (Level Debt, ELP, or Keystone Consumer Services) pull the prospect's credit report and verify their identity in the Soft Credit Pull &amp; Verification step. Without it, the file can't move past qualification &mdash; there's no way to confirm the debts the prospect described or run identity verification.
     </div>
 
     <div class="steps">
@@ -1075,7 +1075,7 @@
 
     <div class="callout">
       <strong>Confirmed: qualification answers don't need to sync anywhere</strong>
-      The Qualification Questions (Estimated Unsecured Debt, Total Monthly Payment, Employment Status) don't go to, or matter to, the backend at all &mdash; they're purely for your own read on the prospect, not data the push or the backend systems use. There's nothing to enter into Forth/Salesforce/Shield Services separately after tagging; the only fields that matter downstream are the required ones above.
+      The Qualification Questions (Estimated Unsecured Debt, Total Monthly Payment, Employment Status) don't go to, or matter to, the backend at all &mdash; they're purely for your own read on the prospect, not data the push or the backend systems use. There's nothing to enter into Forth/Salesforce/Keystone Consumer Services separately after tagging; the only fields that matter downstream are the required ones above.
     </div>
 
     <div class="card">
@@ -1098,31 +1098,31 @@
 
     <div class="callout">
       <strong>This is why accuracy here matters</strong>
-      Applying the tag pushes everything you entered &mdash; name, phone, email, address, DOB, SSN, qualification answers &mdash; directly into the backend (Forth, Salesforce, or Shield Services' system) via webhook. The agent enrolling this file on the backend side should not need to re-type any of it; they're instructed to check that it came through correctly rather than re-enter it from scratch. A mistake made here is a mistake that follows the file everywhere it goes next.
+      Applying the tag pushes everything you entered &mdash; name, phone, email, address, DOB, SSN, qualification answers &mdash; directly into the backend (Forth, Salesforce, or Keystone Consumer Services' system) via webhook. The agent enrolling this file on the backend side should not need to re-type any of it; they're instructed to check that it came through correctly rather than re-enter it from scratch. A mistake made here is a mistake that follows the file everywhere it goes next.
     </div>
 
     <h3 style="margin:30px 0 14px;font-size:17px;">Which Backend to Push To</h3>
     <div class="card" style="border-color:var(--green);">
       <h3 style="color:var(--green-dk);">The Router Picks the Best-Fit Program</h3>
-      <p>Which backend(s) you push to depends on which program the <strong>AI Deal Router</strong> confirms for this prospect &mdash; and that in turn is what decides which system runs the soft credit pull. <strong>The Router picks the best-fit program; Shield Services is the default when the state allows it.</strong> Enter the verified state and the debt total in the Router before you tag.</p>
+      <p>Which backend(s) you push to depends on which program the <strong>AI Deal Router</strong> confirms for this prospect &mdash; and that in turn is what decides which system runs the soft credit pull. <strong>The Router picks the best-fit program; Keystone Consumer Services is the default when the state allows it.</strong> Enter the verified state and the debt total in the Router before you tag.</p>
     </div>
 
     <div class="card">
       <table>
         <tr><th>Eligible debt</th><th>Programs available</th></tr>
-        <tr><td>$4,000&ndash;$5,999</td><td>Shield Services only</td></tr>
-        <tr><td>$6,000&ndash;$6,999</td><td>ELP or Shield Services</td></tr>
-        <tr><td>$7,000+</td><td>All three programs available &mdash; the Router picks the best fit (Shield Services by default when the state allows it)</td></tr>
+        <tr><td>$4,000&ndash;$5,999</td><td>Keystone Consumer Services only</td></tr>
+        <tr><td>$6,000&ndash;$6,999</td><td>ELP or Keystone Consumer Services</td></tr>
+        <tr><td>$7,000+</td><td>All three programs available &mdash; the Router picks the best fit (Keystone Consumer Services by default when the state allows it)</td></tr>
       </table>
     </div>
 
     <h3 style="margin:30px 0 14px;font-size:17px;">When the Route Changes</h3>
     <div class="card">
       <ul style="margin:6px 0 0;padding-left:19px;color:var(--ink-soft);font-size:14.5px;line-height:1.8;">
-        <li><strong>The state blocks Shield Services</strong> (NC, PA, CO, WA, CT, NJ, OR, TX) &mdash; the Router routes to ELP ($6,000+) or Level Debt ($7,000+) instead, subject to their own state rules</li>
-        <li><strong>Eligible debt is under $7,000</strong> &mdash; Level Debt isn't available; route per the table above ($4K&ndash;$5,999 Shield Services only, $6K&ndash;$6,999 ELP or Shield Services)</li>
+        <li><strong>The state blocks Keystone Consumer Services</strong> (NC, PA, CO, WA, CT, NJ, OR, TX) &mdash; the Router routes to ELP ($6,000+) or Level Debt ($7,000+) instead, subject to their own state rules</li>
+        <li><strong>Eligible debt is under $7,000</strong> &mdash; Level Debt isn't available; route per the table above ($4K&ndash;$5,999 Keystone Consumer Services only, $6K&ndash;$6,999 ELP or Keystone Consumer Services)</li>
         <li><strong>The client elects ELP or Level Debt</strong> after you've explained the options and the differences between them &mdash; their informed choice overrides the default, as long as the Router confirms they're eligible</li>
-        <li><strong>They're already enrolled in a debt settlement program elsewhere and want something cheaper</strong> &mdash; ELP and Shield Services are both alternatives to offer</li>
+        <li><strong>They're already enrolled in a debt settlement program elsewhere and want something cheaper</strong> &mdash; ELP and Keystone Consumer Services are both alternatives to offer</li>
       </ul>
     </div>
 
@@ -1227,7 +1227,7 @@
           <p>Collect both only <strong>after</strong> the prospect's permission for the soft credit pull has been given and recorded on the line. Both must be entered <strong>correctly</strong> &mdash; the soft credit pull will fail or return the wrong person's data if either is off by even one digit. Read both back to the prospect to confirm before moving on.</p>
           <div class="callout warn" style="margin-top:12px;">
             <strong>This applies to every program, no exceptions</strong>
-            Level Debt, Elite Legal Practice, and Shield Services all require an accurate DOB and SSN to run their soft credit pull. There is no program where you can skip or approximate these fields. See the SSN Collection tab if the prospect doesn't want to say their SSN out loud.
+            Level Debt, Elite Legal Practice, and Keystone Consumer Services all require an accurate DOB and SSN to run their soft credit pull. There is no program where you can skip or approximate these fields. See the SSN Collection tab if the prospect doesn't want to say their SSN out loud.
           </div>
         </div>
       </div>

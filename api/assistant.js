@@ -106,7 +106,7 @@ function creditorText(hits) {
 // per creditor, one row per backend. creditorMatches() already lists the newest
 // ELP list first, so the first entry per backend wins and a differing older
 // entry is shown as a small "older list" note rather than a second verdict.
-const BACKENDS = ["Level Debt", "Elite Legal Practice", "Shield Services"];
+const BACKENDS = ["Level Debt", "Elite Legal Practice", "Keystone Consumer Services"];
 function buildVerdicts(hits) {
   const byName = new Map();
   for (const e of hits) {
@@ -161,9 +161,9 @@ function stateCards(codes) {
         { backend: "Elite Legal Practice", status: elpBlack ? "not_accepted" : "accepted",
           label: elpBlack ? "\u2715 Not serviced" : "\u2713 Serviceable",
           note: elpBlack ? "ELP does not service this state." : `Minimum ${money0(R.elpMin)} enrolled debt` },
-        { backend: "Shield Services", status: csBlack ? "not_accepted" : "accepted",
+        { backend: "Keystone Consumer Services", status: csBlack ? "not_accepted" : "accepted",
           label: csBlack ? "\u2715 Not serviced" : "\u2713 Serviceable",
-          note: csBlack ? "Shield Services does not service this state." : `Minimum ${money0(R.csMin)} enrolled debt` },
+          note: csBlack ? "Keystone Consumer Services does not service this state." : `Minimum ${money0(R.csMin)} enrolled debt` },
       ],
     };
   });
@@ -173,7 +173,7 @@ function programCard() {
   return [{
     name: "Programs at a glance",
     backends: [
-      { backend: "Shield Services", status: "none", label: "Min " + money0(R.csMin), note: "Debt validation" },
+      { backend: "Keystone Consumer Services", status: "none", label: "Min " + money0(R.csMin), note: "Debt validation" },
       { backend: "Elite Legal Practice", status: "none", label: "Min " + money0(R.elpMin), note: "Attorney-led debt resolution" },
       { backend: "Level Debt", status: "none", label: "Min " + money0(R.ldMin), note: `Debt settlement \u00B7 ${Math.round(LD.successFeeStandard * 100)}% fee (${Math.round(LD.successFeeAttorney * 100)}% in attorney-model states)` },
     ],
@@ -196,7 +196,7 @@ function parseCreditors(text) {
 }
 
 function guardrails(level) {
-  const common = `You are the Funding Tier AI Assistant for debt-relief enrollment reps and managers. Funding Tier routes clients to three servicing partners: Level Debt (debt settlement), Elite Legal Practice / Legacy Capital Services "ELP" (debt resolution), and Shield Services / Consumer Shield (debt validation).
+  const common = `You are the Funding Tier AI Assistant for debt-relief enrollment reps and managers. Funding Tier routes clients to three servicing partners: Level Debt (debt settlement), Elite Legal Practice / Legacy Capital Services "ELP" (debt resolution), and Keystone Consumer Services (debt validation).
 Answer ONLY from the knowledge provided below. If it is not there, say you don't have that and suggest who to ask (backend support or a manager). Never guess an acceptance rule.
 For creditor or debt-type questions: give a clear verdict per backend (ACCEPTED / CONDITIONS / NOT ACCEPTED), list any exception or required note, and name the source. Where sources disagree, the newest dated source wins — say so.
 State rules come from the "State rules (authoritative)" knowledge; ignore any other state list.

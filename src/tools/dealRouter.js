@@ -85,7 +85,7 @@ function evaluateConsumerShield(lead) {
   if (!qualifies) {
     return {
       id: "consumer_shield",
-      name: "Consumer Shield",
+      name: "Keystone Consumer Services",
       qualified: false,
       score: 0,
       scoreLabel: "LOW_FIT",
@@ -104,7 +104,7 @@ function evaluateConsumerShield(lead) {
 
   return {
     id: "consumer_shield",
-    name: "Consumer Shield",
+    name: "Keystone Consumer Services",
     qualified: true,
     score,
     scoreLabel: consumerShieldBackend.scoring.label(score),
@@ -184,7 +184,7 @@ export function dealRouter(lead) {
         selectedBackendId: consumerShield.id,
         selectedBackendName: consumerShield.name,
         ...consumerShield,
-        reason: "Debt between $4,000 and $6,000 routes to Consumer Shield.",
+        reason: "Debt between $4,000 and $6,000 routes to Keystone Consumer Services.",
         options: { legacy, consumerShield, levelDebt }
       };
     }
@@ -196,7 +196,7 @@ export function dealRouter(lead) {
       qualified: false,
       score: 0,
       route: "NO_OPTION",
-      reason: "Debt is in Consumer Shield range, but Consumer Shield is not available.",
+      reason: "Debt is in Keystone Consumer Services range, but Keystone Consumer Services is not available.",
       options: { legacy, consumerShield, levelDebt }
     };
   }
@@ -219,7 +219,7 @@ export function dealRouter(lead) {
         selectedBackendId: consumerShield.id,
         selectedBackendName: consumerShield.name,
         ...consumerShield,
-        reason: "Legacy unavailable, so Consumer Shield is the debt-validation fallback.",
+        reason: "Legacy unavailable, so Keystone Consumer Services is the debt-validation fallback.",
         options: { legacy, consumerShield, levelDebt }
       };
     }
@@ -253,7 +253,7 @@ export function dealRouter(lead) {
       selectedBackendId: consumerShield.id,
       selectedBackendName: consumerShield.name,
       ...consumerShield,
-      reason: "Consumer Shield is the remaining eligible fallback.",
+      reason: "Keystone Consumer Services is the remaining eligible fallback.",
       options: { legacy, consumerShield, levelDebt }
     };
   }

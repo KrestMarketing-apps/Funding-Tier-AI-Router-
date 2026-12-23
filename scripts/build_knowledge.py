@@ -167,7 +167,7 @@ out.pricing = strip(pricing);
 console.log(JSON.stringify(out));
 """
 
-NAMES = {"levelDebt": "Level Debt", "legacy": "Elite Legal Practice / Legacy Capital Services", "consumerShield": "Shield Services (Consumer Shield)"}
+NAMES = {"levelDebt": "Level Debt", "legacy": "Elite Legal Practice / Legacy Capital Services", "consumerShield": "Keystone Consumer Services"}
 
 # Admin-only pieces of otherwise agent-safe modules.
 ADMIN_KEYS = {
@@ -223,21 +223,22 @@ def module_chunks(dump):
                         out.append({"tier": tier, "source": f"{name} — {f}", "title": f"{name}: {sub}", "text": c})
 
     # Program pricing: the client-facing numbers and agent pay are agent-safe;
-    # the Shield servicing deduction is internal.
+    # the Keystone servicing deduction is internal.
     ld, elp = pr["LD"], pr["ELP"]
     out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "State rules (authoritative, all backends)",
                 "text": as_text({"Level Debt blackout (not serviced)": st["ldBlackout"],
                                  "Level Debt red / attorney-model states (serviced, attorney model, 27% success fee)": st["ldAttorney"],
                                  "Level Debt green / standard states": "every other state not listed above (25% success fee)",
                                  "Elite Legal Practice / Legacy Capital blocked states": st["legacyBlackout"],
-                                 "Shield Services blackout states": st["csBlackout"]})})
+                                 "Keystone Consumer Services blackout states": st["csBlackout"]})})
+    out.append({"tier": "agent", "source": "Nathan, Dec 23, 2026", "title": "Keystone Consumer Services (formerly Shield Services / Consumer Shield): name, customer service, company lookup", "text": "The debt validation partner is now Keystone Consumer Services: same program and process, new name and new CRM. Reps introduce themselves as Keystone Consumer Services and do not use Consumer Shield or Shield Services with clients. Customer service for clients: 866-488-0132 and support@keystoneconsumer.com, answered as Keystone. Do not give out the old 888 number or the old Shield website. There is no Keystone website yet. A client who wants to look the company up can look up the law firm National Litigation Law Group (NLLG) and use the BBB link in that website's footer; that rating belongs to NLLG, not Keystone."})
     out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "Level Debt program minimums, fees and terms", "text": as_text(ld)})
     out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "Elite Legal Practice program minimums, fees, terms and agent commission bands", "text": as_text(elp)})
-    out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "Shield Services programs by enrolled-debt band (payment, term, agent commission)",
+    out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "Keystone Consumer Services programs by enrolled-debt band (payment, term, agent commission)",
                 "text": as_text(pr["CS_PROGS"])})
     out.append({"tier": "agent", "source": "lib/program-pricing.js", "title": "Routing bands by total enrolled debt", "text": as_text(pr["ROUTING"])})
-    out.append({"tier": "admin", "source": "lib/program-pricing.js", "title": "Shield Services servicing deduction per payment",
-                "text": f"Shield deducts ${pr['CS_SERVICING_FEE_PER_PAYMENT']} from each client payment (already inside the client payment)."})
+    out.append({"tier": "admin", "source": "lib/program-pricing.js", "title": "Keystone Consumer Services servicing deduction per payment",
+                "text": f"Keystone deducts ${pr['CS_SERVICING_FEE_PER_PAYMENT']} from each client payment (already inside the client payment)."})
     return out
 
 
@@ -289,17 +290,17 @@ def creditor_index(dump, elp_creditors):
         idx.append({"name": t, "backend": "Level Debt", "status": "not_accepted", "notes": "debt type", "source": "Level Debt knowledge base"})
     cs = dump["consumerShield"]["knowledgebase"]["knowledgebase"]
     for c in cs.get("rejectedCreditors", []):
-        idx.append({"name": c["name"], "aliases": c.get("aliases", []), "backend": "Shield Services", "status": "not_accepted",
-                    "notes": c.get("reason", ""), "source": "Shield Services knowledge base"})
+        idx.append({"name": c["name"], "aliases": c.get("aliases", []), "backend": "Keystone Consumer Services", "status": "not_accepted",
+                    "notes": c.get("reason", ""), "source": "Keystone Consumer Services knowledge base"})
     for c in cs.get("conditionalCreditors", []):
-        idx.append({"name": c["name"], "aliases": c.get("aliases", []), "backend": "Shield Services", "status": "conditional",
-                    "notes": c.get("rule", ""), "source": "Shield Services knowledge base"})
+        idx.append({"name": c["name"], "aliases": c.get("aliases", []), "backend": "Keystone Consumer Services", "status": "conditional",
+                    "notes": c.get("rule", ""), "source": "Keystone Consumer Services knowledge base"})
     for t in cs.get("acceptedDebtTypes", []):
-        idx.append({"name": t, "backend": "Shield Services", "status": "accepted", "notes": "debt type", "source": "Shield Services knowledge base"})
+        idx.append({"name": t, "backend": "Keystone Consumer Services", "status": "accepted", "notes": "debt type", "source": "Keystone Consumer Services knowledge base"})
     for t in cs.get("rejectedDebtTypes", []):
-        idx.append({"name": t, "backend": "Shield Services", "status": "not_accepted", "notes": "debt type", "source": "Shield Services knowledge base"})
+        idx.append({"name": t, "backend": "Keystone Consumer Services", "status": "not_accepted", "notes": "debt type", "source": "Keystone Consumer Services knowledge base"})
     for t in cs.get("conditionalDebtTypes", []):
-        idx.append({"name": t["type"], "backend": "Shield Services", "status": "conditional", "notes": t.get("rule", ""), "source": "Shield Services knowledge base"})
+        idx.append({"name": t["type"], "backend": "Keystone Consumer Services", "status": "conditional", "notes": t.get("rule", ""), "source": "Keystone Consumer Services knowledge base"})
     lg = dump["legacy"]["knowledgebase"]
     for c in lg.get("COMPANIES_NOT_ACCEPTED", []):
         if "default" in c["company"].lower():

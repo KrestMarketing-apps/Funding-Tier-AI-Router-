@@ -364,7 +364,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
   .tab{padding:10px 14px;font-size:12.5px;}
   .say-text{font-size:14.5px;}
 }
-/* ---- Shield Services original script: open button + pop-out ---- */
+/* ---- Keystone Consumer Services original script: open button + pop-out ---- */
 .ss-open{appearance:none;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:9px;margin:0 0 20px 10px;vertical-align:top;padding:9px 16px;border-radius:12px;border:1.5px solid rgba(109,40,217,.35);background:linear-gradient(135deg,#fcfaff,#f5f3ff);color:#4c1d95;font-size:12.5px;font-weight:900;box-shadow:0 2px 8px rgba(109,40,217,.12);transition:all .15s;}
 .ss-open:hover{background:linear-gradient(135deg,var(--pp),#581c87);color:#fff;border-color:transparent;}
 .ss-open .ss-ico{font-size:15px;}
@@ -451,7 +451,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <span class="tab-inner"><span class="tab-dot dot-res"></span>Debt Resolution<span class="tab-sub">Elite Legal Practice</span></span>
       </button>
       <button class="tab tab-val" role="tab" data-panel="validation" onclick="showTab('validation',this)">
-        <span class="tab-inner"><span class="tab-dot dot-val"></span>Debt Validation<span class="tab-sub">Shield Services</span></span>
+        <span class="tab-inner"><span class="tab-dot dot-val"></span>Debt Validation<span class="tab-sub">Keystone Consumer Services</span></span>
       </button>
     </nav>
   </div>
@@ -542,7 +542,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
           <div class="gate-body">
             <div class="gate-q">Ability — can they afford at least ~$250/month?</div>
             <div class="gate-why">"If we could set up a single, more manageable monthly amount, would something around $250 a month be workable for you?" ELP and Level Debt both require a <b>$250 minimum monthly</b> — payment <b>ability</b>. This is the make-or-break affordability gate.</div>
-            <div class="gate-fail">Can't do ~$250/mo → likely only Shield Services (lower tiers); confirm in Router.</div>
+            <div class="gate-fail">Can't do ~$250/mo → likely only Keystone Consumer Services (lower tiers); confirm in Router.</div>
           </div>
         </div>
         <div class="gate-item">
@@ -579,7 +579,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <div class="confirm-item"><div class="ci-t">Total unsecured balance</div><div class="ci-d">"Your total unsecured balances are about $____ — does that sound right, or are we missing anything?" Confirms the routing band.</div></div>
         <div class="confirm-item"><div class="ci-t">Debt is unsecured</div><div class="ci-d">Verify each account is unsecured. Exclude auto loans, mortgages, secured and cross-collateralized accounts.</div></div>
         <div class="confirm-item"><div class="ci-t">Accounts &amp; balances per creditor</div><div class="ci-d">Confirm each creditor and balance shown is one the prospect wants reviewed. Flag anything missing.</div></div>
-        <div class="confirm-item"><div class="ci-t">Account minimums</div><div class="ci-d">Each individual account meets the program minimum ($100 Shield Services / $200 Level Debt). <span class="router-chip">↗ check Router</span></div></div>
+        <div class="confirm-item"><div class="ci-t">Account minimums</div><div class="ci-d">Each individual account meets the program minimum ($100 Keystone Consumer Services / $200 Level Debt). <span class="router-chip">↗ check Router</span></div></div>
         <div class="confirm-item"><div class="ci-t">Excluded creditors / debt types</div><div class="ci-d">Cross-check creditors against the Router's accepted/rejected lists before committing to a program.</div></div>
         <div class="confirm-item"><div class="ci-t">Current minimum payments</div><div class="ci-d">"Your current minimums look like about $____ /mo." Confirms the pain and frames the $250 affordability.</div></div>
         <div class="confirm-item"><div class="ci-t">State eligibility</div><div class="ci-d">Confirm the verified state isn't blocked for the chosen program. <span class="router-chip">↗ check Router</span></div></div>
@@ -600,12 +600,12 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <tbody>
           <tr>
             <td>$4,000 – $5,999</td>
-            <td><span class="rt-prog rt-val">Debt Validation · Shield Services</span></td>
+            <td><span class="rt-prog rt-val">Debt Validation · Keystone Consumer Services</span></td>
             <td>Primary route for this band. Min debt $4,000; each account ≥ $100.</td>
           </tr>
           <tr>
             <td>$6,000 – $6,999</td>
-            <td><span class="rt-prog rt-val">Validation · Shield Services</span><span class="rt-prog rt-res">Resolution · ELP</span></td>
+            <td><span class="rt-prog rt-val">Validation · Keystone Consumer Services</span><span class="rt-prog rt-res">Resolution · ELP</span></td>
             <td>Both eligible. ELP joins at $6,000 (requires $250/mo, bank verified, open to legal program).</td>
           </tr>
           <tr>
@@ -630,7 +630,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <table class="dtbl">
         <thead><tr><th>Program</th><th>Final gates the Router checks</th></tr></thead>
         <tbody>
-          <tr><td>Debt Validation<br>(Shield Services)</td><td>Debt ≥ $4,000 · each account ≥ $100 · state not blocked (NC, PA, CO, WA, CT, NJ, OR, TX)</td></tr>
+          <tr><td>Debt Validation<br>(Keystone Consumer Services)</td><td>Debt ≥ $4,000 · each account ≥ $100 · state not blocked (NC, PA, CO, WA, CT, NJ, OR, TX)</td></tr>
           <tr><td>Debt Resolution<br>(ELP)</td><td>Debt ≥ $6,000 · ≥ $250/mo · bank verified · open to a legal program · state not blocked (ID, ND, GA)</td></tr>
           <tr><td>Debt Settlement<br>(Level Debt)</td><td>Debt ≥ $7,000 · ≥ $200/account · $250/mo min deposit · accepted creditors/types · not a blackout state · attorney-model fee if applicable</td></tr>
         </tbody>
@@ -1384,14 +1384,15 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
 </section>
 
 <!-- ============================================================= -->
-<!-- TAB 3 — DEBT VALIDATION (Shield Services) -->
+<!-- TAB 3 — DEBT VALIDATION (Keystone Consumer Services) -->
 <!-- ============================================================= -->
 <section class="panel" id="panel-validation">
   <div class="prog-head">
     <div>
       <div class="prog-overline">Program 03 · Debt Validation</div>
       <h2 class="prog-title">Debt Validation</h2>
-      <div class="prog-partner">Shield Services (formerly Consumer Shield) · A debt validation program — 4-prong approach</div>
+      <div class="prog-partner">Keystone Consumer Services · A debt validation program — 4-prong approach</div>
+      <div class="prog-partner">Introduce yourself as Keystone Consumer Services. Customer service: 866-488-0132 · support@keystoneconsumer.com. There is no Keystone website yet. If a client wants to look the company up, have them look up the law firm, National Litigation Law Group (NLLG), and use the BBB link in that website&rsquo;s footer. That BBB page and rating belong to NLLG, the law firm, not to Keystone.</div>
     </div>
     <div class="prog-pills">
       <span class="pill p-p">Validation-based</span>
@@ -1406,7 +1407,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     <button class="ver-btn" onclick="showVer('validation','val-v3',this)"><span class="ver-num">3</span>Direct Script</button>
     <button class="ver-btn" id="btn-val-v4" onclick="showVer('validation','val-v4',this)"><span class="ver-num">4</span>Enrollment Call</button>
   </div>
-  <button type="button" class="ss-open" onclick="openSS()"><span class="ss-ico">📄</span>Original Shield Services script<span class="ss-sub">Full read-through · pop-out</span></button>
+  <button type="button" class="ss-open" onclick="openSS()"><span class="ss-ico">📄</span>Original Keystone Consumer Services script<span class="ss-sub">Full read-through · pop-out</span></button>
 
   <div class="version active" id="ver-val-v1">
     <div class="ver-meta m-pp"><b>Inbound Ad / Text Response.</b> Prospect is calling in after responding to an ad or replying to a text about a debt-relief / hardship-relief program. Complete standalone script — open through close.</div>
@@ -1414,7 +1415,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     <div class="router-ref">
       <div class="router-ref-icon">🧭</div>
       <div class="router-ref-body">
-        <div class="router-ref-hd">Confirm Shield Services Eligibility in the Router</div>
+        <div class="router-ref-hd">Confirm Keystone Consumer Services Eligibility in the Router</div>
         <div class="router-ref-txt">Confirm in the <b>Router</b>: debt ≥ $4,000, each account ≥ $100, and the state isn't blocked (NC, PA, CO, WA, CT, NJ, OR, TX). <b>$4,000+</b> is approved — no special approval needed ($4,000–$4,999 runs 18 months at $220). Under $4,000 is not eligible. <span class="router-chip">↗ check Router</span></div>
       </div>
     </div>
@@ -1444,7 +1445,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="stage-hd h-pp"><div class="stage-num">3</div><div class="stage-name">Educate — Debt Validation</div></div>
       <div class="say s-pp">
         <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Shield Services — is built on that right. It's called debt validation."</div>
+        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Keystone Consumer Services — is built on that right. It's called debt validation."</div>
         <div class="say-text">"Instead of just paying whatever they say you owe, we make them prove it. When they can't, that debt can be disputed for correction or removal."</div>
       </div>
       <div class="do">Pause here. Let it land. This is the "aha" moment.</div>
@@ -1511,7 +1512,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       </div>
       <div class="compliance cmp-warn">
         <div class="cmp-hd">Compliance Reminders</div>
-        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Shield Services script words it — don't add to it.
+        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Keystone Consumer Services script words it — don't add to it.
       </div>
       <div class="do">Once they say yes, go to <b>4 · Enrollment Call</b> and run it from the soft pull through the Genie. <button type="button" class="jump-enroll" onclick="goEnroll()">Open Enrollment Call →</button></div>
     </div>
@@ -1523,7 +1524,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     <div class="router-ref">
       <div class="router-ref-icon">🧭</div>
       <div class="router-ref-body">
-        <div class="router-ref-hd">Confirm Shield Services Eligibility in the Router</div>
+        <div class="router-ref-hd">Confirm Keystone Consumer Services Eligibility in the Router</div>
         <div class="router-ref-txt">Confirm in the <b>Router</b>: debt ≥ $4,000, each account ≥ $100, and the state isn't blocked (NC, PA, CO, WA, CT, NJ, OR, TX). <b>$4,000+</b> is approved — no special approval needed ($4,000–$4,999 runs 18 months at $220). Under $4,000 is not eligible. <span class="router-chip">↗ check Router</span></div>
       </div>
     </div>
@@ -1545,14 +1546,14 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <div class="say-text">"Instead of borrowing more, there's a program built around your legal right to make collectors <b>prove</b> the debt is valid, accurate, and actually theirs to collect. When they can't, that debt can be disputed and removed. It's not a loan and it's not consolidation."</div>
         <div class="say-text">"A lot of people who can't get a loan are perfect candidates for this — because we're not adding debt, we're challenging the debt you already have. Let me confirm a couple of things — what's your total unsecured debt? And I have you in [State] — is that still right?"</div>
       </div>
-      <div class="do">Re-confirm against Shield Services' gates: debt ≥ <b>$4,000</b>, each account ≥ <b>$100</b>, state not blocked. <span class="router-chip">↗ check Router</span></div>
+      <div class="do">Re-confirm against Keystone Consumer Services' gates: debt ≥ <b>$4,000</b>, each account ≥ <b>$100</b>, state not blocked. <span class="router-chip">↗ check Router</span></div>
     </div>
 
     <div class="card">
       <div class="stage-hd h-pp"><div class="stage-num">3</div><div class="stage-name">Educate — Debt Validation</div></div>
       <div class="say s-pp">
         <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Shield Services — is built on that right. It's called debt validation."</div>
+        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Keystone Consumer Services — is built on that right. It's called debt validation."</div>
         <div class="say-text">"Instead of just paying whatever they say you owe, we make them prove it. When they can't, that debt can be disputed for correction or removal."</div>
       </div>
       <div class="do">Pause here. Let it land. This is the "aha" moment.</div>
@@ -1619,19 +1620,19 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       </div>
       <div class="compliance cmp-warn">
         <div class="cmp-hd">Compliance Reminders</div>
-        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Shield Services script words it — don't add to it.
+        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Keystone Consumer Services script words it — don't add to it.
       </div>
       <div class="do">Once they say yes, go to <b>4 · Enrollment Call</b> and run it from the soft pull through the Genie. <button type="button" class="jump-enroll" onclick="goEnroll()">Open Enrollment Call →</button></div>
     </div>
   </div>
 
   <div class="version" id="ver-val-v3">
-    <div class="ver-meta m-pp"><b>Direct Script.</b> Prospect raised their hand about debt relief. Shield Services is a debt validation program built on the consumer's legal right to make collectors prove a debt is valid, accurate, and legally theirs to collect.</div>
+    <div class="ver-meta m-pp"><b>Direct Script.</b> Prospect raised their hand about debt relief. Keystone Consumer Services is a debt validation program built on the consumer's legal right to make collectors prove a debt is valid, accurate, and legally theirs to collect.</div>
 
     <div class="router-ref">
       <div class="router-ref-icon">🧭</div>
       <div class="router-ref-body">
-        <div class="router-ref-hd">Confirm Shield Services Eligibility in the Router</div>
+        <div class="router-ref-hd">Confirm Keystone Consumer Services Eligibility in the Router</div>
         <div class="router-ref-txt">Best fit for the <b>$4,000–$5,999</b> band, and a fallback above that. Confirm in the <b>AI Deal Router</b>: debt ≥ $4,000, each account ≥ $100, and the state isn't blocked (NC, PA, CO, WA, CT, NJ, OR, TX). <b>$4,000+</b> is approved — no special approval needed ($4,000–$4,999 runs 18 months at $220). Under $4,000 is not eligible. <span class="router-chip">↗ check Router</span></div>
       </div>
     </div>
@@ -1659,7 +1660,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="stage-hd h-pp"><div class="stage-num">3</div><div class="stage-name">Educate — Debt Validation</div></div>
       <div class="say s-pp">
         <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Shield Services — is built on that right. It's called debt validation."</div>
+        <div class="say-text">"Here's something most people don't realize: under the law, a debt collector has to be able to prove a debt is actually valid, accurate, and legally theirs to collect. A lot of them can't. Our program — Keystone Consumer Services — is built on that right. It's called debt validation."</div>
         <div class="say-text">"Instead of just paying whatever they say you owe, we make them prove it. When they can't, that debt can be disputed for correction or removal."</div>
       </div>
       <div class="do">Pause here. Let it land. This is the "aha" moment.</div>
@@ -1729,20 +1730,20 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       </div>
       <div class="compliance cmp-warn">
         <div class="cmp-hd">Compliance Reminders</div>
-        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Shield Services script words it — don't add to it.
+        Use "work toward" and "may" rather than promises. Outcomes vary by client. This is debt validation, not settlement or consolidation. Say NLLG (National Litigation Law Group) and its A+ BBB rating the way the Keystone Consumer Services script words it — don't add to it.
       </div>
       <div class="do">Once they say yes, go to <b>4 · Enrollment Call</b> and run it from the soft pull through the Genie. <button type="button" class="jump-enroll" onclick="goEnroll()">Open Enrollment Call →</button></div>
     </div>
   </div>
-  <!-- Version 4 — Enrollment Call (built on the Shield Services transfer script) -->
+  <!-- Version 4 — Enrollment Call (built on the Keystone Consumer Services transfer script) -->
   <div class="version" id="ver-val-v4">
-    <div class="ver-meta m-pp"><b>Enrollment Call — soft pull through the Genie.</b> Built on the two scripts Shield Services gave us (the transfer script and the script after credit is pulled), with our rules layered in (approval tiers, recorded pull permission, 21-day first payment, two document sends, AI Genie). Run it right after the pitch in versions 1–3, or on its own when the prospect is already sold. Want to read their original word for word? <button type="button" class="ss-inline" onclick="openSS()">Open the original script</button></div>
+    <div class="ver-meta m-pp"><b>Enrollment Call — soft pull through the Genie.</b> Built on the two scripts Keystone Consumer Services gave us (the transfer script and the script after credit is pulled), with our rules layered in (approval tiers, recorded pull permission, 21-day first payment, two document sends, AI Genie). Run it right after the pitch in versions 1–3, or on its own when the prospect is already sold. Want to read their original word for word? <button type="button" class="ss-inline" onclick="openSS()">Open the original script</button></div>
 
     <div class="router-ref">
       <div class="router-ref-icon">🧭</div>
       <div class="router-ref-body">
-        <div class="router-ref-hd">Keep the Shield Services CRM Open Beside This Script</div>
-        <div class="router-ref-txt">Every stage lines up with a step in the <a href="/agents/debt-validation/consumer-shield/enrollment-process" target="_blank" rel="noopener"><b>Shield Services Enrollment SOP</b></a> (screenshots, fields and training clips). Tag the contact <b>push to consumer shield</b> in app.krestmarketing.com first so the file is already built in Shield Services.</div>
+        <div class="router-ref-hd">Keep the Keystone Consumer Services CRM Open Beside This Script</div>
+        <div class="router-ref-txt">Every stage lines up with a step in the <a href="/agents/debt-validation/consumer-shield/enrollment-process" target="_blank" rel="noopener"><b>Keystone Consumer Services Enrollment SOP</b></a> (screenshots, fields and training clips). Tag the contact <b>push to consumer shield</b> in app.krestmarketing.com first so the file is already built in Keystone Consumer Services.</div>
       </div>
     </div>
 
@@ -1810,7 +1811,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="stage-hd h-pp"><div class="stage-num">6</div><div class="stage-name">Approval — The Four Benefits (Pen &amp; Paper) &amp; the Quote</div></div>
       <div class="say s-pp">
         <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Looks like underwriting came back, and congratulations! Go ahead and grab a pen and paper — I'm going to review the program I'm getting you qualified into." … "Alright, [Client Name], the program we're getting you qualified into is the <b>Shield Services</b> program. I'm going to have you write down the four benefits. The first benefit is <b>getting you debt free</b> — let me know once you've written that down." … "Okay, perfect. Second one is <b>credit-builder reporting</b>. Third is <b>bill reduction</b>. And the last one is <b>legal services</b>."</div>
+        <div class="say-text">"Looks like underwriting came back, and congratulations! Go ahead and grab a pen and paper — I'm going to review the program I'm getting you qualified into." … "Alright, [Client Name], the program we're getting you qualified into is the <b>Keystone Consumer Services</b> program. I'm going to have you write down the four benefits. The first benefit is <b>getting you debt free</b> — let me know once you've written that down." … "Okay, perfect. Second one is <b>credit-builder reporting</b>. Third is <b>bill reduction</b>. And the last one is <b>legal services</b>."</div>
       </div>
       <ol class="steps">
         <li><b>Getting you debt free.</b> "The way we do this is we take the debt you're dealing with and work to get it disputed — accounts that cannot be verified can be disputed for correction or removal — working it toward a $0 balance. Does that make sense?"</li>
@@ -1842,7 +1843,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         </tbody>
       </table>
       <div class="compliance cmp-warn" style="margin-top:12px;">
-        <div class="cmp-hd">Where We Changed Shield Services' Wording</div>
+        <div class="cmp-hd">Where We Changed Keystone Consumer Services' Wording</div>
         <ul>
           <li>Their script says the debt gets "completely charged off, written off… completely eliminating the debt." We say "work toward a $0 balance." Never promise the debt disappears.</li>
           <li>Their script says graduates finish "with a credit score of around 700 or sometimes higher." Don't quote a score. Results vary by client.</li>
@@ -1852,8 +1853,8 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd h-pp"><div class="stage-num">7</div><div class="stage-name">If They Stall — Shield Services Rebuttals</div></div>
-      <div class="lead">Shield Services' 5 rules: never argue · acknowledge first · ask a question to find the real objection · reframe the value · always close again. Full guide: <button type="button" class="ss-inline" onclick="openSS('rebuttals')">Rebuttals guide</button></div>
+      <div class="stage-hd h-pp"><div class="stage-num">7</div><div class="stage-name">If They Stall — Keystone Consumer Services Rebuttals</div></div>
+      <div class="lead">Keystone Consumer Services' 5 rules: never argue · acknowledge first · ask a question to find the real objection · reframe the value · always close again. Full guide: <button type="button" class="ss-inline" onclick="openSS('rebuttals')">Rebuttals guide</button></div>
       <table class="obj">
         <thead><tr><th>Client says…</th><th>Agent responds…</th></tr></thead>
         <tbody>
@@ -1869,7 +1870,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       </table>
       <div class="compliance cmp-warn" style="margin-top:12px;">
         <div class="cmp-hd">Close Again — Without Promising Results</div>
-        Shield Services' guide says things like "start seeing results" and "lock this in." Don't promise outcomes, and don't pressure someone who says no twice. A client pushed into it fails the Genie or cancels in the first 3 days.
+        Keystone Consumer Services' guide says things like "start seeing results" and "lock this in." Don't promise outcomes, and don't pressure someone who says no twice. A client pushed into it fails the Genie or cancels in the first 3 days.
       </div>
     </div>
 
@@ -1884,8 +1885,8 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       </div>
       <div class="do">Set the 1st Payment Date for the business day after their next paycheck — push for the earliest date they can make. It can be up to <b>21 days out</b>, never more. The Recurring Monthly Payment Date must be the <b>same date</b> — if they don't match, the deal gets kicked back. Set the 3-Day Cancellation Date at least <b>4 business days</b> after enrollment (one week out always covers it). The sooner the first payment clears, the sooner Funding Tier and you get paid.</div>
       <div class="compliance cmp-warn">
-        <div class="cmp-hd">Shield Services Says 10 Business Days</div>
-        Their "script after credit pull" says the first payment is required within <b>10 business days</b> of enrollment. Our rule is up to 21 days. Aim inside 10 business days until this is confirmed with Shield Services.
+        <div class="cmp-hd">Keystone Consumer Services Says 10 Business Days</div>
+        Their "script after credit pull" says the first payment is required within <b>10 business days</b> of enrollment. Our rule is up to 21 days. Aim inside 10 business days until this is confirmed with Keystone Consumer Services.
       </div>
     </div>
 
@@ -1897,7 +1898,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <div class="say-text">"Alright, I'm going to go ahead and get that banking information on file. Let's get the <b>routing number first</b>, and then I'll get the account number second."</div>
         <div class="say-text">"Let me read those back to you: routing [#], account [#]. Is that correct?" … <i>(read them back a second time if there's any doubt)</i></div>
       </div>
-      <div class="do">Say it with confidence. Verify the routing number by searching "<b>[Bank] routing number [state they opened the account in]</b>". Enter the <b>Last 4 of Social</b> too, then Save. Shield Services' script says they only take ACH (checking or savings) — no debit or credit cards. We also have a debit-card Genie, so confirm with Shield Services before you take a card. Read both numbers back <b>before</b> saving — the account number masks permanently. Click CHK or SVG; never leave the type blank. If they bank at the same institution as an enrolled card or loan, sort it out now (new account, remove that account, or disclose the risk) — the Genie asks.</div>
+      <div class="do">Say it with confidence. Verify the routing number by searching "<b>[Bank] routing number [state they opened the account in]</b>". Enter the <b>Last 4 of Social</b> too, then Save. Keystone Consumer Services' script says they only take ACH (checking or savings) — no debit or credit cards. We also have a debit-card Genie, so confirm with Keystone Consumer Services before you take a card. Read both numbers back <b>before</b> saving — the account number masks permanently. Click CHK or SVG; never leave the type blank. If they bank at the same institution as an enrolled card or loan, sort it out now (new account, remove that account, or disclose the risk) — the Genie asks.</div>
     </div>
 
     <div class="card">
@@ -1906,7 +1907,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <div class="say-kicker">Phone Script</div>
         <div class="say-text">"Now that your banking and payment dates are set, what's a good email address for you?" … "Perfect."</div>
         <div class="say-text">"I'm sending your documents now by [text / email]. Go ahead and open that link, and I'll stay on the line with you. Check the box to agree to electronic signatures, then click the button to sign. It's one click each, no typing."</div>
-        <div class="say-text">"You'll sign three: your <b>Consumer Shield</b> payment agreement for the program, your <b>NLLG</b> law-firm membership, and the <b>RAM</b> authorization for your monthly payment. … Perfect. I'm sending one more short one now on its own."</div>
+        <div class="say-text">"You'll sign three: your <b>Keystone Consumer Services</b> payment agreement for the program, your <b>NLLG</b> law-firm membership, and the <b>RAM</b> authorization for your monthly payment. … Perfect. I'm sending one more short one now on its own."</div>
       </div>
       <div class="do">Enter the email on Contact Info and Save first — the send buttons stay grayed out without it. Send #1: <b>National Lit Consumer Shield Encore Rev0226</b> + <b>RAM Client ACH Agreement</b> together (shows as 3 docs, including the NLLG CC Combo). Send #2: <b>CONSUMER SHIELD ATC</b> <b>by itself</b> — sent together, the client's answering-service number doesn't get assigned. <span class="router-chip">↗ SOP Step 5</span></div>
     </div>
@@ -1920,7 +1921,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
         <div class="say-text">"Great, all your documents are signed. The last step is a short recorded verification call, about five minutes, with Maria, our automated assistant. I just texted and emailed you the questions she'll ask — can you open that link? She needs a clear yes or no to each one, so let's go through them together now. And if any of these don't match your situation, tell me now so we can fix it before we call."</div>
         <div class="say-text">"Before we dial: your program is <b>[Term] months</b>, your payment date is the <b>[Date]</b> of each month, and your payment is <b>[$ Payment]</b>. Maria will ask you for all three."</div>
       </div>
-      <div class="do">Send the prep with the <b>Shield Services-Consumer Shield-Genie Prep</b> tag that matches ACH/debit and English/Spanish. Client off speakerphone → hold → add call → dial the Genie (ACH <b>507-690-3245</b> · debit card <b>434-337-4190</b> · manual <b>817-288-4498</b>) → merge → give your name and "<b>Key Stone</b>" → mute. Passed = "Welcome to Key Stone Consumer Services!" Then enter Genie Contract # <b>222222222</b>, save, and set status to <b>Pending Underwriting Review</b>. <span class="router-chip">↗ SOP Step 6</span></div>
+      <div class="do">Send the prep with the <b>Shield Services-Consumer Shield-Genie Prep</b> tag that matches ACH/debit and English/Spanish. Client off speakerphone → hold → add call → dial the Genie (ACH <b>507-690-3245</b> · debit card <b>434-337-4190</b> · manual <b>817-288-4498</b>) → merge → give your name and "<b>Keystone</b>" → mute. Passed = "Welcome to Keystone Consumer Services!" Then enter Genie Contract # <b>222222222</b>, save, and set status to <b>Pending Underwriting Review</b>. <span class="router-chip">↗ SOP Step 6</span></div>
       <div class="compliance cmp-stop">
         <div class="cmp-hd">Prepare the Client — Never Script a False Answer</div>
         If their true answer doesn't match (co-signer, an account with fewer than 3 payments, a card they still need, same bank as an enrolled account, a military account), fix the file first. Coaching an untrue answer on a recorded compliance call puts the enrollment and you at risk.
@@ -1935,14 +1936,14 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
 </div>
 
 </main>
-<!-- Shield Services original script — pop-out -->
+<!-- Keystone Consumer Services original script — pop-out -->
 <div class="ss-overlay" id="ss-overlay" hidden onclick="if(event.target===this)closeSS()">
   <div class="ss-modal" role="dialog" aria-modal="true" aria-labelledby="ss-title">
     <div class="ss-head">
       <div>
-        <div class="ss-over">Shield Services · provided training</div>
+        <div class="ss-over">Keystone Consumer Services · provided training</div>
         <h2 id="ss-title">Original Scripts &amp; Rebuttals</h2>
-        <div class="ss-meta">What Shield Services gave us, word for word, with only spelling and punctuation cleaned up. Every name and client detail is a placeholder, so it works for whoever is on the line. For live calls, run <b>4 · Enrollment Call</b>, which has our rules built in.</div>
+        <div class="ss-meta">What Keystone Consumer Services gave us, word for word, with only spelling and punctuation cleaned up. Every name and client detail is a placeholder, so it works for whoever is on the line. For live calls, run <b>4 · Enrollment Call</b>, which has our rules built in.</div>
         <div class="ss-tabs" role="tablist"><button type="button" class="ss-tab active" data-pane="script" onclick="ssPane('script',this)">Transfer script</button><button type="button" class="ss-tab" data-pane="aftercredit" onclick="ssPane('aftercredit',this)">After credit pull</button><button type="button" class="ss-tab" data-pane="rebuttals" onclick="ssPane('rebuttals',this)">Rebuttals guide</button></div>
       </div>
       <div class="ss-actions">
@@ -1970,7 +1971,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-line rep"><span class="who">Rep</span><p>Okay, perfect! The next thing I'll need is a good physical address?</p></div>
       <div class="ss-line cli"><span class="who">Prospect</span><p><em>“Prospect responds with their physical address”</em></p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>Okay, perfect, thanks! Now the next thing we will need to verify in order to conduct the soft pull through TransUnion is your DOB. Go ahead with that when you're ready.</p></div>
-      <div class="ss-note">Our Enrollment SOP says the Shield Services CRM pulls <b>Equifax</b>, not TransUnion. Just say "soft pull" and don't name a bureau until this is confirmed.</div>
+      <div class="ss-note">Our Enrollment SOP says the Keystone Consumer Services CRM pulls <b>Equifax</b>, not TransUnion. Just say "soft pull" and don't name a bureau until this is confirmed.</div>
       <div class="ss-line cli"><span class="who">Prospect</span><p><em>“Prospect responds with their date of birth”</em></p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>Okay, perfect, and lastly I just need to verify your Social. Go ahead when you're ready.</p></div>
       <div class="ss-line cli"><span class="who">Prospect</span><p><em>“Prospect responds with their Social Security number”</em></p></div>
@@ -1983,7 +1984,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-line rep"><span class="who">Rep</span><p>A lot of the programs we offer come with a bill reduction service, so we can help save you some money on that.</p></div>
       <div class="ss-note">Add the "program payment" expense line. Net Income must stay at least $1 positive.</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once the budget is completed, review the hardship with the client: what caused them to get into this situation? Listen for key takeaways and empathize when needed.</p></div>
-      <div class="ss-line rep"><span class="who">Rep</span><p>Looks like underwriting came back, and congratulations! You've been approved for the Consumer Shield program.</p></div>
+      <div class="ss-line rep"><span class="who">Rep</span><p>Looks like underwriting came back, and congratulations! You've been approved for the Keystone Consumer Services program.</p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>The way this program works is as follows:</p>
         <ul>
           <li>We help to eliminate, dispute and resolve your debt down to a $0 balance.</li>
@@ -2005,11 +2006,11 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-line cli"><span class="who">Prospect</span><p><em>“Prospect responds with their account number”</em></p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>Thank you, and is that a checking or savings account? <em>(Select the appropriate option.)</em></p></div>
       <div class="ss-line cli"><span class="who">Prospect</span><p><em>“Prospect responds whether it's a checking or savings account”</em></p></div>
-      <div class="ss-note">Shield Services' script ends here. Next, read the banking back, send the documents in two sends (ATC on its own), then run the AI Genie. Stages 8–10 of the Enrollment Call cover it.</div>
-      <div class="ss-end">End of the Shield Services transfer script</div>
+      <div class="ss-note">Keystone Consumer Services' script ends here. Next, read the banking back, send the documents in two sends (ATC on its own), then run the AI Genie. Stages 8–10 of the Enrollment Call cover it.</div>
+      <div class="ss-end">End of the Keystone Consumer Services transfer script</div>
      </div>
      <div class="ss-pane" id="ss-pane-aftercredit">
-      <div class="ss-end" style="margin-top:0">Shield Services · Script after credit pulled</div>
+      <div class="ss-end" style="margin-top:0">Keystone Consumer Services · Script after credit pulled</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Copy and paste the social and place it in the box below and press Save. Then press Get Credit Report at the bottom, then scroll up to the top, press Contact Info, then scroll back down to the bottom and press Import Creditors.</p></div>
       <div class="ss-note">Read the full SSN back to the client before you save. It masks permanently.</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once it finally loads, scroll up to the top, press the Creditors tab, then begin going over the creditors with the client, confirming the accounts are correct and confirming if we can take care of the accounts.</p></div>
@@ -2017,7 +2018,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-line dir"><span class="who">Direction</span><p>Then scroll up and press the Budget tab and let the client know that you're going to go over the budget with them so that we can see what program they qualify for. Verify what type of income they make — whether they're employed or on a fixed income — and get an estimate of how much they make a month. Scroll down and put how much their mortgage or rent is. Also see if they live with anyone or if they live alone. If they live with someone, ask if they split the bills, because we only want the bills they're paying for and what comes out of their pocket.</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once you've completed the budget, please make sure at the bottom right-hand corner of the budget you added in the program payment with the program amount. If you miss this, your deal will get kicked back.</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>After the budget has been completed, tell the client to grab a pen and paper and let them know that you're going to review the program you're getting them qualified into.</p></div>
-      <div class="ss-line rep"><span class="who">Rep</span><p>All right, [Client Name], so the program we're getting you qualified into is the Shield Services program. If you have your pen and paper with you, I'm going to have you write down the four benefits of this program. The first benefit is getting you debt free. Once you write that down, let me know. … OK, perfect. Second one is credit improvement. All right, and third one is bill reduction, and then the last one is legal services.</p></div>
+      <div class="ss-line rep"><span class="who">Rep</span><p>All right, [Client Name], so the program we're getting you qualified into is the Keystone Consumer Services program. If you have your pen and paper with you, I'm going to have you write down the four benefits of this program. The first benefit is getting you debt free. Once you write that down, let me know. … OK, perfect. Second one is credit improvement. All right, and third one is bill reduction, and then the last one is legal services.</p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>OK, so to explain these from the beginning: the first benefit is getting you debt free. The way that we do this is we take your debt situation that you're dealing with and we're able to get this debt completely charged off, written off and disputed off your credit report, getting it down to a complete zero-dollar balance, completely eliminating the debt, which is going to be super beneficial for you and your situation. Does that make sense?</p></div>
       <div class="ss-note">Don't promise the debt will be eliminated. On a recorded line say "work toward a $0 balance."</div>
       <div class="ss-line rep"><span class="who">Rep</span><p>All right, second benefit is credit improvement. The way that this works is with each monthly payment you make to the program, not only is that going to go towards helping eliminate your debt, that's also going to go towards helping improve your credit situation. Most of our clients that graduate this program graduate the program with a credit score of around 700 or sometimes higher, so that is a possibility.</p></div>
@@ -2030,10 +2031,10 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-note">Only call it savings when payment × term is less than the enrolled debt. On small tiers it can be more (e.g. $220 × 24 = $5,280 on $5,000).</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once they understand the monthly payment amount and the term, move into the Additional Info tab and ask the client what day of the month they get paid on. Is it weekly, biweekly, monthly — how's that set up?</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>You want to make sure that the first payment date and the recurring payment date are always the same. That is very important. If not, the deal will get kicked back. Tell the client that the first month's payment is required within 10 business days of enrollment. But let the client know that after the first monthly payment, they can choose whatever day of the month to have the recurring payment. If they need to change the payment date, have them call us at least five business days in advance for us to adjust the payment date.</p></div>
-      <div class="ss-note">Our rule has been up to 21 days for the first payment. Shield Services says 10 business days here, so aim inside 10 until that's confirmed.</div>
+      <div class="ss-note">Our rule has been up to 21 days for the first payment. Keystone Consumer Services says 10 business days here, so aim inside 10 until that's confirmed.</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>The other date that is important is the three-day cancellation date. Scratch out three days in your head and replace that with four business days. Make sure it's at least four business days from enrollment.</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>After the dates are inputted correctly, make sure that you ask the client: is it going to be a checking or savings account that we take the monthly payment out of? We only take ACH information. We do not take debit card or credit card information.</p></div>
-      <div class="ss-note">We also have a debit-card Genie. Confirm with Shield Services whether debit cards are accepted before taking one.</div>
+      <div class="ss-note">We also have a debit-card Genie. Confirm with Keystone Consumer Services whether debit cards are accepted before taking one.</div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once they tell you whether it's checking or savings, select that option, then ask what the name of the bank is that they're going to be using for the purpose of the program. From there, make sure you sound confident when you say this. Basically just say:</p></div>
       <div class="ss-line rep"><span class="who">Rep</span><p>All right, I'm going to go ahead and get that banking information on file. Let's get the routing first, and then I'll get the account number second.</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Once you get that information, make sure that you read the routing and account number at least once or twice back to the client to confirm that information is correct.</p></div>
@@ -2042,10 +2043,10 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
       <div class="ss-line dir"><span class="who">Direction</span><p>Now that all the banking information and all the payment dates have been selected, you can go back to the Contact Info tab, then get a good email address for the client.</p></div>
       <div class="ss-line dir"><span class="who">Direction</span><p>Now you're ready to send out the documents.</p></div>
       <div class="ss-note">Next: two document sends (the ATC goes on its own), then the AI Genie. Stages 10–11 of the Enrollment Call cover it.</div>
-      <div class="ss-end">End of the Shield Services script after credit pulled</div>
+      <div class="ss-end">End of the Keystone Consumer Services script after credit pulled</div>
      </div>
      <div class="ss-pane" id="ss-pane-rebuttals">
-      <div class="ss-end" style="margin-top:0">Shield Services · Sales Objection Handling &amp; Rebuttals Guide</div>
+      <div class="ss-end" style="margin-top:0">Keystone Consumer Services · Sales Objection Handling &amp; Rebuttals Guide</div>
       <div class="ss-reb"><div class="ss-reb-q"><span>1</span>“I need to think about it.”</div><div class="ss-reb-m"><b>What it usually means:</b> They’re unsure or avoiding pressure.</div>
         <div class="ss-reb-p"><span class="lab">Rebuttal</span><p>“Totally fair — most people like to think things through. Just so I can help, what specifically do you feel like you need to think about? Is it the program itself or the timing?”</p></div>
         <div class="ss-reb-p"><span class="lab">Close again</span><p>“Based on what you told me earlier about wanting to solve your problem, this is exactly why people move forward. Let’s go ahead and get this locked in so you can start seeing results.”</p></div>
@@ -2091,7 +2092,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
 
 
 <script>
-/* ---- Shield Services original script pop-out ---- */
+/* ---- Keystone Consumer Services original script pop-out ---- */
 function ssPane(name, btn){
   document.querySelectorAll('#ss-body .ss-pane').forEach(function(p){p.classList.toggle('active', p.id==='ss-pane-'+name);});
   document.querySelectorAll('.ss-tab').forEach(function(t){t.classList.toggle('active', t.getAttribute('data-pane')===name);});
@@ -2117,7 +2118,7 @@ function popSS(){
   var modal=m.outerHTML;
   var fonts=document.querySelector('link[href*="fonts.googleapis"]');
   w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shield Services — Original Scripts & Rebuttals</title>'+(fonts?fonts.outerHTML:'')+'<style>'+css+' body{background:#f1f5f9;padding:20px 16px;margin:0;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;} .ss-modal{margin:0 auto;} .ss-x{display:none;} .ss-head{position:static;} @media print{body *{visibility:visible;} .ss-actions{display:none;} body{background:#fff;padding:0;}}</style></head><body>'+modal+'<script>'+ssPane.toString()+'<\/script></body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keystone Consumer Services — Original Scripts & Rebuttals</title>'+(fonts?fonts.outerHTML:'')+'<style>'+css+' body{background:#f1f5f9;padding:20px 16px;margin:0;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;} .ss-modal{margin:0 auto;} .ss-x{display:none;} .ss-head{position:static;} @media print{body *{visibility:visible;} .ss-actions{display:none;} body{background:#fff;padding:0;}}</style></head><body>'+modal+'<script>'+ssPane.toString()+'<\/script></body></html>');
   w.document.close();
   closeSS();
 }
@@ -2222,7 +2223,7 @@ function updateLdState(suffix){
     statusEl.classList.add('show','is-black');
     statusEl.textContent = '⛔ ' + name + ' — Blackout for Level Debt';
     blackEl.classList.add('show');
-    blackEl.innerHTML = '<b>'+name+' is a Level Debt blackout state.</b> Do not present Level Debt here. Route the prospect to Debt Resolution (ELP) or Debt Validation (Shield Services) instead, and confirm eligibility in the Router. <span class="router-chip">↗ check Router</span>';
+    blackEl.innerHTML = '<b>'+name+' is a Level Debt blackout state.</b> Do not present Level Debt here. Route the prospect to Debt Resolution (ELP) or Debt Validation (Keystone Consumer Services) instead, and confirm eligibility in the Router. <span class="router-chip">↗ check Router</span>';
     return;
   }
 

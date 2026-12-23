@@ -32,19 +32,19 @@ export const creditorMatcher = {
 
   // ─────────────────────────────────────────────────────────
   //  CONDITIONAL DEBT TYPES
-  //  These are accepted by Consumer Shield with caveats.
+  //  These are accepted by Keystone Consumer Services with caveats.
   // ─────────────────────────────────────────────────────────
 
   conditionalDebtTypes: [
     {
       key: "USAA",
       aliases: ["USAA", "USAA FEDERAL SAVINGS BANK", "USAA CREDIT CARD"],
-      rule: "USAA is conditional for Consumer Shield — documentation required."
+      rule: "USAA is conditional for Keystone Consumer Services — documentation required."
     },
     {
       key: "TRIBAL_LOAN",
       aliases: ["TRIBAL LOAN", "TRIBAL LENDING"],
-      rule: "Tribal loans are conditional for Consumer Shield — must verify it is not a wage-assignment loan."
+      rule: "Tribal loans are conditional for Keystone Consumer Services — must verify it is not a wage-assignment loan."
     },
     {
       key: "DEFICIENCY",
@@ -55,17 +55,17 @@ export const creditorMatcher = {
         "REPO DEFICIENCY",
         "DEFICIENCY BALANCE"
       ],
-      rule: "Deficiency balances are conditional for Consumer Shield — must be in 3rd party collections."
+      rule: "Deficiency balances are conditional for Keystone Consumer Services — must be in 3rd party collections."
     },
     {
       key: "JUDGMENT",
       aliases: ["JUDGMENT", "JUDGEMENT"],
-      rule: "Judgments are conditional for Consumer Shield — must already be enrolled prior to judgment."
+      rule: "Judgments are conditional for Keystone Consumer Services — must already be enrolled prior to judgment."
     },
     {
       key: "BUSINESS_DEBT",
       aliases: ["BUSINESS DEBT", "BUSINESS LOAN", "COMMERCIAL DEBT"],
-      rule: "Business debt is conditional for Consumer Shield — must be in 3rd party collections."
+      rule: "Business debt is conditional for Keystone Consumer Services — must be in 3rd party collections."
     },
     {
       key: "APARTMENT_BACK_RENT",
@@ -81,14 +81,14 @@ export const creditorMatcher = {
 
   // ─────────────────────────────────────────────────────────
   //  UNACCEPTABLE DEBT TYPES
-  //  These debt types are never accepted by Consumer Shield.
+  //  These debt types are never accepted by Keystone Consumer Services.
   // ─────────────────────────────────────────────────────────
 
   unacceptableDebtTypes: [
     {
       key: "TIMESHARE",
       aliases: ["TIMESHARE", "TIMESHARE LOAN"],
-      rule: "Timeshares are not accepted by Consumer Shield."
+      rule: "Timeshares are not accepted by Keystone Consumer Services."
     },
     {
       key: "MORTGAGE",
@@ -100,7 +100,7 @@ export const creditorMatcher = {
         "HOME EQUITY LINE OF CREDIT",
         "HOME EQUITY LOAN"
       ],
-      rule: "Mortgage / home equity debt is not accepted by Consumer Shield."
+      rule: "Mortgage / home equity debt is not accepted by Keystone Consumer Services."
     },
     {
       key: "FEDERAL_STUDENT_LOAN",
@@ -113,7 +113,7 @@ export const creditorMatcher = {
         "NELNET FEDERAL",
         "GREAT LAKES FEDERAL"
       ],
-      rule: "Federal student loans are not accepted by Consumer Shield."
+      rule: "Federal student loans are not accepted by Keystone Consumer Services."
     },
     {
       key: "IRS_TAX_DEBT",
@@ -126,7 +126,7 @@ export const creditorMatcher = {
         "TAX DEBT",
         "TAX LIEN"
       ],
-      rule: "IRS / tax debt is not accepted by Consumer Shield."
+      rule: "IRS / tax debt is not accepted by Keystone Consumer Services."
     },
     {
       key: "CROSS_COLLATERALIZED",
@@ -135,7 +135,7 @@ export const creditorMatcher = {
         "CROSS COLLATERALIZED ACCOUNT",
         "CROSS COLLATERAL"
       ],
-      rule: "Cross-collateralized accounts are not accepted by Consumer Shield."
+      rule: "Cross-collateralized accounts are not accepted by Keystone Consumer Services."
     },
     {
       key: "FURNITURE_FINANCING",
@@ -145,7 +145,7 @@ export const creditorMatcher = {
         "FURNITURE LOAN",
         "FURNITURE FINANCING"
       ],
-      rule: "Furniture store financing is not accepted by Consumer Shield."
+      rule: "Furniture store financing is not accepted by Keystone Consumer Services."
     },
     {
       key: "LOAN_FROM_INDIVIDUAL",
@@ -155,7 +155,7 @@ export const creditorMatcher = {
         "LOAN FROM FRIEND",
         "PRIVATE LOAN"
       ],
-      rule: "Loans from individuals are not accepted by Consumer Shield."
+      rule: "Loans from individuals are not accepted by Keystone Consumer Services."
     },
     {
       key: "INSTALLMENT_SALES_CONTRACT",
@@ -164,7 +164,7 @@ export const creditorMatcher = {
         "RETAIL INSTALLMENT CONTRACT",
         "RETAIL INSTALLMENT AGREEMENT"
       ],
-      rule: "Installment sales contracts are not accepted by Consumer Shield."
+      rule: "Installment sales contracts are not accepted by Keystone Consumer Services."
     },
     {
       key: "CREDIT_UNION_LOAN",
@@ -173,7 +173,7 @@ export const creditorMatcher = {
         "CREDIT UNION DEBT",
         "CREDIT UNION ACCOUNT"
       ],
-      rule: "Credit union loans are not accepted by Consumer Shield."
+      rule: "Credit union loans are not accepted by Keystone Consumer Services."
     },
     {
       key: "MILITARY_ACCOUNT",
@@ -183,7 +183,7 @@ export const creditorMatcher = {
         "MILITARY STAR CARD",
         "EXCHANGE CREDIT"
       ],
-      rule: "Military / AFES accounts are not accepted by Consumer Shield."
+      rule: "Military / AFES accounts are not accepted by Keystone Consumer Services."
     },
     {
       key: "SECURED_LOAN",
@@ -193,7 +193,7 @@ export const creditorMatcher = {
         "COLLATERALIZED LOAN",
         "SECURED DEBT"
       ],
-      rule: "Secured loans / collateralized debt is not accepted by Consumer Shield."
+      rule: "Secured loans / collateralized debt is not accepted by Keystone Consumer Services."
     },
     {
       key: "ALIMONY_CHILD_SUPPORT",
@@ -203,7 +203,7 @@ export const creditorMatcher = {
         "SPOUSAL SUPPORT",
         "DOMESTIC SUPPORT"
       ],
-      rule: "Alimony / child support obligations are not accepted by Consumer Shield."
+      rule: "Alimony / child support obligations are not accepted by Keystone Consumer Services."
     },
     {
       key: "WAGE_GARNISHMENT",
@@ -212,7 +212,7 @@ export const creditorMatcher = {
         "COURT ORDERED GARNISHMENT",
         "WAGE ASSIGNMENT"
       ],
-      rule: "Wage garnishments are not accepted by Consumer Shield."
+      rule: "Wage garnishments are not accepted by Keystone Consumer Services."
     },
     {
       key: "CASINO_GAMBLING",
@@ -221,7 +221,7 @@ export const creditorMatcher = {
         "GAMBLING DEBT",
         "CASINO MARKER"
       ],
-      rule: "Casino / gambling debts are not accepted by Consumer Shield."
+      rule: "Casino / gambling debts are not accepted by Keystone Consumer Services."
     },
     {
       key: "GOVERNMENT_FINES",
@@ -235,13 +235,13 @@ export const creditorMatcher = {
         "PARKING TICKET",
         "GOVERNMENT FINE"
       ],
-      rule: "Government citations, fines, and tickets are not accepted by Consumer Shield."
+      rule: "Government citations, fines, and tickets are not accepted by Keystone Consumer Services."
     }
   ],
 
   // ─────────────────────────────────────────────────────────
   //  UNACCEPTABLE NAMED CREDITORS
-  //  Specific company names rejected by Consumer Shield.
+  //  Specific company names rejected by Keystone Consumer Services.
   // ─────────────────────────────────────────────────────────
 
   unacceptableNamedCreditors: [
@@ -257,7 +257,7 @@ export const creditorMatcher = {
         "AAFES",
         "ARMY AIR FORCE EXCHANGE"
       ],
-      rule: "Military Star / AFES accounts are not accepted by Consumer Shield."
+      rule: "Military Star / AFES accounts are not accepted by Keystone Consumer Services."
     },
     {
       key: "VA_LOAN",
@@ -267,7 +267,7 @@ export const creditorMatcher = {
         "VETERANS ADMINISTRATION",
         "VA HOME LOAN"
       ],
-      rule: "VA loans are not accepted by Consumer Shield — government-backed secured debt."
+      rule: "VA loans are not accepted by Keystone Consumer Services — government-backed secured debt."
     },
     {
       key: "SBA_LOAN",
@@ -277,7 +277,7 @@ export const creditorMatcher = {
         "SMALL BUSINESS ADMINISTRATION",
         "SBA"
       ],
-      rule: "SBA loans are not accepted by Consumer Shield — government-backed business debt."
+      rule: "SBA loans are not accepted by Keystone Consumer Services — government-backed business debt."
     },
 
     // ── Solar / Home Improvement Financing ───────────────
@@ -291,7 +291,7 @@ export const creditorMatcher = {
         "LOANPAL",
         "LOAN PAL"
       ],
-      rule: "GoodLeap / LoanPal (solar / home improvement financing) is not accepted by Consumer Shield — secured to property."
+      rule: "GoodLeap / LoanPal (solar / home improvement financing) is not accepted by Keystone Consumer Services — secured to property."
     },
     {
       key: "SOLAR_MOSAIC",
@@ -301,7 +301,7 @@ export const creditorMatcher = {
         "MOSAIC",
         "SOLARMOSAIC"
       ],
-      rule: "Solar Mosaic is not accepted by Consumer Shield — solar energy financing secured to property."
+      rule: "Solar Mosaic is not accepted by Keystone Consumer Services — solar energy financing secured to property."
     },
     {
       key: "AQUA_FINANCE",
@@ -310,7 +310,7 @@ export const creditorMatcher = {
         "AQUAFINANCE",
         "AQUA FIN"
       ],
-      rule: "Aqua Finance (HVAC / home improvement) is not accepted by Consumer Shield."
+      rule: "Aqua Finance (HVAC / home improvement) is not accepted by Keystone Consumer Services."
     },
     {
       key: "ENERBANK",
@@ -319,7 +319,7 @@ export const creditorMatcher = {
         "ENERBANK USA",
         "REGIONS HOME IMPROVEMENT"
       ],
-      rule: "EnerBank (home improvement financing) is not accepted by Consumer Shield."
+      rule: "EnerBank (home improvement financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "SERVICE_FINANCE",
@@ -329,7 +329,7 @@ export const creditorMatcher = {
         "SVCFIN",
         "SRVFINCO"
       ],
-      rule: "Service Finance Company (HVAC / home improvement) is not accepted by Consumer Shield."
+      rule: "Service Finance Company (HVAC / home improvement) is not accepted by Keystone Consumer Services."
     },
     {
       key: "POWERPAY",
@@ -337,7 +337,7 @@ export const creditorMatcher = {
         "POWERPAY",
         "POWER PAY"
       ],
-      rule: "PowerPay (home improvement financing) is not accepted by Consumer Shield."
+      rule: "PowerPay (home improvement financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "GREENSKY",
@@ -346,7 +346,7 @@ export const creditorMatcher = {
         "GREEN SKY",
         "GREENSKY LLC"
       ],
-      rule: "GreenSky (home improvement financing) is not accepted by Consumer Shield."
+      rule: "GreenSky (home improvement financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "LIGHTSTREAM_HOME",
@@ -354,7 +354,7 @@ export const creditorMatcher = {
         "LIGHTSTREAM HOME IMPROVEMENT",
         "TRUIST LIGHTSTREAM HOME"
       ],
-      rule: "LightStream home improvement loans are not accepted by Consumer Shield — secured / home improvement."
+      rule: "LightStream home improvement loans are not accepted by Keystone Consumer Services — secured / home improvement."
     },
 
     // ── Vehicle / Auto-secured ────────────────────────────
@@ -363,7 +363,7 @@ export const creditorMatcher = {
       aliases: [
         "YENDO"
       ],
-      rule: "Yendo (vehicle-equity credit card) is not accepted by Consumer Shield — secured to vehicle title."
+      rule: "Yendo (vehicle-equity credit card) is not accepted by Keystone Consumer Services — secured to vehicle title."
     },
     {
       key: "TOLEDO_FINANCE",
@@ -371,7 +371,7 @@ export const creditorMatcher = {
         "TOLEDO FINANCE",
         "TOLEDO FINANCIAL"
       ],
-      rule: "Toledo Finance (auto / subprime) is not accepted by Consumer Shield."
+      rule: "Toledo Finance (auto / subprime) is not accepted by Keystone Consumer Services."
     },
 
     // ── Rent-to-Own / POS Lease ───────────────────────────
@@ -383,7 +383,7 @@ export const creditorMatcher = {
         "RENTACENTER",
         "RAC"
       ],
-      rule: "Rent-A-Center (rent-to-own) is not accepted by Consumer Shield — not traditional unsecured debt."
+      rule: "Rent-A-Center (rent-to-own) is not accepted by Keystone Consumer Services — not traditional unsecured debt."
     },
     {
       key: "ACCEPTANCE_NOW",
@@ -392,7 +392,7 @@ export const creditorMatcher = {
         "ACCEPTANCENOW",
         "ACCEPTANCE NOW LEASING"
       ],
-      rule: "Acceptance Now (rent-to-own) is not accepted by Consumer Shield."
+      rule: "Acceptance Now (rent-to-own) is not accepted by Keystone Consumer Services."
     },
     {
       key: "ACIMA",
@@ -402,7 +402,7 @@ export const creditorMatcher = {
         "ACIMA DIGITAL",
         "ACIMA LEASING"
       ],
-      rule: "Acima (lease-to-own / POS financing) is not accepted by Consumer Shield."
+      rule: "Acima (lease-to-own / POS financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "KOALAFI",
@@ -410,7 +410,7 @@ export const creditorMatcher = {
         "KOALAFI",
         "WEST CREEK FINANCIAL KOALAFI"
       ],
-      rule: "Koalafi (lease-to-own / POS financing) is not accepted by Consumer Shield."
+      rule: "Koalafi (lease-to-own / POS financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "FARMERS_FURNITURE",
@@ -419,7 +419,7 @@ export const creditorMatcher = {
         "FRMRS FURN",
         "FARMERS HOME FURNITURE"
       ],
-      rule: "Farmers Furniture (rent-to-own) is not accepted by Consumer Shield."
+      rule: "Farmers Furniture (rent-to-own) is not accepted by Keystone Consumer Services."
     },
 
     // ── Retail Furniture / Installment ────────────────────
@@ -433,7 +433,7 @@ export const creditorMatcher = {
         "BOB FINANCE",
         "BOB S DISCOUNT"
       ],
-      rule: "Bob's Discount Furniture (retail installment) is not accepted by Consumer Shield."
+      rule: "Bob's Discount Furniture (retail installment) is not accepted by Keystone Consumer Services."
     },
     {
       key: "NEBRASKA_FURNITURE",
@@ -442,7 +442,7 @@ export const creditorMatcher = {
         "NEBRASKA FURNITURE MART",
         "NFM"
       ],
-      rule: "Nebraska Furniture Mart (retail installment) is not accepted by Consumer Shield."
+      rule: "Nebraska Furniture Mart (retail installment) is not accepted by Keystone Consumer Services."
     },
 
     // ── Tool / Equipment Financing (Secured) ─────────────
@@ -455,7 +455,7 @@ export const creditorMatcher = {
         "SNAP ON FINANCIAL",
         "SNAP ON TOOLS CREDIT"
       ],
-      rule: "Snap-On Credit (tool dealer / secured financing) is not accepted by Consumer Shield."
+      rule: "Snap-On Credit (tool dealer / secured financing) is not accepted by Keystone Consumer Services."
     },
     {
       key: "WEST_CREEK_FINANCIAL",
@@ -464,7 +464,7 @@ export const creditorMatcher = {
         "WEST CREEK FINANCE",
         "WESTCREEK FINANCIAL"
       ],
-      rule: "West Creek Financial (subprime secured consumer financing) is not accepted by Consumer Shield."
+      rule: "West Creek Financial (subprime secured consumer financing) is not accepted by Keystone Consumer Services."
     },
 
     // ── Named Credit Unions ───────────────────────────────
@@ -477,7 +477,7 @@ export const creditorMatcher = {
         "SECU",
         "NC STATE EMPLOYEES CREDIT UNION"
       ],
-      rule: "State Employees Credit Union — all state variants are not accepted by Consumer Shield."
+      rule: "State Employees Credit Union — all state variants are not accepted by Keystone Consumer Services."
     },
     {
       key: "EMPOWER_FCU",
@@ -485,7 +485,7 @@ export const creditorMatcher = {
         "EMPOWER FCU",
         "EMPOWER FEDERAL CREDIT UNION"
       ],
-      rule: "Empower FCU is not accepted by Consumer Shield."
+      rule: "Empower FCU is not accepted by Keystone Consumer Services."
     },
     {
       key: "ESL_CREDIT_UNION",
@@ -494,7 +494,7 @@ export const creditorMatcher = {
         "ESL FCU",
         "ESL FEDERAL CREDIT UNION"
       ],
-      rule: "ESL Credit Union is not accepted by Consumer Shield."
+      rule: "ESL Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "REDSTONE_CU",
@@ -502,7 +502,7 @@ export const creditorMatcher = {
         "REDSTONE CREDIT UNION",
         "REDSTONE FEDERAL CREDIT UNION"
       ],
-      rule: "Redstone Credit Union is not accepted by Consumer Shield."
+      rule: "Redstone Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "FORTERA_CU",
@@ -510,7 +510,7 @@ export const creditorMatcher = {
         "FORTERA CREDIT UNION",
         "FORTERA FCU"
       ],
-      rule: "Fortera Credit Union is not accepted by Consumer Shield."
+      rule: "Fortera Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "LOCAL_GOVT_FCU",
@@ -519,7 +519,7 @@ export const creditorMatcher = {
         "LOCAL GOVERNMENT FCU",
         "LGFCU"
       ],
-      rule: "Local Government Federal Credit Union is not accepted by Consumer Shield."
+      rule: "Local Government Federal Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "GARDEN_FCU",
@@ -527,7 +527,7 @@ export const creditorMatcher = {
         "GARDEN FEDERAL CREDIT UNION",
         "GARDEN FCU"
       ],
-      rule: "Garden Federal Credit Union is not accepted by Consumer Shield."
+      rule: "Garden Federal Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "GOLDEN_ONE_CU",
@@ -536,7 +536,7 @@ export const creditorMatcher = {
         "GOLDEN 1 CREDIT UNION",
         "GOLDEN1"
       ],
-      rule: "Golden One Credit Union is not accepted by Consumer Shield."
+      rule: "Golden One Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "HAWAII_CU",
@@ -545,7 +545,7 @@ export const creditorMatcher = {
         "HAWAII CU",
         "HCU"
       ],
-      rule: "Hawaii Credit Union is not accepted by Consumer Shield."
+      rule: "Hawaii Credit Union is not accepted by Keystone Consumer Services."
     },
     {
       key: "WSECU",
@@ -553,7 +553,7 @@ export const creditorMatcher = {
         "WSECU",
         "WASHINGTON STATE EMPLOYEES CREDIT UNION"
       ],
-      rule: "WSECU (Washington State Employees CU) is not accepted by Consumer Shield."
+      rule: "WSECU (Washington State Employees CU) is not accepted by Keystone Consumer Services."
     },
 
     // ── Credit Builder (not enrollable debt) ─────────────
@@ -563,7 +563,7 @@ export const creditorMatcher = {
         "KIKOFF",
         "KIKOFF INC"
       ],
-      rule: "KIKOFF (credit builder) is not accepted by Consumer Shield — not traditional debt."
+      rule: "KIKOFF (credit builder) is not accepted by Keystone Consumer Services — not traditional debt."
     },
     {
       key: "OPENSKY",
@@ -572,7 +572,7 @@ export const creditorMatcher = {
         "OPEN SKY",
         "OPENSKY SECURED VISA"
       ],
-      rule: "OpenSky (secured credit card) is not accepted by Consumer Shield."
+      rule: "OpenSky (secured credit card) is not accepted by Keystone Consumer Services."
     },
 
     // ── MLM / Direct Sales ────────────────────────────────
@@ -585,7 +585,7 @@ export const creditorMatcher = {
         "ROYAL PRESTIGE",
         "REGAL WARE"
       ],
-      rule: "HC Roya / HyCite / Royal Prestige (MLM cookware direct sales) is not accepted by Consumer Shield."
+      rule: "HC Roya / HyCite / Royal Prestige (MLM cookware direct sales) is not accepted by Keystone Consumer Services."
     },
 
     // ── Regional / PR Specific ────────────────────────────
@@ -596,7 +596,7 @@ export const creditorMatcher = {
         "ISLAND FINANCE PR",
         "RELIABLE FINANCIAL SERVICES PR"
       ],
-      rule: "Island Finance (Puerto Rico) is not accepted by Consumer Shield."
+      rule: "Island Finance (Puerto Rico) is not accepted by Keystone Consumer Services."
     },
     {
       key: "POPULAR_BANK",
@@ -605,7 +605,7 @@ export const creditorMatcher = {
         "BANCO POPULAR",
         "POPULAR INC"
       ],
-      rule: "Popular Bank / Banco Popular (Puerto Rico commercial bank) is not accepted by Consumer Shield."
+      rule: "Popular Bank / Banco Popular (Puerto Rico commercial bank) is not accepted by Keystone Consumer Services."
     },
 
     // ── Goldman Sachs Credit Card ─────────────────────────
@@ -617,7 +617,7 @@ export const creditorMatcher = {
         "MARCUS BY GOLDMAN SACHS CREDIT CARD",
         "GS CREDIT CARD"
       ],
-      rule: "Goldman Sachs credit cards (Marcus Card) are not accepted by Consumer Shield. Apple Card and GS personal loans ARE accepted."
+      rule: "Goldman Sachs credit cards (Marcus Card) are not accepted by Keystone Consumer Services. Apple Card and GS personal loans ARE accepted."
     },
 
     // ── Tax Relief Firms (not creditors) ─────────────────
@@ -641,7 +641,7 @@ export const creditorMatcher = {
         "BANKERS HEALTHCARE GROUP",
         "BHG LOAN"
       ],
-      rule: "All BHG / Bankers Healthcare Group entities are not accepted by Consumer Shield."
+      rule: "All BHG / Bankers Healthcare Group entities are not accepted by Keystone Consumer Services."
     },
 
     // ── Specific Consumer Installment Lenders ─────────────
@@ -652,7 +652,7 @@ export const creditorMatcher = {
         "PINNACLE FINANCIAL",
         "PINNACLE GROUP"
       ],
-      rule: "Pinnacle Financial Group is not accepted by Consumer Shield."
+      rule: "Pinnacle Financial Group is not accepted by Keystone Consumer Services."
     },
     {
       key: "CONCORD_SERVICING",
@@ -660,7 +660,7 @@ export const creditorMatcher = {
         "CONCORD SERVICING",
         "CONCORD SERVICING CORP"
       ],
-      rule: "Concord Servicing is not accepted by Consumer Shield."
+      rule: "Concord Servicing is not accepted by Keystone Consumer Services."
     },
     {
       key: "CREDOLOGI",
@@ -668,7 +668,7 @@ export const creditorMatcher = {
         "CREDOLOGI",
         "CREDOLOGI LLC"
       ],
-      rule: "Credologi (debt relief / personal lender) is not accepted by Consumer Shield."
+      rule: "Credologi (debt relief / personal lender) is not accepted by Keystone Consumer Services."
     },
     {
       key: "KABBAGE",
@@ -678,7 +678,7 @@ export const creditorMatcher = {
         "KABBAGE INC",
         "AMERICAN EXPRESS BUSINESS BLUEPRINT"
       ],
-      rule: "Kabbage (small business lending) is not accepted by Consumer Shield."
+      rule: "Kabbage (small business lending) is not accepted by Keystone Consumer Services."
     },
     {
       key: "ROBINHOOD",
@@ -687,7 +687,7 @@ export const creditorMatcher = {
         "ROBINHOOD FINANCIAL",
         "ROBINHOOD MARKETS"
       ],
-      rule: "Robinhood (investment / brokerage) is not accepted by Consumer Shield."
+      rule: "Robinhood (investment / brokerage) is not accepted by Keystone Consumer Services."
     }
   ],
 
@@ -705,7 +705,7 @@ export const creditorMatcher = {
         "USAA CREDIT CARD",
         "USAA BANK"
       ],
-      rule: "USAA is conditional for Consumer Shield — documentation required."
+      rule: "USAA is conditional for Keystone Consumer Services — documentation required."
     },
     {
       key: "LENDMARK",

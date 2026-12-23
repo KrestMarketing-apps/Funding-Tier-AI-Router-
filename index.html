@@ -643,12 +643,12 @@ body{top:0!important;}
     </div>
   </div>
 
-  <!-- FULL WIDTH: Shield Services Programs - collapsible accordion -->
+  <!-- FULL WIDTH: Keystone Consumer Services Programs - collapsible accordion -->
   <div class="card workspace-full" id="csProgramCard" style="display:none;padding:0;overflow:hidden;">
     <button class="acc-btn" id="csBtn" onclick="toggleAcc('csBody','csBtn')" style="padding:18px 20px;font-size:15px;font-weight:900;border-radius:16px;background:#fff;">
       <span style="display:flex;align-items:center;gap:10px;">
-        <div class="logo-sm" style="width:50px;height:26px;"><img src="https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69c35b2c25c6995d2d2d21fa.png" alt="CS"/></div>
-        <span>Shield Services Programs</span>
+        <div class="logo-sm" style="width:50px;height:26px;"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%2060%27%3E%3Crect%20width%3D%27120%27%20height%3D%2760%27%20rx%3D%2710%27%20fill%3D%27%231a3a8f%27%2F%3E%3Ctext%20x%3D%2760%27%20y%3D%2737%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2719%27%20fill%3D%27%23fff%27%3EKEYSTONE%3C%2Ftext%3E%3C%2Fsvg%3E" alt="CS"/></div>
+        <span>Keystone Consumer Services Programs</span>
       </span>
       <span class="acc-chevron">&#8964;</span>
     </button>
@@ -1343,7 +1343,7 @@ body{top:0!important;}
 
 
 const LD_LOGO='https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69c35b2cab2203b0fc83186d.webp';
-const CS_LOGO='https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69c35b2c25c6995d2d2d21fa.png';
+const CS_LOGO='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20120%2060%27%3E%3Crect%20width%3D%27120%27%20height%3D%2760%27%20rx%3D%2710%27%20fill%3D%27%231a3a8f%27%2F%3E%3Ctext%20x%3D%2760%27%20y%3D%2737%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2719%27%20fill%3D%27%23fff%27%3EKEYSTONE%3C%2Ftext%3E%3C%2Fsvg%3E';
 const LEGACY_LOGO='https://assets.cdn.filesafe.space/S4ztIlDxBovAboldwbOR/media/69e1c95dc56ad279084b3141.png';
 
 // ================================
@@ -1611,7 +1611,7 @@ function tzLabel(){
 // Open / Closed pill) and a list of lines: who to call, when, and whether a person
 // or an AI answers. who: 'person' | 'ai' | 'tbd' (not confirmed yet) | undefined (chat).
 // Sources: ELP Welcome Call Script 11.23.26 and ELP SOP (transfer line, Client Care,
-// Affiliate Support); Level Debt Forth SOP (AI-QC lines); Consumer Shield SOP (Genie).
+// Affiliate Support); Level Debt Forth SOP (AI-QC lines); Keystone Consumer Services SOP (Genie).
 const SUPP_HOURS=[
   {
     key:'LEVEL',label:'Level Debt',logo:LD_LOGO,color:'var(--g)',
@@ -1629,16 +1629,16 @@ const SUPP_HOURS=[
     ]
   },
   {
-    key:'CS',label:'Shield Services',logo:CS_LOGO,color:'var(--bl)',
+    key:'CS',label:'Keystone Consumer Services',logo:CS_LOGO,color:'var(--bl)',
     tz:'America/New_York',winLabel:'Transfer window',
     sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:19,cm:0}],
     lines:[
       {group:'affiliate',label:'Teams Support',url:'https://teams.live.com/l/invite/FBA2mu0C9EQERh1bQ8',type:'teams'},
       {group:'transfer',label:'Welcome Call: Genie (AI Enrollment QC Call)',tel:'434-337-4190',who:'ai',hoursText:'Not stated',
         note:'Transfer contact saved in our call system. A bot, not a person.'},
-      {group:'customer',label:'Customer Service (Clients)',who:'tbd',
-        sched:[{days:[1,2,3,4,5],oh:9,om:0,ch:17,cm:0}],
-        note:'Hours confirmed by Dec 17, 2026: Mon\u2013Fri 9:00 AM \u2013 5:00 PM Eastern. Phone number still needed.'}
+      {group:'customer',label:'Customer Service (Clients)',tel:'866-488-0132',who:'person',
+        hoursText:'Hours not confirmed for this line',
+        note:'support@keystoneconsumer.com. Answered as Keystone. No Keystone website yet: clients can look up National Litigation Law Group (NLLG) and use the BBB link in its footer (that rating is NLLG\u2019s, the law firm).'}
     ]
   },
   {
@@ -1980,70 +1980,70 @@ const LEGACY_ACCEPT_RULES=[
   {n:["Utility Bills"],s:"ok",r:"Elite Legal Practice (ELP) accepted list: Items such as power, internet, electric, cellular, and cable require a NOTE confirming the client is aware service will be shut off.."},
   {n:["Velocity"],s:"ok",r:"Elite Legal Practice (ELP) accepted list: Acceptable 3rd party."}
 ];
-// ─── Shield Services: Explicit Accepted Named Creditor Rules ───
+// ─── Keystone Consumer Services: Explicit Accepted Named Creditor Rules ───
 // These prevent broad reject aliases from accidentally blocking normal accepted cards.
 const CS_NAMED_ACCEPT_RULES = [
-  {n:["American Express","AMEX","Amex","American Express Card","American Express Credit Card"], s:"ok", r:"American Express / Amex credit cards are accepted by Shield Services unless the specific product is a business loan or otherwise excluded."},
+  {n:["American Express","AMEX","Amex","American Express Card","American Express Credit Card"], s:"ok", r:"American Express / Amex credit cards are accepted by Keystone Consumer Services unless the specific product is a business loan or otherwise excluded."},
 ];
 
-// ─── Shield Services: Named Creditor Reject / Conditional Rules ───
+// ─── Keystone Consumer Services: Named Creditor Reject / Conditional Rules ───
 const CS_NAMED_REJECT_RULES = [
   // Military / Government
-  {n:["Military Star","Exchange Credit Program","AFES","AAFES"],                        s:"rej", r:"Military Star / AFES accounts are not accepted by Shield Services."},
-  {n:["VA Loan","VA Loans","Veterans Affairs Loan","Veterans Administration"],           s:"rej", r:"VA loans are not accepted by Shield Services."},
-  {n:["SBA Loan","SBA Loans","Small Business Administration"],                           s:"rej", r:"SBA loans are not accepted by Shield Services."},
+  {n:["Military Star","Exchange Credit Program","AFES","AAFES"],                        s:"rej", r:"Military Star / AFES accounts are not accepted by Keystone Consumer Services."},
+  {n:["VA Loan","VA Loans","Veterans Affairs Loan","Veterans Administration"],           s:"rej", r:"VA loans are not accepted by Keystone Consumer Services."},
+  {n:["SBA Loan","SBA Loans","Small Business Administration"],                           s:"rej", r:"SBA loans are not accepted by Keystone Consumer Services."},
   // Solar / Home Improvement
-  {n:["GoodLeap","Good Leap","GoodLeap LLC","GoodLeap Solar","LoanPal","Loan Pal"],      s:"rej", r:"GoodLeap / LoanPal (solar / home improvement) is not accepted by Shield Services."},
-  {n:["Solar Mosaic","Mosaic Solar","Mosaic"],                                            s:"rej", r:"Solar Mosaic is not accepted by Shield Services."},
-  {n:["Aqua Finance","AquaFinance"],                                                      s:"rej", r:"Aqua Finance (HVAC / home improvement) is not accepted by Shield Services."},
-  {n:["EnerBank","EnerBank USA"],                                                         s:"rej", r:"EnerBank (home improvement) is not accepted by Shield Services."},
-  {n:["Service Finance Company","Service Finance","SVCFIN","SRVFINCO"],                   s:"rej", r:"Service Finance Company is not accepted by Shield Services."},
-  {n:["PowerPay","Power Pay"],                                                            s:"rej", r:"PowerPay is not accepted by Shield Services."},
-  {n:["GreenSky","Green Sky"],                                                            s:"rej", r:"GreenSky is not accepted by Shield Services."},
+  {n:["GoodLeap","Good Leap","GoodLeap LLC","GoodLeap Solar","LoanPal","Loan Pal"],      s:"rej", r:"GoodLeap / LoanPal (solar / home improvement) is not accepted by Keystone Consumer Services."},
+  {n:["Solar Mosaic","Mosaic Solar","Mosaic"],                                            s:"rej", r:"Solar Mosaic is not accepted by Keystone Consumer Services."},
+  {n:["Aqua Finance","AquaFinance"],                                                      s:"rej", r:"Aqua Finance (HVAC / home improvement) is not accepted by Keystone Consumer Services."},
+  {n:["EnerBank","EnerBank USA"],                                                         s:"rej", r:"EnerBank (home improvement) is not accepted by Keystone Consumer Services."},
+  {n:["Service Finance Company","Service Finance","SVCFIN","SRVFINCO"],                   s:"rej", r:"Service Finance Company is not accepted by Keystone Consumer Services."},
+  {n:["PowerPay","Power Pay"],                                                            s:"rej", r:"PowerPay is not accepted by Keystone Consumer Services."},
+  {n:["GreenSky","Green Sky"],                                                            s:"rej", r:"GreenSky is not accepted by Keystone Consumer Services."},
   // Auto / Vehicle-secured
-  {n:["Yendo"],                                                                            s:"rej", r:"Yendo (vehicle-equity card) is not accepted by Shield Services — secured to vehicle title."},
-  {n:["Toledo Finance","Toledo Financial"],                                               s:"rej", r:"Toledo Finance is not accepted by Shield Services."},
+  {n:["Yendo"],                                                                            s:"rej", r:"Yendo (vehicle-equity card) is not accepted by Keystone Consumer Services — secured to vehicle title."},
+  {n:["Toledo Finance","Toledo Financial"],                                               s:"rej", r:"Toledo Finance is not accepted by Keystone Consumer Services."},
   // Rent-to-Own / POS
-  {n:["Rent-A-Center","Rent A Center","RentACenter","RAC"],                              s:"rej", r:"Rent-A-Center is not accepted by Shield Services."},
-  {n:["Acceptance Now","AcceptanceNow"],                                                  s:"rej", r:"Acceptance Now is not accepted by Shield Services."},
-  {n:["Acima","Acima Credit","Acima Digital"],                                           s:"rej", r:"Acima is not accepted by Shield Services."},
-  {n:["Koalafi"],                                                                          s:"rej", r:"Koalafi is not accepted by Shield Services."},
-  {n:["Farmers Furniture","FRMRS FURN","Farmers Home Furniture"],                        s:"rej", r:"Farmers Furniture is not accepted by Shield Services."},
+  {n:["Rent-A-Center","Rent A Center","RentACenter","RAC"],                              s:"rej", r:"Rent-A-Center is not accepted by Keystone Consumer Services."},
+  {n:["Acceptance Now","AcceptanceNow"],                                                  s:"rej", r:"Acceptance Now is not accepted by Keystone Consumer Services."},
+  {n:["Acima","Acima Credit","Acima Digital"],                                           s:"rej", r:"Acima is not accepted by Keystone Consumer Services."},
+  {n:["Koalafi"],                                                                          s:"rej", r:"Koalafi is not accepted by Keystone Consumer Services."},
+  {n:["Farmers Furniture","FRMRS FURN","Farmers Home Furniture"],                        s:"rej", r:"Farmers Furniture is not accepted by Keystone Consumer Services."},
   // Retail Furniture
-  {n:["Bobs Discount Furniture","Bob Discount Furniture","Bobs Furniture","Bobs Finance","Bob Finance","Bob S Discount"], s:"rej", r:"Bob's Discount Furniture is not accepted by Shield Services."},
-  {n:["Nebraska Furniture","Nebraska Furniture Mart","NFM"],                             s:"rej", r:"Nebraska Furniture Mart is not accepted by Shield Services."},
+  {n:["Bobs Discount Furniture","Bob Discount Furniture","Bobs Furniture","Bobs Finance","Bob Finance","Bob S Discount"], s:"rej", r:"Bob's Discount Furniture is not accepted by Keystone Consumer Services."},
+  {n:["Nebraska Furniture","Nebraska Furniture Mart","NFM"],                             s:"rej", r:"Nebraska Furniture Mart is not accepted by Keystone Consumer Services."},
   // Tool / Equipment
-  {n:["Snap On Credit","Snap-On Credit","Snapon Credit","Snap On Financial"],             s:"rej", r:"Snap-On Credit is not accepted by Shield Services."},
-  {n:["West Creek Financial","WestCreek Financial","West Creek Finance"],                 s:"rej", r:"West Creek Financial is not accepted by Shield Services."},
+  {n:["Snap On Credit","Snap-On Credit","Snapon Credit","Snap On Financial"],             s:"rej", r:"Snap-On Credit is not accepted by Keystone Consumer Services."},
+  {n:["West Creek Financial","WestCreek Financial","West Creek Finance"],                 s:"rej", r:"West Creek Financial is not accepted by Keystone Consumer Services."},
   // Named Credit Unions
-  {n:["State Employees Credit Union","State Employees C U","STATEEMP","SECU"],           s:"rej", r:"State Employees Credit Union (all state variants) is not accepted by Shield Services."},
-  {n:["Empower FCU","Empower Federal Credit Union"],                                      s:"rej", r:"Empower FCU is not accepted by Shield Services."},
-  {n:["ESL Credit Union","ESL FCU","ESL Federal Credit Union"],                          s:"rej", r:"ESL Credit Union is not accepted by Shield Services."},
-  {n:["Redstone Credit Union","Redstone Federal Credit Union"],                           s:"rej", r:"Redstone Credit Union is not accepted by Shield Services."},
-  {n:["Fortera Credit Union","Fortera FCU"],                                              s:"rej", r:"Fortera Credit Union is not accepted by Shield Services."},
-  {n:["Local Government Federal Credit Union","Local Government FCU","LGFCU"],           s:"rej", r:"Local Government FCU is not accepted by Shield Services."},
-  {n:["Garden Federal Credit Union","Garden FCU"],                                       s:"rej", r:"Garden FCU is not accepted by Shield Services."},
-  {n:["Golden One Credit Union","Golden 1 Credit Union","Golden1"],                      s:"rej", r:"Golden One Credit Union is not accepted by Shield Services."},
-  {n:["Hawaii Credit Union","Hawaii CU","HCU"],                                          s:"rej", r:"Hawaii Credit Union is not accepted by Shield Services."},
-  {n:["WSECU","Washington State Employees Credit Union"],                                s:"rej", r:"WSECU is not accepted by Shield Services."},
+  {n:["State Employees Credit Union","State Employees C U","STATEEMP","SECU"],           s:"rej", r:"State Employees Credit Union (all state variants) is not accepted by Keystone Consumer Services."},
+  {n:["Empower FCU","Empower Federal Credit Union"],                                      s:"rej", r:"Empower FCU is not accepted by Keystone Consumer Services."},
+  {n:["ESL Credit Union","ESL FCU","ESL Federal Credit Union"],                          s:"rej", r:"ESL Credit Union is not accepted by Keystone Consumer Services."},
+  {n:["Redstone Credit Union","Redstone Federal Credit Union"],                           s:"rej", r:"Redstone Credit Union is not accepted by Keystone Consumer Services."},
+  {n:["Fortera Credit Union","Fortera FCU"],                                              s:"rej", r:"Fortera Credit Union is not accepted by Keystone Consumer Services."},
+  {n:["Local Government Federal Credit Union","Local Government FCU","LGFCU"],           s:"rej", r:"Local Government FCU is not accepted by Keystone Consumer Services."},
+  {n:["Garden Federal Credit Union","Garden FCU"],                                       s:"rej", r:"Garden FCU is not accepted by Keystone Consumer Services."},
+  {n:["Golden One Credit Union","Golden 1 Credit Union","Golden1"],                      s:"rej", r:"Golden One Credit Union is not accepted by Keystone Consumer Services."},
+  {n:["Hawaii Credit Union","Hawaii CU","HCU"],                                          s:"rej", r:"Hawaii Credit Union is not accepted by Keystone Consumer Services."},
+  {n:["WSECU","Washington State Employees Credit Union"],                                s:"rej", r:"WSECU is not accepted by Keystone Consumer Services."},
   // Credit Builder
-  {n:["KIKOFF","Kikoff"],                                                                 s:"rej", r:"KIKOFF (credit builder) is not accepted by Shield Services."},
-  {n:["OpenSky","Open Sky","OpenSky Secured Visa"],                                      s:"rej", r:"OpenSky (secured card) is not accepted by Shield Services."},
+  {n:["KIKOFF","Kikoff"],                                                                 s:"rej", r:"KIKOFF (credit builder) is not accepted by Keystone Consumer Services."},
+  {n:["OpenSky","Open Sky","OpenSky Secured Visa"],                                      s:"rej", r:"OpenSky (secured card) is not accepted by Keystone Consumer Services."},
   // MLM / Direct Sales
-  {n:["HC ROYA","HYCITE","Royal Prestige","HC Royal"],                                  s:"rej", r:"HC Roya / Royal Prestige is not accepted by Shield Services."},
+  {n:["HC ROYA","HYCITE","Royal Prestige","HC Royal"],                                  s:"rej", r:"HC Roya / Royal Prestige is not accepted by Keystone Consumer Services."},
   // Regional / PR
-  {n:["Island Finance","Island Finance PR"],                                             s:"rej", r:"Island Finance (PR) is not accepted by Shield Services."},
-  {n:["Popular Bank","Banco Popular"],                                                    s:"rej", r:"Popular Bank / Banco Popular is not accepted by Shield Services."},
+  {n:["Island Finance","Island Finance PR"],                                             s:"rej", r:"Island Finance (PR) is not accepted by Keystone Consumer Services."},
+  {n:["Popular Bank","Banco Popular"],                                                    s:"rej", r:"Popular Bank / Banco Popular is not accepted by Keystone Consumer Services."},
   // Goldman Sachs CC only
-  {n:["Goldman Sachs Credit Card","Marcus Credit Card","Marcus by Goldman Sachs"],       s:"rej", r:"Goldman Sachs credit cards are not accepted by Shield Services. Apple Card and GS personal loans ARE accepted."},
+  {n:["Goldman Sachs Credit Card","Marcus Credit Card","Marcus by Goldman Sachs"],       s:"rej", r:"Goldman Sachs credit cards are not accepted by Keystone Consumer Services. Apple Card and GS personal loans ARE accepted."},
   // BHG
-  {n:["BHG Financial","BHG Money","Bankers Healthcare Group","BHG"],                     s:"rej", r:"All BHG entities are not accepted by Shield Services."},
+  {n:["BHG Financial","BHG Money","Bankers Healthcare Group","BHG"],                     s:"rej", r:"All BHG entities are not accepted by Keystone Consumer Services."},
   // Other
-  {n:["Pinnacle Financial Group","Pinnacle Financial"],                                  s:"rej", r:"Pinnacle Financial Group is not accepted by Shield Services."},
-  {n:["Concord Servicing","Concord Servicing Corp"],                                     s:"rej", r:"Concord Servicing is not accepted by Shield Services."},
-  {n:["Credologi","Credologi LLC"],                                                       s:"rej", r:"Credologi is not accepted by Shield Services."},
-  {n:["Kabbage","Kabbage Loans","AmEx Business Blueprint"],                              s:"rej", r:"Kabbage (small business lending) is not accepted by Shield Services."},
-  {n:["Robinhood","Robinhood Financial"],                                                s:"rej", r:"Robinhood (investment / brokerage) is not accepted by Shield Services."},
+  {n:["Pinnacle Financial Group","Pinnacle Financial"],                                  s:"rej", r:"Pinnacle Financial Group is not accepted by Keystone Consumer Services."},
+  {n:["Concord Servicing","Concord Servicing Corp"],                                     s:"rej", r:"Concord Servicing is not accepted by Keystone Consumer Services."},
+  {n:["Credologi","Credologi LLC"],                                                       s:"rej", r:"Credologi is not accepted by Keystone Consumer Services."},
+  {n:["Kabbage","Kabbage Loans","AmEx Business Blueprint"],                              s:"rej", r:"Kabbage (small business lending) is not accepted by Keystone Consumer Services."},
+  {n:["Robinhood","Robinhood Financial"],                                                s:"rej", r:"Robinhood (investment / brokerage) is not accepted by Keystone Consumer Services."},
   {n:["Alleviate Tax","Alleviate Tax LLC","Alleviate Financial"],                        s:"rej", r:"Alleviate Tax is a tax relief firm — not an enrollable creditor."},
 ];
 
@@ -2053,7 +2053,7 @@ const CS_NAMED_COND_RULES = [
   {n:["OneMain","OneMain Financial","One Main Financial","One Main"],    s:"cond", r:"OneMain — unsecured accounts only. Secured NOT accepted. Verify before enrolling."},
   {n:["Regional Finance","Regional Finance Corp","Regional Management"], s:"cond", r:"Regional Finance — unsecured accounts only. Secured NOT accepted. Verify before enrolling."},
   {n:["Republic Finance","Republic Finance LLC"],                        s:"cond", r:"Republic Finance — unsecured accounts only. Secured NOT accepted. Verify before enrolling."},
-  {n:["USAA","USAA Federal Savings Bank","USAA Bank"],                   s:"cond", r:"USAA is conditional for Shield Services — documentation required."},
+  {n:["USAA","USAA Federal Savings Bank","USAA Bank"],                   s:"cond", r:"USAA is conditional for Keystone Consumer Services — documentation required."},
 ];
 
 const ALL_CRED_RULES=[...CRED_RULES,...LEGACY_REJECT_RULES,...LEGACY_ACCEPT_RULES];
@@ -2159,7 +2159,7 @@ function getLevelCredRule(name) {
   return _ruleSearch(name, [...CRED_RULES, ...LEVEL_DEBT_UNACCEPTED_RULES]);
 }
 
-// Shield Services only — explicit accepts override reject/conditional aliases
+// Keystone Consumer Services only — explicit accepts override reject/conditional aliases
 function getCSNamedRule(name) {
   const accepted = _ruleSearch(name, CS_NAMED_ACCEPT_RULES || []);
   if(accepted) return accepted;
@@ -2190,9 +2190,9 @@ function getCreditorProgramStatus(credName, debtType) {
 
   let csStatus;
   if(CS_REJ.has(dt)) {
-    csStatus = { status: 'rej', rule: `${dt} not accepted by Shield Services.` };
+    csStatus = { status: 'rej', rule: `${dt} not accepted by Keystone Consumer Services.` };
   } else if(CS_COND.has(dt)) {
-    csStatus = { status: 'cond', rule: `${dt} is conditional for Shield Services.` };
+    csStatus = { status: 'cond', rule: `${dt} is conditional for Keystone Consumer Services.` };
   } else {
     const csRule = getCSNamedRule(credName);
     csStatus = csRule ? { status: csRule.s, rule: csRule.r } : { status: 'ok', rule: null };
@@ -2464,8 +2464,8 @@ function collectFlags(rows, total, sc) {
   const csF = [], ldF = [], legacyF = [];
 
   // ── State-level checks ──────────────────────────────────
-  if(total > 0 && total < 4000)  csF.push('Shield Services requires at least $4,000 total enrolled debt.');
-  if(sc && getCSState(sc).status === 'BLACKOUT') csF.push('Shield Services does not service this state.');
+  if(total > 0 && total < 4000)  csF.push('Keystone Consumer Services requires at least $4,000 total enrolled debt.');
+  if(sc && getCSState(sc).status === 'BLACKOUT') csF.push('Keystone Consumer Services does not service this state.');
   if(total > 0 && total < 7000)  ldF.push('Level Debt requires at least $7,000 total enrolled debt.');
   if(sc && getLDState(sc).status === 'BLACKOUT') ldF.push('Level Debt does not service this state.');
   if(total > 0 && total < 6000)  legacyF.push('ELP requires at least $6,000 total enrolled debt.');
@@ -2488,8 +2488,8 @@ function collectFlags(rows, total, sc) {
     const ps = getCreditorProgramStatus(r.cred, r.dt);
     const label = r.cred || r.dt;
 
-    // Shield Services
-    if(a < 100) csF.push(`${label}: below Shield Services $100 minimum.`);
+    // Keystone Consumer Services
+    if(a < 100) csF.push(`${label}: below Keystone Consumer Services $100 minimum.`);
     if(ps.cs.status === 'rej') csF.push(`${label}: ${ps.cs.rule}`);
 
     // Level Debt
@@ -2540,36 +2540,36 @@ function chooseRoute(total, sc, flags) {
 
   // ── $4,000–$5,999 band: CS primary ─────────────────────
   if(total >= 4000 && total <= 5999) {
-    if(csOK) return { route:'CONSUMER SHIELD', reason:'Debt between $4,000 and $5,999 routes to Shield Services.' };
-    return { route:'NO OPTION', reason:'Debt is in the Shield Services band but CS is unavailable for this state or creditor mix.' };
+    if(csOK) return { route:'CONSUMER SHIELD', reason:'Debt between $4,000 and $5,999 routes to Keystone Consumer Services.' };
+    return { route:'NO OPTION', reason:'Debt is in the Keystone Consumer Services band but CS is unavailable for this state or creditor mix.' };
   }
 
   // ── $6,000–$6,999 band: Legacy primary, CS fallback ────
   if(total >= 6000 && total <= 6999) {
     if(legacyOK) return { route:'LEGACY', reason:'Debt between $6,000 and $6,999 routes to ELP when state and creditor rules allow.' };
-    if(csOK) return { route:'CONSUMER SHIELD', reason:'Debt is in Legacy\'s preferred band but ELP is unavailable — falling back to Shield Services.' };
+    if(csOK) return { route:'CONSUMER SHIELD', reason:'Debt is in Legacy\'s preferred band but ELP is unavailable — falling back to Keystone Consumer Services.' };
     return { route:'NO OPTION', reason:'No backend available for this debt amount and state combination.' };
   }
 
   // ── Priority: Debt Validation preference ────────────────
   if(total > 6000 && pref === 'debt_validation') {
     if(legacyOK) return { route:'LEGACY', reason:'Prospect prefers debt validation — ELP is available in this state.' };
-    if(csOK)     return { route:'CONSUMER SHIELD', reason:'Prospect prefers debt validation — Legacy unavailable, routing to Shield Services.' };
-    return { route:'NO OPTION', reason:'Prospect wants debt validation but neither Legacy nor Shield Services is available.' };
+    if(csOK)     return { route:'CONSUMER SHIELD', reason:'Prospect prefers debt validation — Legacy unavailable, routing to Keystone Consumer Services.' };
+    return { route:'NO OPTION', reason:'Prospect wants debt validation but neither Legacy nor Keystone Consumer Services is available.' };
   }
 
   // ── Priority: Attorney-led / Legal Support ───────────────
   if(pref === 'legal_support') {
     if(legacyOK) return { route:'LEGACY', reason:'Prospect wants attorney-led support — ELP is the right fit and is available.' };
     if(ldOK)     return { route:'LEVEL', reason:'Prospect wants legal support but ELP is unavailable — Level Debt attorney model is available in this state.' };
-    if(csOK)     return { route:'CONSUMER SHIELD', reason:'Attorney-led programs unavailable — falling back to Shield Services.' };
+    if(csOK)     return { route:'CONSUMER SHIELD', reason:'Attorney-led programs unavailable — falling back to Keystone Consumer Services.' };
     return { route:'NO OPTION', reason:'No backend available for this state and preference combination.' };
   }
 
   // ── Standard routing: Level → Legacy → CS ───────────────
   if(ldOK)     return { route:'LEVEL', reason: ld.status === 'RED' ? 'Best option is Level Debt under the attorney model in this state.' : 'Best option is Level Debt — serviceable standard state.' };
   if(legacyOK) return { route:'LEGACY', reason:'Level Debt not available under current routing rules — ELP is the next best option.' };
-  if(csOK)     return { route:'CONSUMER SHIELD', reason:'Level Debt and ELP are both unavailable — Shield Services is the fallback option.' };
+  if(csOK)     return { route:'CONSUMER SHIELD', reason:'Level Debt and ELP are both unavailable — Keystone Consumer Services is the fallback option.' };
   return { route:'NO OPTION', reason:'No backend is serviceable for this state and scenario.' };
 }
 function computeScenario(){
@@ -2623,8 +2623,8 @@ function computeScenario(){
   if(rows.some(r => normName(r.cred).includes('DISCOVER'))) activeFlags.push(`Discover selected — apply Level Debt's 60% Discover exposure rule when evaluating routing.`);
   if(route.route === 'CONSUMER SHIELD'){
     activeFlags.push(...flags.cs);
-    activeFlags.push(`Shield Services support window: ${fmtHoursInDisplayTZ(SUPP_HOURS.find(x => x.key === 'CS'))}.`);
-    activeFlags.push('Shield Services uses Equifax for credit pull.');
+    activeFlags.push(`Keystone Consumer Services support window: ${fmtHoursInDisplayTZ(SUPP_HOURS.find(x => x.key === 'CS'))}.`);
+    activeFlags.push('Keystone Consumer Services uses Equifax for credit pull.');
   }
   if(route.route === 'LEGACY'){
     activeFlags.push(...(flags.legacy || []));
@@ -2649,7 +2649,7 @@ function rowAlerts(row, route) {
   if(normName(row.cred).includes('DISCOVER'))
     alerts.push({ label:'Level Discover 60% Rule', tone:'a', detail:'Level caps Discover exposure at 60% of total enrolled.', program:'LEVEL' });
 
-  // ── Shield Services badges ──────────────────────────────
+  // ── Keystone Consumer Services badges ──────────────────────────────
   if(ps.cs.status === 'rej') {
     alerts.push({ label:'CS ✕', tone:'r', detail: ps.cs.rule, program:'CS' });
   } else if(ps.cs.status === 'cond') {
@@ -2806,7 +2806,7 @@ function getCommForCard(c,key){
   if(!isCommissionable())return null;
   const total=c.total;
   if(key==='CS'&&c.csAvail&&c.csProg){
-    return{base:c.csProg.comm.total,basis:`Flat · Shield Program ${c.csProg.k}`,when:'Paid the 20th of the month after the 1st payment clears'};
+    return{base:c.csProg.comm.total,basis:`Flat · Keystone Program ${c.csProg.k}`,when:'Paid the 20th of the month after the 1st payment clears'};
   }
   if(key==='LEVEL'&&c.ldAvail){
     const m=window.FT_MYCOMP;const known=!!(m&&m.ok);
@@ -2827,7 +2827,7 @@ function getCommForCard(c,key){
 // ── 1st payment target date ───────────────────────────────────────────────────
 // Funding Tier rule for every backend: first draft as early as the client can
 // make it (business day after their next paycheck), never more than 21 days out.
-//   Shield: same day allowed.
+//   Keystone: same day allowed.
 //   ELP: same day only by debit card (client calls ELP); ACH from next business day.
 //   Level: next business day; CA clients have a 2-day right to cancel, so the
 //          contract is active — and can draft — on day 3.
@@ -2862,7 +2862,7 @@ function firstPayPlan(key,state){
 function programSummaries(c){
   const out=[];
   if(!(c.total>0))return out;
-  if(c.csAvail&&c.csProg){const cm=getCommForCard(c,'CS');out.push({key:'CS',name:'Shield Services',mp:c.csProg.pay,tc:c.csProg.pay*c.csProg.term,comm:cm?cm.base:0});}
+  if(c.csAvail&&c.csProg){const cm=getCommForCard(c,'CS');out.push({key:'CS',name:'Keystone Consumer Services',mp:c.csProg.pay,tc:c.csProg.pay*c.csProg.term,comm:cm?cm.base:0});}
   if(c.ldAvail){const r=getLDSuccessFeeRate(c),t=getLDSelectedTerm(c.total,r),tc=getLDProgramCost(c.total,r,t);const cm=getCommForCard(c,'LEVEL');out.push({key:'LEVEL',name:'Level Debt',mp:Math.round(tc/Math.max(1,t)),tc,comm:cm?cm.base:0});}
   if(c.legacyAvail){const mo=legacyEffectiveMonths(c);const pr=legacyPriced(c.total,legacyState.feeRate,mo,legacyState.splitPay);const cm=getCommForCard(c,'LEGACY');out.push({key:'LEGACY',name:'Elite Legal Practice',mp:pr.mp,tc:pr.tc,comm:cm?cm.base:0});}
   return out;
@@ -2889,7 +2889,7 @@ function renderDealHighlights(c){
 function renderPanel(c){
   // Teal route badge with logo
   const rLogo=c.route.route==='LEVEL'?LD_LOGO:c.route.route==='CONSUMER SHIELD'?CS_LOGO:c.route.route==='LEGACY'?LEGACY_LOGO:'';
-  const rl=c.route.route==='LEVEL'?'Route: Level Debt':c.route.route==='CONSUMER SHIELD'?'Route: Shield Services':c.route.route==='LEGACY'?'Route: Elite Legal Practice (ELP)':'No Route Available';
+  const rl=c.route.route==='LEVEL'?'Route: Level Debt':c.route.route==='CONSUMER SHIELD'?'Route: Keystone Consumer Services':c.route.route==='LEGACY'?'Route: Elite Legal Practice (ELP)':'No Route Available';
   const bc=c.route.route==='LEVEL'?'rb-ld':c.route.route==='CONSUMER SHIELD'?'rb-cs':c.route.route==='LEGACY'?'rb-lg':'rb-no';
   const badgeBg=c.route.route==='LEVEL'?'linear-gradient(135deg,#0f9d8a,#0b7d6e)':c.route.route==='CONSUMER SHIELD'?'linear-gradient(135deg,#0f2a5e,#1a3a8f,#1e52c4)':c.route.route==='LEGACY'?'linear-gradient(135deg,#7f1d1d,#6d28d9,#2563eb)':'';
   const badgeHtml=c.route.route&&c.route.route!=='NO OPTION'
@@ -2901,7 +2901,7 @@ function renderPanel(c){
   // Compact horizontal provider grid
   const providers=[
     {name:'Level Debt',logo:LD_LOGO,avail:c.ldAvail,best:c.route.route==='LEVEL',status:c.lds.status},
-    {name:'Shield Services',logo:CS_LOGO,avail:c.csAvail,best:c.route.route==='CONSUMER SHIELD',status:c.css.status},
+    {name:'Keystone Consumer Services',logo:CS_LOGO,avail:c.csAvail,best:c.route.route==='CONSUMER SHIELD',status:c.css.status},
     {name:'Elite Legal Practice',logo:LEGACY_LOGO,avail:c.legacyAvail,best:c.route.route==='LEGACY',status:c.lgs.status},
   ];
   $('providerAvail').innerHTML=`<div class="prov-grid">${providers.map(p=>{
@@ -2919,7 +2919,7 @@ function renderCSCard(c){
   if(!c.csAvail||!c.csProg){card.style.display='none';return;}
   card.style.display='block';
   const p=c.csProg;
-  $('csActiveDetail').innerHTML=`<div style="background:rgba(26,110,216,.06);border:2px solid var(--bl);border-radius:12px;padding:16px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><div><span style="font-size:15px;font-weight:900;color:var(--bl);">CS Program ${p.k}</span><span style="font-size:12px;color:#64748b;margin-left:10px;">${p.range}</span></div><span class="pill p-b">Active Program</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center;margin-bottom:14px;">${[['Monthly Payment',fmt(p.pay),'per month'],['Program Length',`${p.term} mo`,'total term'],['Total Cost',fmt(p.term*p.pay),`${fmt(p.pay)} x ${p.term}`]].map(([l,v,s])=>`<div><div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;">${l}</div><div style="font-size:22px;font-weight:900;color:var(--bl);margin-top:4px;">${v}</div><div style="font-size:11px;color:#94a3b8;margin-top:2px;">${s}</div></div>`).join('')}</div><div style="font-size:12px;color:#334155;line-height:1.8;"><div style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Program Explanation</div><ul style="padding-left:18px;display:grid;gap:6px;"><li>Shield Services uses a fixed monthly structure, so the client knows the payment and estimated program term up front.</li><li>This option is often useful when the priority is stability, predictability, and a lower-friction monthly commitment.</li><li>The program is not a loan, and results vary based on the client’s circumstances and enrolled accounts.</li><li>It can help organize unsecured debt into a simpler plan while preserving a clearer monthly budget.</li></ul></div></div>`;
+  $('csActiveDetail').innerHTML=`<div style="background:rgba(26,110,216,.06);border:2px solid var(--bl);border-radius:12px;padding:16px;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><div><span style="font-size:15px;font-weight:900;color:var(--bl);">CS Program ${p.k}</span><span style="font-size:12px;color:#64748b;margin-left:10px;">${p.range}</span></div><span class="pill p-b">Active Program</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center;margin-bottom:14px;">${[['Monthly Payment',fmt(p.pay),'per month'],['Program Length',`${p.term} mo`,'total term'],['Total Cost',fmt(p.term*p.pay),`${fmt(p.pay)} x ${p.term}`]].map(([l,v,s])=>`<div><div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;">${l}</div><div style="font-size:22px;font-weight:900;color:var(--bl);margin-top:4px;">${v}</div><div style="font-size:11px;color:#94a3b8;margin-top:2px;">${s}</div></div>`).join('')}</div><div style="font-size:12px;color:#334155;line-height:1.8;"><div style="font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;">Program Explanation</div><ul style="padding-left:18px;display:grid;gap:6px;"><li>Keystone Consumer Services uses a fixed monthly structure, so the client knows the payment and estimated program term up front.</li><li>This option is often useful when the priority is stability, predictability, and a lower-friction monthly commitment.</li><li>The program is not a loan, and results vary based on the client’s circumstances and enrolled accounts.</li><li>It can help organize unsecured debt into a simpler plan while preserving a clearer monthly budget.</li></ul></div></div>`;
   $('csTileGrid').innerHTML=CS_PROGS.map(pr=>`<div class="cs-tile${pr.k===p.k?' act':''}"><div style="font-size:12px;font-weight:800;color:${pr.k===p.k?'var(--bl)':'#64748b'};">Prog ${pr.k}</div><div style="font-size:9px;color:#94a3b8;margin-top:1px;">${pr.range}</div><div style="font-size:18px;font-weight:900;color:${pr.k===p.k?'var(--bl)':'var(--dk)'};margin-top:5px;">${fmt(pr.pay)}</div><div style="font-size:11px;color:#64748b;margin-top:1px;">${pr.term} mo</div></div>`).join('');
 }
 // ── Program cards ─────────────────────────────────────────────────────────────
@@ -2960,7 +2960,7 @@ function renderPlanCards(c){
 
   if(c.csAvail&&c.csProg){
     const p=c.csProg;
-    cards.push(pcCard({cls:'pc-cs',isRec:c.route.route==='CONSUMER SHIELD',logo:CS_LOGO,init:'SS',name:'Shield Services',
+    cards.push(pcCard({cls:'pc-cs',isRec:c.route.route==='CONSUMER SHIELD',logo:CS_LOGO,init:'KC',name:'Keystone Consumer Services',
       sub:`Debt Validation · ${fmt(FT_PRICING.ROUTING.csMin)} min`,
       stats:pcStat('Payment',fmt(p.pay))+pcStat('Length',`${p.term}<small> mo</small>`)+pcStat('Total',fmt(p.term*p.pay),'tot'),
       tags:tagsFor('CS'),fp:firstPayPlan('CS',app.sel),comm:getCommForCard(c,'CS'),
@@ -3185,11 +3185,11 @@ function renderCSCard(c){
   card.style.display='block';
   const totalCost=p.term*p.pay;
   const unavailable = !c.csAvail;
-  const reason = (c.flags&&c.flags.cs&&c.flags.cs[0]) || (c.css&&c.css.status==='BLACKOUT'?'Shield Services does not service this state.':'Shield Services is not the current routed option for this file.');
+  const reason = (c.flags&&c.flags.cs&&c.flags.cs[0]) || (c.css&&c.css.status==='BLACKOUT'?'Keystone Consumer Services does not service this state.':'Keystone Consumer Services is not the current routed option for this file.');
   const blocks=ftProgramBlocks();
   $('csActiveDetail').innerHTML=`<div style="background:rgba(26,110,216,.06);border:2px solid ${unavailable?'#cbd5e1':'var(--bl)'};border-radius:12px;padding:16px;${unavailable?'opacity:.92;':''}">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><div><span style="font-size:15px;font-weight:900;color:var(--bl);">Shield Services Program ${p.k}</span><span style="font-size:12px;color:#64748b;margin-left:10px;">${p.range}</span></div><span class="pill ${unavailable?'p-a':'p-b'}">${unavailable?'Available Review':'Active Program'}</span></div>
-    ${unavailable?ftUnavailableBox('Shield Services', reason, 'var(--bl)'):''}
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><div><span style="font-size:15px;font-weight:900;color:var(--bl);">Keystone Consumer Services Program ${p.k}</span><span style="font-size:12px;color:#64748b;margin-left:10px;">${p.range}</span></div><span class="pill ${unavailable?'p-a':'p-b'}">${unavailable?'Available Review':'Active Program'}</span></div>
+    ${unavailable?ftUnavailableBox('Keystone Consumer Services', reason, 'var(--bl)'):''}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;text-align:center;margin-bottom:14px;">${[['Monthly Payment',fmt(p.pay),'per month'],['Program Length',`${p.term} mo`,'total term'],['Total Program Amount',fmt(totalCost),`${fmt(p.pay)} x ${p.term}`]].map(([l,v,s])=>`<div><div style="font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;">${l}</div><div style="font-size:22px;font-weight:900;color:var(--bl);margin-top:4px;">${v}</div><div style="font-size:11px;color:#94a3b8;margin-top:2px;">${s}</div></div>`).join('')}</div>
     ${ftProgramCloseBox('How to explain this to the prospect', blocks.cs, 'var(--bl)')}
     ${ftSizzleBox('cs')}
@@ -3256,7 +3256,7 @@ function renderLegacyCard(c){
 }
 
 const PUBLIC_PROGRAM_NAMES={LEVEL:'Debt Settlement','CONSUMER SHIELD':'Debt Validation',LEGACY:'Debt Resolution'};
-const INTERNAL_PROGRAM_NAMES={LEVEL:'Level Debt', 'CONSUMER SHIELD':'Shield Services', LEGACY:'Elite Legal Practice (ELP)'};
+const INTERNAL_PROGRAM_NAMES={LEVEL:'Level Debt', 'CONSUMER SHIELD':'Keystone Consumer Services', LEGACY:'Elite Legal Practice (ELP)'};
 function publicProgramName(route){return PUBLIC_PROGRAM_NAMES[route]||'Recommended Program';}
 function internalProgramName(route){return INTERNAL_PROGRAM_NAMES[route]||'Recommended Program';}
 function programRouteAvailable(c,route){
@@ -3273,7 +3273,7 @@ function lowestCostProgramRoute(c){
   return best;
 }
 // Prospect program selection. app.selectedProgramRoute is '' (default),
-// 'LOWEST', or a route key the agent picked. Default = Shield Services
+// 'LOWEST', or a route key the agent picked. Default = Keystone Consumer Services
 // (Debt Validation) whenever the prospect's state/debt makes it eligible,
 // otherwise the router's best route.
 function selectedProgramRoute(c){
@@ -3342,7 +3342,7 @@ function renderDeliveryProgram(c){
   const lowest=lowestCostProgramRoute(c);
   const mode=app.selectedProgramRoute==='LOWEST'?'LOWEST':(app.selectedProgramRoute&&routes.includes(app.selectedProgramRoute)?app.selectedProgramRoute:'');
   const opt=(r)=>{const e=programEstimate(c,r);return e?`${internalProgramName(r)} — ${publicProgramName(r)} · ${fmt(e.mp)}/mo · ${e.term} mo · ${fmt(e.tc)} total`:internalProgramName(r);};
-  const defaultLabel=routes.includes('CONSUMER SHIELD')?'Default — Shield Services (Debt Validation)':`Default — router best (${internalProgramName(sel)})`;
+  const defaultLabel=routes.includes('CONSUMER SHIELD')?'Default — Keystone Consumer Services (Debt Validation)':`Default — router best (${internalProgramName(sel)})`;
   const est=programEstimate(c,sel);
   const dnTotal=Math.round(c.dn.fixedTotal||0), dnMinTotal=Math.round(c.dn.total||0);
   const save=est?Math.max(0,dnTotal-Math.round(est.tc)):0;

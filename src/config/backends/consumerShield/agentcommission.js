@@ -1,5 +1,5 @@
 export const agentCommission = {
-  name: "Consumer Shield Agent Commission",
+  name: "Keystone Consumer Services Agent Commission",
 
   programs: [
     { code: "A", min: 4000, max: 4999, monthlyPayment: 220, term: 18, total: 150, p2: 150, p4: 0 },

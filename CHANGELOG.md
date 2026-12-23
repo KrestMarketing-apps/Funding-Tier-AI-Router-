@@ -9,6 +9,13 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ---
 
+## 2026-12-23
+
+### Shield Services / Consumer Shield is now Keystone Consumer Services
+- **Source:** Nathan, Dec 23, 2026.
+- **Change:** Company name is now Keystone Consumer Services (same program and process, new CRM). Client customer service is 866-488-0132 and support@keystoneconsumer.com. The 888 number and Shield website are retired. No Keystone website yet; company lookup is National Litigation Law Group (NLLG) and the BBB link in its footer. Internal program key `CONSUMER SHIELD`, file paths, CRM tag names and signed document names are unchanged. Entries below keep the names used at the time.
+- **Updated:** rep-facing pages, SOPs, call scripts, router, support panel, Genie prep page, admin pages, assistant knowledge (rebuilt), GHL email templates.
+
 ## 2026-12-21
 
 ### Shield Services — second payment on $20,000+ files, and $450 rep commission

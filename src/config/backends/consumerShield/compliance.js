@@ -1,6 +1,6 @@
 export const compliance = {
   requiredDisclosures: [
-    "Consumer Shield is a debt validation program, not debt settlement.",
+    "Keystone Consumer Services is a debt validation program, not debt settlement.",
     "Program results vary depending on the account and creditor response.",
     "Not all debts qualify.",
     "No specific outcome can be guaranteed."

@@ -24,7 +24,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Business debt",
     "routing_notes": "Business-only product.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -53,7 +53,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Business secured debt",
     "routing_notes": "Check collateral and UCC.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -82,7 +82,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Deposit collateral",
     "routing_notes": "Savings/share balance pledged.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -111,7 +111,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Deposit collateral",
     "routing_notes": "Do not treat as normal unsecured card.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -143,7 +143,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "HOA lien risk",
     "routing_notes": "Can become lien-related.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -172,7 +172,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Home collateral",
     "routing_notes": "Treat as secured real-estate debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -198,7 +198,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Home collateral",
     "routing_notes": "Treat as secured real-estate debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -227,7 +227,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Home collateral",
     "routing_notes": "Treat as secured real-estate debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -259,7 +259,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Home collateral",
     "routing_notes": "Treat as secured real-estate debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -288,7 +288,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Item pledged",
     "routing_notes": "Item is collateral.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -317,7 +317,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Judgment / lien risk",
     "routing_notes": "Review whether lien attached.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -343,7 +343,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Legal / state-specific",
     "routing_notes": "Legal review may be required.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 0,
     "secured": false
   },
@@ -378,7 +378,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": "Litigation",
     "routing_notes": "Lawsuit status may change backend eligibility.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -410,7 +410,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Prior secured debt / deficiency",
     "routing_notes": "Need repo status and backend rules.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -439,7 +439,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Property tax lien",
     "routing_notes": "Tied to property.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -474,7 +474,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Student loan",
     "routing_notes": "Not typical unsecured settlement fit.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -509,7 +509,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Student loan",
     "routing_notes": "Operationally separate from normal unsecured consumer debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -541,7 +541,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Tax debt / lien risk",
     "routing_notes": "Not standard unsecured settlement debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -576,7 +576,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Tax debt / lien risk",
     "routing_notes": "Not standard unsecured settlement debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -605,7 +605,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -634,7 +634,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -663,7 +663,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -692,7 +692,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -718,7 +718,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -747,7 +747,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -779,7 +779,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -808,7 +808,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -837,7 +837,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -866,7 +866,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -895,7 +895,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -921,7 +921,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -950,7 +950,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -976,7 +976,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -1005,7 +1005,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -1031,7 +1031,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -1057,7 +1057,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle collateral",
     "routing_notes": "Treat as secured vehicle debt.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -1086,7 +1086,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": "Vehicle title collateral",
     "routing_notes": "Vehicle title is collateral.",
-    "backend_notes": "Usually not routed; review only if current Level Debt or Consumer Shield rules specifically allow.",
+    "backend_notes": "Usually not routed; review only if current Level Debt or Keystone Consumer Services rules specifically allow.",
     "unsecured_priority": 0,
     "secured": true
   },
@@ -1130,7 +1130,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1159,7 +1159,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify no collateral or pledge.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1200,7 +1200,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1229,7 +1229,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt; apply backend caps if used internally.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1255,7 +1255,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Unsecured installment debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1290,7 +1290,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Charge cards are operationally treated as unsecured.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1325,7 +1325,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1357,7 +1357,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1386,7 +1386,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1418,7 +1418,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Common co-branded card issuer.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1459,7 +1459,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Most store cards and CareCredit are unsecured.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1491,7 +1491,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Store-branded retail credit.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1520,7 +1520,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Check that it is not a secured-card variant.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1552,7 +1552,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Most signature loans are unsecured.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1578,7 +1578,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Marketplace/fintech unsecured loan.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1604,7 +1604,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Marketplace/partner-bank unsecured installment.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1630,7 +1630,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify no secured variant.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1656,7 +1656,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Common unsecured installment debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1682,7 +1682,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Common unsecured installment debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1708,7 +1708,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Common unsecured installment debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1734,7 +1734,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Common unsecured installment debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1763,7 +1763,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify current branding on tradeline.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1792,7 +1792,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Must verify agreement because OneMain offers both secured and unsecured products.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1818,7 +1818,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "High APR unsecured installment.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1844,7 +1844,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify state and exact product.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1870,7 +1870,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify tradeline wording.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1896,7 +1896,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify state and exact product.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1922,7 +1922,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Unsecured but compliance-sensitive.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1948,7 +1948,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify exact structure.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -1977,7 +1977,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify exact structure.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2003,7 +2003,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Review account terms.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2029,7 +2029,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Review account terms.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2058,7 +2058,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Review account terms.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2087,7 +2087,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Review account terms.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2116,7 +2116,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Often issued by Synchrony.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2145,7 +2145,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Standard unsecured revolving debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2171,7 +2171,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Medical financing card issued by Synchrony.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2197,7 +2197,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Verify agreement.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2235,7 +2235,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "No collateral.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2270,7 +2270,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Usually unsecured service debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2311,7 +2311,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Usually unsecured service debt.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2346,7 +2346,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Operational rules vary.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2390,7 +2390,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": null,
     "routing_notes": "Must identify original creditor and original debt type.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -2419,7 +2419,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": null,
     "routing_notes": "Often former credit-card debt; confirm original account.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -2448,7 +2448,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": null,
     "routing_notes": "Often former credit-card debt; confirm original account.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -2477,7 +2477,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": null,
     "routing_notes": "Confirm original account type.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -2503,7 +2503,7 @@
     "underlying_debt_inherits_original_type": "Yes",
     "exclude_reason": null,
     "routing_notes": "Confirm original account type.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 1,
     "secured": false
   },
@@ -2535,7 +2535,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Must verify agreement.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2564,7 +2564,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Must verify agreement.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2593,7 +2593,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Check contract, UCC, and fixture terms.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2622,7 +2622,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Check personal guarantee and UCC.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 2,
     "secured": false
   },
@@ -2654,7 +2654,7 @@
     "underlying_debt_inherits_original_type": "No",
     "exclude_reason": null,
     "routing_notes": "Need contract and deficiency details.",
-    "backend_notes": "Route using current backend rules only: Level Debt or Consumer Shield.",
+    "backend_notes": "Route using current backend rules only: Level Debt or Keystone Consumer Services.",
     "unsecured_priority": 0,
     "secured": false
   }

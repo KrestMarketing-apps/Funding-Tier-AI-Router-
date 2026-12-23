@@ -11,10 +11,10 @@ import { creditorMatcher } from "./creditorMatcher";
 
 export const consumerShieldBackend = {
   id: "consumer_shield",
-  name: "Consumer Shield",
+  name: "Keystone Consumer Services",
   type: "debt_validation_fixed_payment",
   display: {
-    label: "Consumer Shield",
+    label: "Keystone Consumer Services",
     shortLabel: "CS",
     description: "Debt validation with fixed monthly payment structure."
   },

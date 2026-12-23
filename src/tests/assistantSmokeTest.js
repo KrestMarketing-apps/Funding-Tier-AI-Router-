@@ -10,7 +10,7 @@ console.log(
 console.log("=== SUMMARY ===");
 console.log(
   agentChatService.ask({
-    question: "Tell me about Consumer Shield",
+    question: "Tell me about Keystone Consumer Services",
     backend: "consumer_shield"
   })
 );

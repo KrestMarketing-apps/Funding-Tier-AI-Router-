@@ -3,7 +3,7 @@
  *  CONSUMER SHIELD — Knowledgebase
  *  knowledgebase.js
  * ============================================================
- *  Single source of truth for Consumer Shield program rules,
+ *  Single source of truth for Keystone Consumer Services program rules,
  *  debt eligibility, state availability, compliance language,
  *  and agent positioning guidance.
  *
@@ -19,13 +19,13 @@ export const knowledgebase = {
   // ─────────────────────────────────────────────────────────
 
   summary:
-    "Consumer Shield is a debt validation backend with fixed monthly payment tiers. " +
+    "Keystone Consumer Services is a debt validation backend with fixed monthly payment tiers. " +
     "It is best for lower-balance debt validation scenarios and for prospects who want " +
     "a defined monthly payment structure instead of a settlement-style program.",
 
   serviceType: "Debt Validation",
   publicName:  "Debt Validation",
-  internalName: "Consumer Shield",
+  internalName: "Keystone Consumer Services",
 
   // ─────────────────────────────────────────────────────────
   //  PROGRAM MINIMUMS
@@ -38,8 +38,8 @@ export const knowledgebase = {
     notes: [
       "Total enrolled debt must be at least $4,000.",
       "Each individual account balance must be at least $100.",
-      "Deals from $4,000–$6,000 route to Consumer Shield as the primary option.",
-      "Deals above $6,000 may route to Consumer Shield as a fallback when other backends are unavailable."
+      "Deals from $4,000–$6,000 route to Keystone Consumer Services as the primary option.",
+      "Deals above $6,000 may route to Keystone Consumer Services as a fallback when other backends are unavailable."
     ]
   },
 
@@ -50,9 +50,9 @@ export const knowledgebase = {
   stateRules: {
     blackoutStates: ["NC", "PA", "CO", "WA", "CT", "NJ", "OR", "TX"],
     blackoutNote:
-      "Consumer Shield cannot service clients in blackout states. If the state is blacked out, the deal cannot be routed to Consumer Shield under any circumstances.",
+      "Keystone Consumer Services cannot service clients in blackout states. If the state is blacked out, the deal cannot be routed to Keystone Consumer Services under any circumstances.",
     serviceableRule:
-      "All states not listed as blackout are serviceable for Consumer Shield."
+      "All states not listed as blackout are serviceable for Keystone Consumer Services."
   },
 
   // ─────────────────────────────────────────────────────────
@@ -61,7 +61,7 @@ export const knowledgebase = {
 
   programStructure: {
     description:
-      "Consumer Shield uses fixed monthly payment tiers based on total enrolled debt. " +
+      "Keystone Consumer Services uses fixed monthly payment tiers based on total enrolled debt. " +
       "The monthly payment and term are determined by the matching program band. " +
       "Payments and terms are fixed — they do not vary based on creditor negotiation.",
     supportHours: "Monday–Friday, 9:00 AM – 7:00 PM EST",
@@ -242,13 +242,13 @@ export const knowledgebase = {
 
   routingGuidance: {
     primaryRule:
-      "Deals from $4,000 to $6,000 route to Consumer Shield when the state is serviceable and debt types qualify.",
+      "Deals from $4,000 to $6,000 route to Keystone Consumer Services when the state is serviceable and debt types qualify.",
     secondaryRule:
-      "For debt above $6,000, Consumer Shield is a fallback when Legacy / ELP or Level Debt are unavailable or ineligible.",
+      "For debt above $6,000, Keystone Consumer Services is a fallback when Legacy / ELP or Level Debt are unavailable or ineligible.",
     fallbackRule:
-      "If Consumer Shield is unavailable due to state blackout or debt type exclusions, the outcome is No Option.",
+      "If Keystone Consumer Services is unavailable due to state blackout or debt type exclusions, the outcome is No Option.",
     debtValidationPreference:
-      "If a prospect specifically wants debt validation over settlement, Consumer Shield is the appropriate route regardless of amount (within state and eligibility rules)."
+      "If a prospect specifically wants debt validation over settlement, Keystone Consumer Services is the appropriate route regardless of amount (within state and eligibility rules)."
   },
 
   // ─────────────────────────────────────────────────────────
@@ -277,9 +277,9 @@ export const knowledgebase = {
   // ─────────────────────────────────────────────────────────
 
   compliance: {
-    programType: "Consumer Shield is a debt validation program — NOT debt settlement.",
+    programType: "Keystone Consumer Services is a debt validation program — NOT debt settlement.",
     requiredDisclosures: [
-      "Consumer Shield is a debt validation program, not debt settlement.",
+      "Keystone Consumer Services is a debt validation program, not debt settlement.",
       "Results vary depending on the account and creditor response.",
       "Not all debts qualify for the program.",
       "No specific outcome can be guaranteed.",
@@ -313,17 +313,17 @@ export const knowledgebase = {
 
   agentNotes: {
     quickPitch:
-      "Consumer Shield is the best fit when the prospect wants debt validation with a fixed monthly payment and a defined term — no surprises, no settlement risk.",
+      "Keystone Consumer Services is the best fit when the prospect wants debt validation with a fixed monthly payment and a defined term — no surprises, no settlement risk.",
     salesAngle:
       "Position it as structured, predictable, and validation-focused. " +
       "Emphasize the fixed payment and defined end date for prospects who want clarity.",
     caution:
-      "Do not present Consumer Shield as debt settlement. " +
-      "Do not say Consumer Shield will settle debts or reduce balances. " +
+      "Do not present Keystone Consumer Services as debt settlement. " +
+      "Do not say Keystone Consumer Services will settle debts or reduce balances. " +
       "Always clarify it is a debt validation program.",
     creditPullNote:
-      "Consumer Shield uses Equifax for its credit pull. If a prospect has a frozen Equifax file, they must thaw it before enrollment.",
+      "Keystone Consumer Services uses Equifax for its credit pull. If a prospect has a frozen Equifax file, they must thaw it before enrollment.",
     supportContact:
-      "For Consumer Shield backend support, use the Teams channel during support hours: Monday–Friday, 9:00 AM – 7:00 PM EST."
+      "For Keystone Consumer Services backend support, use the Teams channel during support hours: Monday–Friday, 9:00 AM – 7:00 PM EST."
   }
 };

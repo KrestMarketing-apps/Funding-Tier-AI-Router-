@@ -1,11 +1,11 @@
 {
-  "version": "Genie script updated 12/7/26 (English, Key Stone Consumer Services, 17 questions). Spanish updated to match; confirm the Spanish Genie script.",
+  "version": "Genie script updated 12/7/26 (English, Keystone Consumer Services, 17 questions). Spanish updated to match; confirm the Spanish Genie script.",
   "questions": [
     {
       "n": 1,
       "ans": "YES",
-      "en": "Do you understand that Key Stone Consumer Services is not a debt settlement company and not a credit repair organization?",
-      "es": "¿Entiende que Key Stone Consumer Services no es una compañía de liquidación de deudas ni una organización de reparación de crédito?"
+      "en": "Do you understand that Keystone Consumer Services is not a debt settlement company and not a credit repair organization?",
+      "es": "¿Entiende que Keystone Consumer Services no es una compañía de liquidación de deudas ni una organización de reparación de crédito?"
     },
     {
       "n": 2,
@@ -28,8 +28,8 @@
     {
       "n": 5,
       "ans": "YES",
-      "en": "Do you understand that Key Stone Consumer Services does not make payments to your creditors on your behalf?",
-      "es": "¿Entiende que Key Stone Consumer Services no realiza pagos a sus acreedores en su nombre?"
+      "en": "Do you understand that Keystone Consumer Services does not make payments to your creditors on your behalf?",
+      "es": "¿Entiende que Keystone Consumer Services no realiza pagos a sus acreedores en su nombre?"
     },
     {
       "n": 6,

@@ -765,7 +765,7 @@
       el("div", { class: "cov-head" }, [
         el("div", {}, [
           el("div", { class: "cov-title", text: "State Coverage Map" }),
-          el("div", { class: "cov-sub", text: "Backend state rules for Level Debt, Elite Legal Practice, and Shield Services." })
+          el("div", { class: "cov-sub", text: "Backend state rules for Level Debt, Elite Legal Practice, and Keystone Consumer Services." })
         ]),
         closeBtn
       ])
