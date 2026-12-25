@@ -423,6 +423,21 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
   .ss-actions{display:none;}
 }
 
+
+/* ---------- Call opening + flowcharts ---------- */
+.fc{display:flex;align-items:stretch;gap:0;margin:4px 0 16px;}
+.fc-n{flex:1 1 0;background:#fff;border:2px solid var(--g);border-radius:12px;padding:10px 10px;font-size:13px;font-weight:700;line-height:1.4;text-align:center;}
+.fc-n b{display:block;font-size:11px;color:var(--gd);margin-bottom:3px;}
+.fc-n.stop{border-color:var(--rd);background:#fef2f2;}
+.fc-n.stop b{color:#b91c1c;}
+.fc-a{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--g);font-weight:900;font-size:18px;}
+.fc-a::before{content:"\2192";}
+.br3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px;}
+.br3 > div{border:1.5px solid var(--br);border-top:4px solid var(--g);border-radius:12px;padding:12px 13px;background:#fff;}
+.br3 h4{font-size:13.5px;margin-bottom:6px;}
+.br3 p{font-size:14px;line-height:1.6;font-weight:600;color:#1e293b;}
+.br3 p + p{font-size:12.5px;color:#64748b;margin-top:8px;}
+@media(max-width:900px){.fc{flex-direction:column;}.fc-a{flex-basis:24px;}.fc-a::before{content:"\2193";}.br3{grid-template-columns:1fr;}}
 </style>
   <script src="/lib/program-pricing.js"></script>
 </head>
@@ -475,6 +490,14 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
   </div>
 
   <div class="router-ref">
+    <div class="router-ref-icon">👥</div>
+    <div class="router-ref-body">
+      <div class="router-ref-hd">New: Know Who Is Calling</div>
+      <div class="router-ref-txt">Most callers think they are getting a loan. Read <a href="/agents/our-business-and-clients"><b>Our Business &amp; Our Prospects</b></a> before your first call.</div>
+    </div>
+  </div>
+
+  <div class="router-ref">
     <div class="router-ref-icon">🧭</div>
     <div class="router-ref-body">
       <div class="router-ref-hd">Always Confirm in the Router</div>
@@ -490,19 +513,24 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     <div class="ver-meta"><b>Universal pre-qualification gate.</b> Every prospect clears these gates first. A "no" on unsecured debt, income, willingness, or ability is a hard stop. Already enrolled elsewhere is <b>not</b> a stop — it's an obstacle to overcome with a better monthly. Once gates pass, route by debt amount and confirm in the Router.</div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">1</div><div class="stage-name">Open, Get the Number &amp; Set Up the Pull</div></div>
-      <div class="say">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line. Thanks for taking a minute — am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Perfect. Two things and then I'll get out of your way. I need the total on your unsecured debt, and I need to run a soft credit check to verify it. The soft pull does not affect your score — it just makes sure the numbers we're working with are your real numbers and not a guess."</div>
-        <div class="say-text">"So let's start there — roughly how much unsecured debt are you carrying right now? Credit cards, personal loans, medical, collections — anything not tied to a house or a car."</div>
-      </div>
-      <div class="do">Get the number first — it drives the routing band and everything after it. Say the soft pull up front so it is never a surprise later; a prospect who will not verify will not enroll. Do not pitch, do not quote a monthly, do not name a program yet.</div>
-      <div class="compliance cmp-warn">
-        <div class="cmp-hd">⚠ The Open Sets Expectation — It Is Not Authorization</div>
-        Naming the soft pull here does <b>not</b> authorize it. You must still capture <b>recorded permission</b> before pulling, and collect <b>no SSN or date of birth</b> until that authorization is on the recording.
-      </div>
-    </div>
+<div class="stage-hd "><div class="stage-num">1</div><div class="stage-name">The First 60 Seconds — Open &amp; Gauge</div></div>
+<div class="fc"><div class="fc-n"><b>1 · ANSWER</b>Recorded line, your name</div><div class="fc-a"></div><div class="fc-n"><b>2 · RAPPORT</b>Hear their mood</div><div class="fc-a"></div><div class="fc-n"><b>3 · PULSE CHECK</b>Do they think it is a loan?</div><div class="fc-a"></div><div class="fc-n"><b>4 · REFRAME</b>We check what you qualify for</div><div class="fc-a"></div><div class="fc-n"><b>5 · DEBT SCREEN</b>Before any credit pull</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Listen to how they answer "how are you". It tells you whether to warm up, slow down or get straight to the point. Then pick the matching box below.</div><div class="br3"><div><h4>💵 "I’m calling about the loan"</h4><p>"I understand. Let me be straight with you so I don’t waste your time: a new loan in your situation usually means more interest, just to pay off something that is already charging you interest. There may be a better way to lower what you pay. Let’s see what you qualify for."</p><p>Never promise a loan or an amount. Loans generally take strong credit and high income.</p></div><div><h4>🤨 "You people keep calling me"</h4><p>"I understand, that gets frustrating. We work within a network of companies, and its marketing reaches out to people who previously asked about lending or financial hardship programs."</p><p>Say this only for vendor or network leads. If the lead source is our own text or voicemail, say it was ours. If they ask to stop being contacted, mark DNC and end politely.</p></div><div><h4>⏱ "Just get to the point"</h4><p>"Sure. What are you struggling with right now? Do you have $10,000 or more in unsecured debt, like credit cards or personal loans? We can’t help pay off cars, home projects or mortgages."</p><p>Under $10,000 is not an automatic stop. The program floor is $4,000.</p></div></div><div class="do">If they ask who the company is, or whether this is the lender, answer truthfully. "No, we are not a lender. We help people find a hardship program they qualify for."</div>
+</div>
+
+    <div class="card">
+<div class="stage-hd "><div class="stage-num">2</div><div class="stage-name">Screen The Debt Before You Pay For A Pull</div></div>
+<div class="fc"><div class="fc-n"><b>ASK</b>How much unsecured debt?</div><div class="fc-a"></div><div class="fc-n"><b>CLARIFY</b>Not tied to anything they can take</div><div class="fc-a"></div><div class="fc-n"><b>LIST</b>Which accounts, about how much each</div><div class="fc-a"></div><div class="fc-n stop"><b>UNDER $4,000 OR ALL SECURED</b>Do not pull. Close politely.</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Roughly how much unsecured debt do you have? Unsecured means nothing the bank or creditor can take back from you."</div><div class="say-text">"That includes credit cards, personal loans, medical bills, collections and balances left after a repossession. It does not include a car you still have, your mortgage or a home improvement lien."</div><div class="say-text">"Which cards or loans are those, and about how much is on each one?"</div><div class="say-text">"One more thing, so we’re both using our time well: a bigger number doesn’t get you more money. This isn’t a loan amount. I just need the real figure so what I tell you is accurate."</div></div><div class="do">Every pull costs money. If they can’t name the accounts, or the number keeps changing, slow down and confirm before you pull.</div>
+</div>
+
+    <div class="card">
+<div class="stage-hd "><div class="stage-num">3</div><div class="stage-name">Build Trust Early — Cost, Commitment &amp; Fit</div></div>
+<div class="fc"><div class="fc-n"><b>NOT FOR EVERYONE</b>They have to qualify</div><div class="fc-a"></div><div class="fc-n"><b>NOTHING TODAY</b>No money out of pocket today</div><div class="fc-a"></div><div class="fc-n"><b>NOT LOCKED IN</b>They can cancel</div><div class="fc-a"></div><div class="fc-n"><b>ONE CALL</b>Decide with full facts today</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Not everyone qualifies for this, so let’s find out if you’re one of the people who does."</div><div class="say-text">"If you do, it is a paid program. There is no money out of pocket today, and you pick the date of your first payment."</div><div class="say-text">"It’s a regulated program and you can cancel at any time. Your agreement shows exactly what happens to any payments already made, and we’ll go over it."</div><div class="say-text">"We won’t be chasing you to sign up. If it fits, we get it done on this call. If it doesn’t, I’ll tell you."</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"This isn’t lowering the payment on your cards. It’s a different program with its own payment, and if the numbers work, that payment is lower than what you pay the cards now."</div><div class="say-text">"If you choose to stop paying your cards and put that money into the program instead, you need to know: your credit will likely be hurt, interest and fees can keep adding up, creditors may still call, and they can still sue. Results aren’t guaranteed."</div></div><div class="do">Only say "lower" after you have compared their real current minimums with the quoted payment. Never tell a client to stop paying a creditor. It is their decision, made after hearing the risks.</div>
+</div>
+
+    <div class="card">
+<div class="stage-hd "><div class="stage-num">4</div><div class="stage-name">Ask Permission For The Soft Pull</div></div>
+<div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Based on that, the next step is a soft credit check. It does not affect your score. It shows me which programs you qualify for. Do I have your permission to run it?"</div></div><div class="do">Get a clear recorded "yes" before you collect a date of birth or SSN.</div>
+</div>
 
     <div class="phase-band">
       <span class="pb-num">Phase 1</span>
@@ -511,7 +539,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">2</div><div class="stage-name">Universal Gates — All Must Pass<span class="qual-mand">Always asked</span></div></div>
+      <div class="stage-hd"><div class="stage-num">5</div><div class="stage-name">Universal Gates — All Must Pass<span class="qual-mand">Always asked</span></div></div>
       <div class="lead">Ask these five before discussing any program. A "no" on gates A–D is a hard stop. Gate E (already enrolled) is the exception — an obstacle to overcome, not a disqualifier.</div>
       <div class="gate">
         <div class="gate-item">
@@ -557,7 +585,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">3</div><div class="stage-name">Confirm the Number &amp; Verify the State</div></div>
+      <div class="stage-hd"><div class="stage-num">6</div><div class="stage-name">Confirm the Number &amp; Verify the State</div></div>
       <div class="say">
         <div class="say-kicker">Phone Script</div>
         <div class="say-text">"So we're working with roughly $____ in unsecured debt — and I show you in [State]. Is that right?"</div>
@@ -573,7 +601,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">4</div><div class="stage-name">Confirm These After Pulling Credit<span class="qual-mand">Always confirmed</span></div></div>
+      <div class="stage-hd"><div class="stage-num">7</div><div class="stage-name">Confirm These After Pulling Credit<span class="qual-mand">Always confirmed</span></div></div>
       <div class="lead">The credit report is the source of truth on the debt. After the pull, confirm each of these with the prospect and against the report before routing. These details drive the Router's decision and the program's accuracy.</div>
       <div class="confirm-grid">
         <div class="confirm-item"><div class="ci-t">Total unsecured balance</div><div class="ci-d">"Your total unsecured balances are about $____ — does that sound right, or are we missing anything?" Confirms the routing band.</div></div>
@@ -594,7 +622,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">5</div><div class="stage-name">Route by Debt Amount</div></div>
+      <div class="stage-hd"><div class="stage-num">8</div><div class="stage-name">Route by Debt Amount</div></div>
       <table class="route-matrix">
         <thead><tr><th>Total unsecured debt</th><th>Eligible program(s)</th><th>Notes</th></tr></thead>
         <tbody>
@@ -625,7 +653,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">6</div><div class="stage-name">Per-Program Final Gates (Router-verified)</div></div>
+      <div class="stage-hd"><div class="stage-num">9</div><div class="stage-name">Per-Program Final Gates (Router-verified)</div></div>
       <div class="lead">Once the amount band points to a program, the Router checks these specific requirements before the route is valid:</div>
       <table class="dtbl">
         <thead><tr><th>Program</th><th>Final gates the Router checks</th></tr></thead>
@@ -638,7 +666,7 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">7</div><div class="stage-name">Transition to the Program Script</div></div>
+      <div class="stage-hd"><div class="stage-num">10</div><div class="stage-name">Transition to the Program Script</div></div>
       <div class="say">
         <div class="say-kicker">Phone Script</div>
         <div class="say-text">"Based on everything you've shared, the right fit for you looks like [program]. Let me walk you through exactly how it works."</div>
@@ -684,15 +712,9 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">1</div><div class="stage-name">Open — Acknowledge Their Inquiry</div></div>
-      <div class="say">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line — thanks for reaching out. Am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Perfect. I'm following up because you responded to our information about a <b>debt-relief and hardship-relief program</b> — you're looking for help getting on top of your debt, is that right?"</div>
-        <div class="say-text">"You're in the right place. Let me ask a few quick questions to understand your situation, then I'll walk you through exactly how our program works. Let's start with where things stand today."</div>
-      </div>
-      <div class="do">They opted in — warm lead. Smile through the phone, confirm the program they inquired about, and move straight into discovery.</div>
-    </div>
+<div class="stage-hd "><div class="stage-num">1</div><div class="stage-name">Open — Same First 60 Seconds On Every Call</div></div>
+<div class="fc"><div class="fc-n"><b>ANSWER</b>Recorded line</div><div class="fc-a"></div><div class="fc-n"><b>PULSE CHECK</b>Loan or relief?</div><div class="fc-a"></div><div class="fc-n"><b>DEBT SCREEN</b>Unsecured only</div><div class="fc-a"></div><div class="fc-n"><b>TRUST</b>Cost, cancel, fit</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Run the full opening on the <button type="button" class="ss-inline" onclick="goOpening()">Qualification tab →</button> including the loan, "you keep calling me" and "get to the point" answers, the unsecured debt screen and the trust lines. Then continue here.</div>
+</div>
 
     <div class="card">
       <div class="stage-hd"><div class="stage-num">2</div><div class="stage-name">Discover &amp; Qualify</div></div>
@@ -770,14 +792,9 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd"><div class="stage-num">1</div><div class="stage-name">Open &amp; Build Rapport</div></div>
-      <div class="say">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line. Thanks for taking a minute — am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Great. You reached out about getting relief from your debt, and I want to walk you through how our program works and see if it's the right fit. Let's start with where things stand."</div>
-      </div>
-      <div class="do">Smile through the phone, then move straight into discovery.</div>
-    </div>
+<div class="stage-hd "><div class="stage-num">1</div><div class="stage-name">Open — Same First 60 Seconds On Every Call</div></div>
+<div class="fc"><div class="fc-n"><b>ANSWER</b>Recorded line</div><div class="fc-a"></div><div class="fc-n"><b>PULSE CHECK</b>Loan or relief?</div><div class="fc-a"></div><div class="fc-n"><b>DEBT SCREEN</b>Unsecured only</div><div class="fc-a"></div><div class="fc-n"><b>TRUST</b>Cost, cancel, fit</div></div><div class="say "><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Run the full opening on the <button type="button" class="ss-inline" onclick="goOpening()">Qualification tab →</button> including the loan, "you keep calling me" and "get to the point" answers, the unsecured debt screen and the trust lines. Then continue here.</div>
+</div>
 
     <div class="card">
       <div class="stage-hd"><div class="stage-num">2</div><div class="stage-name">Discover &amp; Qualify</div></div>
@@ -990,15 +1007,9 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd h-bl"><div class="stage-num">1</div><div class="stage-name">Open — Acknowledge Their Inquiry</div></div>
-      <div class="say s-bl">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line — thanks for reaching out. Am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Perfect. I'm following up because you responded to our information about a <b>debt-relief and hardship-relief program</b> — you're looking for some help getting on top of your debt, is that right?"</div>
-        <div class="say-text">"You're in exactly the right place. Let me ask a few quick questions to understand your situation, then I'll walk you through how our program can help. Let's start with the numbers."</div>
-      </div>
-      <div class="do">They opted in — warm lead. Confirm the program they inquired about before qualifying.</div>
-    </div>
+<div class="stage-hd h-bl"><div class="stage-num">1</div><div class="stage-name">Open — Same First 60 Seconds On Every Call</div></div>
+<div class="fc"><div class="fc-n"><b>ANSWER</b>Recorded line</div><div class="fc-a"></div><div class="fc-n"><b>PULSE CHECK</b>Loan or relief?</div><div class="fc-a"></div><div class="fc-n"><b>DEBT SCREEN</b>Unsecured only</div><div class="fc-a"></div><div class="fc-n"><b>TRUST</b>Cost, cancel, fit</div></div><div class="say s-bl"><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Run the full opening on the <button type="button" class="ss-inline" onclick="goOpening()">Qualification tab →</button> including the loan, "you keep calling me" and "get to the point" answers, the unsecured debt screen and the trust lines. Then continue here.</div>
+</div>
 
     <div class="card">
       <div class="stage-hd h-bl"><div class="stage-num">2</div><div class="stage-name">Discover &amp; Qualify</div></div>
@@ -1421,15 +1432,9 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd h-pp"><div class="stage-num">1</div><div class="stage-name">Open — Acknowledge Their Inquiry</div></div>
-      <div class="say s-pp">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line — thanks for reaching out. Am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Perfect. I'm following up because you responded to our information about a <b>debt-relief and hardship-relief program</b> — you're looking for some help getting on top of your debt, is that right?"</div>
-        <div class="say-text">"You're in exactly the right place. Let me ask a few quick questions to understand your situation, then I'll walk you through how our program helps. Sound good?"</div>
-      </div>
-      <div class="do">They opted in — warm lead. Confirm the program they inquired about before qualifying.</div>
-    </div>
+<div class="stage-hd h-pp"><div class="stage-num">1</div><div class="stage-name">Open — Same First 60 Seconds On Every Call</div></div>
+<div class="fc"><div class="fc-n"><b>ANSWER</b>Recorded line</div><div class="fc-a"></div><div class="fc-n"><b>PULSE CHECK</b>Loan or relief?</div><div class="fc-a"></div><div class="fc-n"><b>DEBT SCREEN</b>Unsecured only</div><div class="fc-a"></div><div class="fc-n"><b>TRUST</b>Cost, cancel, fit</div></div><div class="say s-pp"><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Run the full opening on the <button type="button" class="ss-inline" onclick="goOpening()">Qualification tab →</button> including the loan, "you keep calling me" and "get to the point" answers, the unsecured debt screen and the trust lines. Then continue here.</div>
+</div>
 
     <div class="card">
       <div class="stage-hd h-pp"><div class="stage-num">2</div><div class="stage-name">Discover &amp; Qualify</div></div>
@@ -1638,13 +1643,9 @@ main{max-width:1600px;margin:0 auto;padding:24px clamp(16px,3vw,56px) 80px;}
     </div>
 
     <div class="card">
-      <div class="stage-hd h-pp"><div class="stage-num">1</div><div class="stage-name">Open &amp; Build Rapport</div></div>
-      <div class="say s-pp">
-        <div class="say-kicker">Phone Script</div>
-        <div class="say-text">"Hi, this is [Agent Name] on a recorded line. Thanks for taking a moment — am I speaking with [Client Name]?"</div>
-        <div class="say-text">"Great. You raised your hand about getting some relief from your debt, and I want to walk you through exactly how our program helps people get back on solid ground. Sound good?"</div>
-      </div>
-    </div>
+<div class="stage-hd h-pp"><div class="stage-num">1</div><div class="stage-name">Open — Same First 60 Seconds On Every Call</div></div>
+<div class="fc"><div class="fc-n"><b>ANSWER</b>Recorded line</div><div class="fc-a"></div><div class="fc-n"><b>PULSE CHECK</b>Loan or relief?</div><div class="fc-a"></div><div class="fc-n"><b>DEBT SCREEN</b>Unsecured only</div><div class="fc-a"></div><div class="fc-n"><b>TRUST</b>Cost, cancel, fit</div></div><div class="say s-pp"><div class="say-kicker">Phone Script</div><div class="say-text">"Thank you for contacting Hardship Assistance. My name is [Agent Name], on a recorded line for quality assurance. Who am I speaking with?"</div><div class="say-text">"Hi [Client Name], how are you doing today?"</div><div class="say-text">"Are you responding to an advertisement you saw online, or a message you received about a form you filled out online?"</div><div class="say-text">"Got it. Let’s check what you qualify for. It depends on your state, your income and what you owe, so not everyone does."</div></div><div class="do">Run the full opening on the <button type="button" class="ss-inline" onclick="goOpening()">Qualification tab →</button> including the loan, "you keep calling me" and "get to the point" answers, the unsecured debt screen and the trust lines. Then continue here.</div>
+</div>
 
     <div class="card">
       <div class="stage-hd h-pp"><div class="stage-num">2</div><div class="stage-name">Discover</div></div>
@@ -2121,6 +2122,9 @@ function popSS(){
   w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Keystone Consumer Services — Original Scripts & Rebuttals</title>'+(fonts?fonts.outerHTML:'')+'<style>'+css+' body{background:#f1f5f9;padding:20px 16px;margin:0;font-family:"DM Sans","Helvetica Neue",Arial,sans-serif;} .ss-modal{margin:0 auto;} .ss-x{display:none;} .ss-head{position:static;} @media print{body *{visibility:visible;} .ss-actions{display:none;} body{background:#fff;padding:0;}}</style></head><body>'+modal+'<script>'+ssPane.toString()+'<\/script></body></html>');
   w.document.close();
   closeSS();
+}
+function goOpening(){
+  var b=document.querySelector('.tab-qual'); if(b) showTab('qualification',b);
 }
 function goEnroll(){
   var b=document.getElementById('btn-val-v4');

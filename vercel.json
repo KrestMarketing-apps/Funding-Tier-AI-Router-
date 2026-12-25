@@ -23,6 +23,10 @@
       "destination": "/api/plan?token=:token"
     },
     {
+      "source": "/agents/our-business-and-clients",
+      "destination": "/agents/our-business-and-clients/index.html"
+    },
+    {
       "source": "/agents/call-scripts",
       "destination": "/agents/call-scripts/index.html"
     },

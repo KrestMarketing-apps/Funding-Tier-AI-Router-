@@ -113,3 +113,8 @@ Newest first. Each entry says who sent the change, what moved (old → new), whe
 
 ### State Coverage Map — attorney-model states now visible on the Level Debt view
 - **Fix:** attorney-model (red) states were rendering green because of a color-scale bug. They now keep the green "serviced" fill with **red diagonal stripes and a red outline** (`applyAttorneyHatch` in `index.html`). Legend updated to "Red Stripes / Attorney Model".
+
+## 2026-12-24 — Call opening rebuilt around inbound intent
+- Source: Nathan recording, Dec 24, 2026.
+- Call Scripts: new first-60-seconds opening, debt screen before the credit pull, early trust lines (cost, cancel, fit, risks) on the Qualification tab; same short opening on every program script.
+- New page: agents/our-business-and-clients (who calls, what they expect, comparable payment reduction).
