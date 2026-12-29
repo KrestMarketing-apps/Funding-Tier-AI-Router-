@@ -15,6 +15,14 @@
   },
   "rewrites": [
     {
+      "source": "/agents/debt-validation/keystone-crm",
+      "destination": "/agents/debt-validation/keystone-crm/index.html"
+    },
+    {
+      "source": "/agents/debt-validation/keystone-crm/steps",
+      "destination": "/agents/debt-validation/keystone-crm/steps/index.html"
+    },
+    {
       "source": "/plan/:name/:token",
       "destination": "/api/plan?token=:token"
     },
