@@ -401,7 +401,7 @@ tr.active-row td:first-child{box-shadow:inset 3px 0 0 var(--accent,var(--brand))
           <div class="policy-h">When you get paid</div>
           <p class="policy-p">The full commission is paid on the <strong>20th of the month after the client's first program payment clears</strong>, once Legacy Capital Services has paid Funding Tier on that week's cleared cohort. On a twice-a-month plan, both drafts for the first month must clear. Track every deal on <a href="/agent-tools/my-pay">My Deals &amp; Pay</a>.</p>
           <div class="policy-h">Chargebacks and clawbacks</div>
-          <p class="policy-p">Once the first program payment has cleared and you have been paid, an ordinary cancellation does not take the commission back. <strong>Disputes:</strong> if a client formally disputes or charges back any payment, at any point in the program, all commission and any bonus already paid on that file is clawed back.</p>
+          <p class="policy-p">For files enrolled from <strong>January 1, 2027</strong>, your commission is final once the <strong>2nd program payment</strong> clears. If the client cancels or the 2nd payment fails before then, the commission is deducted from your next payment. Files enrolled earlier keep the prior terms: once you have been paid, an ordinary cancellation does not take the commission back. <strong>Disputes:</strong> if a client formally disputes or charges back any payment, at any point in the program, all commission and any bonus already paid on that file is clawed back.</p>
           <div class="policy-h">State eligibility</div>
           <p class="policy-p">Legacy Capital Services is currently <strong>blocked in Idaho and North Dakota</strong>. Route clients in those states to Debt Validation instead.</p>
           <div class="policy-h">Bonuses that apply</div>
@@ -804,7 +804,7 @@ function calcLC(){
       <div class="metrics" style="margin-top:0;">
         <div class="stat" style="--accent:var(--purple)"><div class="stat-lbl">Total Commission</div><div class="stat-val accent">${fmt(band.total)}</div><div class="stat-sub">Full amount for this deal</div></div>
         <div class="stat" style="--accent:var(--purple)"><div class="stat-lbl">When you're paid</div><div class="stat-val accent" style="font-size:16px;">20th of the next month</div><div class="stat-sub">after payment 1 clears &amp; the backend pays Funding Tier</div></div>
-        <div class="stat"><div class="stat-lbl">Final</div><div class="stat-val" style="font-size:16px;">Once paid</div><div class="stat-sub">no clawback on ordinary cancellation</div></div>
+        <div class="stat"><div class="stat-lbl">Final</div><div class="stat-val" style="font-size:16px;">After payment 2</div><div class="stat-sub">files enrolled from January 1, 2027</div></div>
       </div>`;
     window.__lcTotal = band.total;
   }
