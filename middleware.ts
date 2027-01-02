@@ -170,7 +170,7 @@ const PUBLIC: Array<{ prefix: string; why: string }> = [
  * apps run this same check with this same cookie, so gating here as well would
  * mean two login redirects fighting each other.
  */
-const DELEGATED = ["/profit-engine", "/agent-tools"];
+const DELEGATED = ["/profit-engine", "/agent-tools", "/private-briefing"];
 
 /**
  * Where someone with no session gets sent.

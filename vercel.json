@@ -15,6 +15,14 @@
   },
   "rewrites": [
     {
+      "source": "/private-briefing",
+      "destination": "https://funding-tier-private-briefing.vercel.app/private-briefing"
+    },
+    {
+      "source": "/private-briefing/:path*",
+      "destination": "https://funding-tier-private-briefing.vercel.app/private-briefing/:path*"
+    },
+    {
       "source": "/agents/debt-validation/keystone-crm",
       "destination": "/agents/debt-validation/keystone-crm/index.html"
     },
@@ -109,7 +117,7 @@
   ],
   "headers": [
     {
-      "source": "/((?!profit-engine|agent-tools).*)",
+      "source": "/((?!profit-engine|agent-tools|private-briefing).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
